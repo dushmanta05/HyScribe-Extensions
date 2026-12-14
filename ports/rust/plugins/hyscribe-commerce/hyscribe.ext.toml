@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# WooCommerce's manifest (HyScribe's ADR 0022).
+
+[extension]
+kind = "plugin"
+id = "hyscribe-commerce"
+version = "11.3.2"
+sdk = "0.8"
+replaces = "woocommerce/woocommerce.php"
+replaces_versions = ">=11.3"
+compatibility = "partial"
+license = "AGPL-3.0-or-later"
+name = "HyScribe Commerce"
+description = "Drop-in port for WooCommerce. Runs an online shop on the tables, options and pages WooCommerce keeps, so a site can move between the two."
+author = "HyScaler"
+author_uri = "https://hyscaler.com/"
+plugin_uri = "https://hyscaler.com/"

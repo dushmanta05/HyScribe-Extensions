@@ -83,6 +83,8 @@ Safe SVG 2.5.2: GPL-2.0-or-later (its plugin header and `readme.txt`); its bundl
 
 Twenty Twenty-One 2.9: GPL-2.0-or-later; it bundles normalize.css and two form style recipes (MIT) and public domain images (Berthe Morisot); its Sass and npm files are not packaged.
 
+WooCommerce 11.3.2: GPL-3.0-or-later (its `readme.txt` says "License: GPLv3" and `license.txt` grants version 3 or any later version); the port's README lists what it bundles (Action Scheduler, GPL-3.0-or-later; the email editor and the Jetpack packages, GPL-2.0-or-later; MIT and Apache-2.0 libraries) and whether it takes each part. Nothing of it is packaged yet but its `readme.txt` and `license.txt`.
+
 Hello Elementor 3.5.2: its own PHP, CSS, `theme.json` and front end scripts are GPL-3.0-or-later; its `screenshot.png` is a CC0 photograph with Font Awesome icons (SIL OFL 1.1), as its `readme.txt` lists. Its Composer autoloader (MIT), its notifications package and its admin app bundles (MIT parts with their notices stripped) are not ported and not packaged.
 
 ## Building
@@ -104,6 +106,7 @@ The ports depend on `hyscribe-sdk` by a path to a HyScribe checkout beside this 
 - Build HyScribe Editor Toolbar's package: `ports/rust/plugins/hyscribe-editor-toolbar/build.sh [out folder]` (`TADV_ZIP=<file>` reads the pinned archive from a file)
 - Build HyScribe Quick Clone's package: `ports/rust/plugins/hyscribe-quick-clone/build.sh [out folder]` (`DUPLICATE_PAGE_ZIP=<file>` reads the archive from a file)
 - Build Twenty Twenty-One's package: `ports/rust/themes/twentytwentyone/build.sh [out folder]` (`TT1_ZIP=<file>` reads the pinned archive from a file)
+- Build HyScribe Commerce's package: `ports/rust/plugins/hyscribe-commerce/build.sh [out folder]` (`WC_ZIP=<file>` reads the pinned archive from a file)
 - Build CookieYes's package: `ports/rust/plugins/hyscribe-cookie-consent/build.sh [out folder]` (`COOKIEYES_ZIP=<file>` reads the pinned archive from a file)
 - Build HyScribe Search Optimizer's package: `ports/rust/plugins/hyscribe-search-optimizer/build.sh [out folder]` (needs `rustup target add wasm32-wasip2`, zip and sha256sum; it packages the manifest, the component and the licence)
 - Fuzz Redirection's regex engine, URL code and CSV import: `cd ports/rust/plugins/hyscribe-redirects/fuzz && cargo +nightly fuzz run regex` (and `url`, `csv`)
