@@ -133,6 +133,7 @@ name = "commerce-install"
 version = "11.3.2"
 dependencies = [
  "hyscribe-sdk",
+ "serde_json",
 ]
 
 [[package]]
@@ -252,6 +253,7 @@ dependencies = [
 name = "hyscribe-plugin-commerce"
 version = "11.3.2"
 dependencies = [
+ "commerce-install",
  "hyscribe-sdk",
 ]
 

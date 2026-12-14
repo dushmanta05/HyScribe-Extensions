@@ -8,11 +8,18 @@ use hyscribe_sdk::test::Host;
 use crate::Commerce;
 
 #[test]
-fn loads_and_answers_nothing_yet() {
+fn hands_the_life_cycle_to_install() {
     let host = Host::<Commerce>::new();
     assert_eq!(host.init(), Ok(()));
-    assert_eq!(host.activate(), Ok(()));
     assert_eq!(host.deactivate(), Ok(()));
+    assert_eq!(host.uninstall(), Ok(()));
+    host.state(|state| {
+        state.fails.insert("clock.time");
+        state.fails.insert("cron.unschedule");
+    });
+    for answer in [host.activate(), host.deactivate(), host.uninstall()] {
+        assert!(answer.unwrap_err().contains("Failed("));
+    }
     assert_eq!(
         Commerce::invoke(0, Vec::new()),
         Err("no such callback".into())

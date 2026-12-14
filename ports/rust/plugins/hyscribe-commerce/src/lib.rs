@@ -10,9 +10,13 @@ extern crate alloc;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use hyscribe_sdk::{Plugin, Value};
+use hyscribe_sdk::{Plugin, SdkError, Value};
 
 pub mod callbacks;
+
+fn why(error: SdkError) -> String {
+    alloc::format!("{error:?}")
+}
 
 /// The plugin component.
 pub struct Commerce;
@@ -23,11 +27,15 @@ impl Plugin for Commerce {
     }
 
     fn activate() -> Result<(), String> {
-        Ok(())
+        commerce_install::activate().map_err(why)
     }
 
     fn deactivate() -> Result<(), String> {
-        Ok(())
+        commerce_install::deactivate().map_err(why)
+    }
+
+    fn uninstall() -> Result<(), String> {
+        commerce_install::uninstall().map_err(why)
     }
 
     fn invoke(callback: u32, args: Vec<Value>) -> Result<Value, String> {

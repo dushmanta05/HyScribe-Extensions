@@ -1,0 +1,150 @@
+woocommerce_address_autocomplete_enabled	on	text	no
+woocommerce_all_except_countries	on	text	
+woocommerce_allow_bulk_remove_personal_data	off	text	no
+woocommerce_allow_tracking	on	text	no
+woocommerce_allowed_countries	on	text	all
+woocommerce_analytics_enabled	on	text	yes
+woocommerce_anonymize_completed_orders	off	json	{"number":"","unit":"months"}
+woocommerce_anonymize_refunded_orders	off	json	{"number":"","unit":"months"}
+woocommerce_attribute_lookup_direct_updates	on	text	no
+woocommerce_attribute_lookup_enabled	auto	text	no
+woocommerce_attribute_lookup_optimized_updates	on	text	no
+woocommerce_calc_discounts_sequentially	off	text	no
+woocommerce_calc_taxes	on	text	no
+woocommerce_cart_redirect_after_add	on	text	no
+woocommerce_cart_save_for_later_enabled	on	text	no
+woocommerce_checkout_highlight_required_fields	on	text	yes
+woocommerce_checkout_order_received_endpoint	on	text	order-received
+woocommerce_checkout_pay_endpoint	on	text	order-pay
+woocommerce_checkout_privacy_policy_text	on	i18n	Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our [privacy_policy].
+woocommerce_currency	on	text	USD
+woocommerce_currency_pos	on	text	left
+woocommerce_custom_orders_table_enabled	on	text	no
+woocommerce_default_country	on	text	US:CA
+woocommerce_default_customer_address	on	text	base
+woocommerce_delete_inactive_accounts	off	json	{"number":"","unit":"months"}
+woocommerce_demo_store	off	text	no
+woocommerce_dimension_unit	on	text	in
+woocommerce_downloads_add_hash_to_filename	on	text	yes
+woocommerce_downloads_count_partial	on	text	yes
+woocommerce_downloads_deliver_inline	off	text	
+woocommerce_downloads_grant_access_after_payment	off	text	yes
+woocommerce_downloads_redirect_fallback_allowed	off	text	no
+woocommerce_downloads_require_login	off	text	no
+woocommerce_email_auto_sync_with_theme	off	text	no
+woocommerce_email_background_color	off	text	#f7f7f7
+woocommerce_email_base_color	off	text	#720eec
+woocommerce_email_body_background_color	off	text	#ffffff
+woocommerce_email_font_family	on	text	Helvetica
+woocommerce_email_footer_text	off	text	{site_title}<br />{store_address}
+woocommerce_email_footer_text_color	off	text	#3c3c3c
+woocommerce_email_from_address	off	text	{admin_email}
+woocommerce_email_header_alignment	on	text	left
+woocommerce_email_header_image	off	text	
+woocommerce_email_header_image_width	on	text	120
+woocommerce_email_reply_to_address	off	text	
+woocommerce_email_reply_to_enabled	off	text	no
+woocommerce_email_reply_to_name	off	text	
+woocommerce_email_text_color	off	text	#3c3c3c
+woocommerce_enable_ajax_add_to_cart	on	text	yes
+woocommerce_enable_checkout_login_reminder	off	text	no
+woocommerce_enable_coupons	on	text	yes
+woocommerce_enable_delayed_account_creation	off	text	no
+woocommerce_enable_guest_checkout	off	text	yes
+woocommerce_enable_myaccount_registration	off	text	no
+woocommerce_enable_review_rating	on	text	yes
+woocommerce_enable_reviews	on	text	yes
+woocommerce_enable_shipping_calc	off	text	yes
+woocommerce_enable_signup_and_login_from_checkout	off	text	no
+woocommerce_erasure_request_removes_download_data	off	text	no
+woocommerce_erasure_request_removes_order_data	off	text	no
+woocommerce_feature_block_editor_unified_assets_enabled	on	text	no
+woocommerce_feature_block_email_editor_enabled	on	text	no
+woocommerce_feature_blueprint_enabled	on	text	yes
+woocommerce_feature_cost_of_goods_sold_enabled	on	text	no
+woocommerce_feature_customer_review_request_enabled	on	text	no
+woocommerce_feature_customer_stock_notifications_enabled	on	text	no
+woocommerce_feature_deferred_transactional_emails_enabled	on	text	no
+woocommerce_feature_destroy-empty-sessions_enabled	on	text	no
+woocommerce_feature_email_improvements_enabled	on	text	no
+woocommerce_feature_extensible_abilities_enabled	on	text	no
+woocommerce_feature_order_attribution_enabled	on	text	yes
+woocommerce_feature_order_withdrawal_enabled	on	text	no
+woocommerce_feature_product_gallery_videos_enabled	on	text	no
+woocommerce_feature_product_instance_caching_enabled	on	text	no
+woocommerce_feature_rate_limit_checkout_enabled	on	text	no
+woocommerce_feature_remote_logging_enabled	on	text	yes
+woocommerce_feature_rest_api_caching_enabled	on	text	no
+woocommerce_feature_wc_visual_attribute_enabled	on	text	no
+woocommerce_file_download_method	off	text	force
+woocommerce_force_ssl_checkout	on	text	no
+woocommerce_hide_out_of_stock_items	on	text	no
+woocommerce_hold_stock_minutes	off	text	60
+woocommerce_hpos_datastore_caching_enabled	on	text	no
+woocommerce_hpos_fts_index_enabled	on	text	no
+woocommerce_logout_endpoint	on	text	customer-logout
+woocommerce_manage_stock	on	text	yes
+woocommerce_myaccount_add_payment_method_endpoint	on	text	add-payment-method
+woocommerce_myaccount_delete_payment_method_endpoint	on	text	delete-payment-method
+woocommerce_myaccount_downloads_endpoint	on	text	downloads
+woocommerce_myaccount_edit_account_endpoint	on	text	edit-account
+woocommerce_myaccount_edit_address_endpoint	on	text	edit-address
+woocommerce_myaccount_lost_password_endpoint	on	text	lost-password
+woocommerce_myaccount_orders_endpoint	on	text	orders
+woocommerce_myaccount_payment_methods_endpoint	on	text	payment-methods
+woocommerce_myaccount_set_default_payment_method_endpoint	on	text	set-default-payment-method
+woocommerce_myaccount_view_order_endpoint	on	text	view-order
+woocommerce_notify_backorder	off	text	yes
+woocommerce_notify_low_stock	off	text	yes
+woocommerce_notify_low_stock_amount	off	text	2
+woocommerce_notify_no_stock	off	text	yes
+woocommerce_notify_no_stock_amount	on	text	0
+woocommerce_order_stats_has_fulfillment_column	off	text	no
+woocommerce_paypal_settings	on	json	{"enabled":"no","title":"PayPal","description":"Pay via PayPal; you can pay with your credit card if you don't have a PayPal account.","email":"{admin_email}","advanced":"","testmode":"no","paymentaction":"sale","paypal_buttons":"yes","invoice_prefix":"WC-","send_shipping":"yes","address_override":"no","debug":"no","image_url":"","ipn_notification":"yes","receiver_email":"{admin_email}","identity_token":"","api_details":"","api_username":"","api_password":"","api_signature":"","sandbox_api_username":"","sandbox_api_password":"","sandbox_api_signature":"","transact_onboarding_complete":"no","_should_load":"no"}
+woocommerce_permalinks	auto	json	{"product_base":"product","category_base":"product-category","tag_base":"product-tag","attribute_base":"","use_verbose_page_rules":false}
+woocommerce_pos_refund_returns_policy	on	text	
+woocommerce_pos_store_address	on	text	
+woocommerce_pos_store_email	on	text	{admin_email}
+woocommerce_pos_store_phone	on	text	
+woocommerce_price_decimal_sep	on	text	.
+woocommerce_price_display_suffix	on	text	
+woocommerce_price_num_decimals	on	text	2
+woocommerce_price_thousand_sep	on	text	,
+woocommerce_prices_include_tax	on	text	no
+woocommerce_product_match_featured_image_by_sku	on	text	no
+woocommerce_product_wishlist_enabled	on	text	no
+woocommerce_registration_generate_password	off	text	yes
+woocommerce_registration_generate_username	off	text	yes
+woocommerce_registration_privacy_policy_text	on	i18n	Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our [privacy_policy].
+woocommerce_review_rating_required	off	text	yes
+woocommerce_review_rating_verification_label	off	text	yes
+woocommerce_review_rating_verification_required	off	text	no
+woocommerce_ship_to_countries	on	text	
+woocommerce_ship_to_destination	off	text	billing
+woocommerce_shipping_cost_requires_address	on	text	no
+woocommerce_shipping_debug_mode	on	text	no
+woocommerce_shipping_hide_rates_when_free	off	text	no
+woocommerce_shipping_tax_class	on	text	inherit
+woocommerce_show_marketplace_suggestions	off	text	yes
+woocommerce_single_image_width	on	text	600
+woocommerce_specific_allowed_countries	on	text	
+woocommerce_specific_ship_to_countries	on	text	
+woocommerce_stock_email_recipient	off	text	{admin_email}
+woocommerce_stock_format	on	text	
+woocommerce_store_address	on	text	
+woocommerce_store_address_2	on	text	
+woocommerce_store_city	on	text	
+woocommerce_store_postcode	on	text	
+woocommerce_tax_based_on	on	text	shipping
+woocommerce_tax_classes	on	text	
+woocommerce_tax_display_cart	on	text	excl
+woocommerce_tax_display_shop	on	text	excl
+woocommerce_tax_round_at_subtotal	on	text	no
+woocommerce_tax_total_display	off	text	itemized
+woocommerce_terms_page_id	off	text	
+woocommerce_thumbnail_image_width	on	text	300
+woocommerce_trash_cancelled_orders	off	text	
+woocommerce_trash_failed_orders	off	text	
+woocommerce_trash_pending_orders	off	text	
+woocommerce_unforce_ssl_checkout	on	text	no
+woocommerce_weight_unit	on	text	lbs

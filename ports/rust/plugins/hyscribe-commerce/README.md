@@ -18,7 +18,30 @@ HyScribe Commerce is an independent port. It is not made, endorsed, sponsored or
 
 ## What is ported and what is left out
 
-Nothing is ported yet.
+Ported: activation, deactivation and uninstall (`commerce-install`), compared with what PHP's WooCommerce writes on WordPress 7.2.
+
+- Activation creates the 32 tables of `WC_Install::get_schema()` and Action Scheduler's 4 tables through dbDelta(), with the statements PHP sends byte for byte, then writes the same 150 default options with the same values and autoload, the schema, version and install options, the transients, the `customer` role and WooCommerce's 54 capabilities for administrators, and on a new shop the Reduced rate and Zero rate tax classes; it takes off the events `clear_cron_jobs()` takes off, and keeps what a site saved on reactivation, as PHP does
+- Deactivation takes off the three events WooCommerce's deactivation hooks take off
+- Uninstall takes off the events `uninstall.php` takes off and keeps the shop's data, as PHP does without `WC_REMOVE_ALL_DATA`
+
+Left out, as the extension runtime cannot write them yet:
+
+- The Shop, Cart, Checkout, My account and Refund and Returns Policy pages and their page id options
+- The default terms (product types, product visibility, the Uncategorized product category), `default_product_cat` and `product_cat_children`
+- The placeholder image, its attachment and `woocommerce_placeholder_image`; the `woocommerce_uploads` folder and its files, the approved download folders and their mode option
+- The `shop_manager` role, whose core capabilities an extension cannot grant
+- `woocommerce_store_id` and the remote inbox variant assignments, which need random values
+- The three indexes WooCommerce adds to the comments table
+- Action Scheduler's first action, its group, log and queue event, and its store demarkation option
+- The theme support option and the rewrite flush flag, which belong to the catalogue
+- Removing all data on uninstall with `WC_REMOVE_ALL_DATA`, which the runtime cannot read
+- Translated tax class names and slugs, and the database updates of earlier WooCommerce versions
+
+The other crates hold nothing yet.
+
+## Goldens
+
+`reference/install/golden.sh` records, in HyScribe's PHP oracle over a fresh WordPress 7.2 install, every row each step changes into `crates/commerce-install/tests/golden/` (ids, dates and random values masked), the tables activation creates and the statements it gives dbDelta(). MariaDB and MySQL record the same rows; only the tables' definitions differ (`tables.tsv`, `tables-mysql.tsv`).
 
 ## Crates
 
