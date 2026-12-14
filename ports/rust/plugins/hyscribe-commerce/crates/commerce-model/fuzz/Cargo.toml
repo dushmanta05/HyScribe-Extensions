@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The port's fuzz targets. Need nightly:
+#   cargo +nightly fuzz run price_text
+[package]
+name = "commerce-model-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+commerce-model = { path = ".." }
+
+[[bin]]
+name = "price_text"
+path = "fuzz_targets/price_text.rs"
+test = false
+doc = false
+bench = false

@@ -25,6 +25,12 @@ foreach ( array( 't-shirt', 'cap' ) as $slug ) {
 	$p->set_featured( true );
 	$p->save();
 }
+// The importer renumbers posts but not the group's children meta.
+$grouped = $by_slug( 'logo-collection' );
+$grouped->set_children( array( $by_slug( 'hoodie-with-logo' )->get_id(), $by_slug( 't-shirt' )->get_id(), $by_slug( 'beanie' )->get_id() ) );
+$grouped->save();
+$one = $by_slug( 't-shirt' )->get_id();
+$ids = implode( ',', array( $by_slug( 'hoodie-with-logo' )->get_id(), $one, $by_slug( 'beanie' )->get_id() ) );
 wp_insert_comment( array(
 	'comment_post_ID'      => $by_slug( 'beanie' )->get_id(),
 	'comment_author'       => 'Reviewer',
@@ -40,21 +46,22 @@ $pages = array(
 	'sc-products-price'  => '[products limit="6" columns="3" orderby="price" order="DESC"]',
 	'sc-products-cat'    => '[products category="hoodies" limit="3"]',
 	'sc-products-sale'   => '[products on_sale="true"]',
-	'sc-products-ids'    => '[products ids="8,9,10"]',
+	'sc-products-ids'    => '[products ids="%ids%"]',
 	'sc-products-tag'    => '[products tag="hot"]',
 	'sc-products-feat'   => '[products visibility="featured"]',
 	'sc-products-title'  => '[products limit="3" orderby="title" order="ASC" class="demo"]',
 	'sc-products-page'   => '[products limit="4" paginate="true"]',
-	'sc-product-page'    => '[product_page id="9"]',
+	'sc-product-page'    => '[product_page id="%one%"]',
 	'sc-product-cat'     => '[product_category category="music"]',
-	'sc-product-single'  => '[product id="9"]',
+	'sc-product-single'  => '[product id="%one%"]',
 	'sc-sale-products'   => '[sale_products limit="4"]',
 	'sc-featured'        => '[featured_products]',
 	'sc-recent'          => '[recent_products limit="4"]',
 	'sc-categories'      => '[product_categories]',
-	'sc-add-to-cart'     => '[add_to_cart id="9"]',
+	'sc-add-to-cart'     => '[add_to_cart id="%one%"]',
 );
 foreach ( $pages as $slug => $content ) {
+	$content = strtr( $content, array( '%ids%' => $ids, '%one%' => $one ) );
 	wp_insert_post( array(
 		'post_type'    => 'page',
 		'post_status'  => 'publish',

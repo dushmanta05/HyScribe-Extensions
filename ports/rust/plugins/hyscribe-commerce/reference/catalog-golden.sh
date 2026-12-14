@@ -3,10 +3,11 @@
 #
 # Records what PHP WordPress 7.2 with the pinned WooCommerce answers over the
 # fixture of reference/fixture.sh, with Ipsum and with Twenty Twenty-Five:
-#   tests/golden/pages-<theme>-<plain|pretty>.tsv  whole pages of reference/pages.list as
+#   crates/commerce-front/tests/golden/pages-<theme>-<plain|pretty>.tsv  whole pages of reference/pages.list as
 #       name<TAB>hex(path)<TAB>status<TAB>location<TAB>SHA-256 of the body
-#     (the bodies themselves go to target/pages/ for reading differences)
-#   tests/golden/parts-<theme>.tsv  reference/parts-golden.php: registrations,
+#     (the bodies themselves go to target/pages/ for reading differences;
+#     what is random in a page is masked, see mask-page.py)
+#   crates/commerce-model/tests/golden/parts-<theme>.tsv  reference/parts-golden.php: registrations,
 #       product data, price HTML, block templates
 # Every run starts from the fixture's dump: page views write.
 #
@@ -16,19 +17,20 @@ set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/oracle.sh"
 
 FIXTURE="$CRATE/target/fixtures/woocommerce/$WC_VERSION"
-OUT="$CRATE/tests/golden"
+PAGES="$CRATE/crates/commerce-front/tests/golden"
+PARTS="$CRATE/crates/commerce-model/tests/golden"
 RAW="$CRATE/target/pages"
 TMP=$(mktemp -d)
 if [ -n "${KEEP:-}" ]; then trap 'rm -rf "$TMP"' EXIT; else trap 'oracle_down; rm -rf "$TMP"' EXIT; fi
 fetch_woocommerce
-mkdir -p "$OUT" "$RAW"
+mkdir -p "$PAGES" "$PARTS" "$RAW"
 oracle_down
 oracle_up 7.2
 
 load() { sql wordpress < "$FIXTURE/$1.sql"; }
 
 pages() {
-  local theme=$1 mode=$2 file="$OUT/pages-$1-$2.tsv"
+  local theme=$1 mode=$2 file="$PAGES/pages-$1-$2.tsv"
   load "$theme"
   "$DOCKER" exec "$PHP" rm -f /var/www/html/.htaccess
   if [ "$mode" = pretty ]; then
@@ -53,6 +55,7 @@ HTACCESS
     path=$plain
     [ "$mode" = pretty ] && path=$pretty
     curl -g -s -D "$TMP/headers" -o "$TMP/body" "$BASE$path" > /dev/null
+    python3 -I "$HERE/mask-page.py" "$TMP/body"
     status=$(head -n 1 "$TMP/headers" | cut -d ' ' -f 2)
     location=$(grep -i '^location:' "$TMP/headers" | cut -d ' ' -f 2 | tr -d '\r' || true)
     printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$(printf '%s' "$path" | xxd -p | tr -d '\n')" "$status" "$location" \
@@ -66,8 +69,8 @@ parts() {
   load "$1"
   "$DOCKER" exec "$PHP" rm -f /var/www/html/.htaccess
   curl -s -o /dev/null "$BASE/"
-  run_php parts-golden.php > "$OUT/parts-$1.tsv"
-  wc -l "$OUT/parts-$1.tsv"
+  run_php parts-golden.php > "$PARTS/parts-$1.tsv"
+  wc -l "$PARTS/parts-$1.tsv"
 }
 
 # Arguments choose the parts of the run: pages, parts (both by default).

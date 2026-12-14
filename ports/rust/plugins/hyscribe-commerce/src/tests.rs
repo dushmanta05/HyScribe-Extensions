@@ -80,6 +80,13 @@ fn fires_the_bootstrap_actions_in_php_order() {
 }
 
 #[test]
+fn init_reports_a_refused_registration() {
+    let host = Host::<Commerce>::new();
+    host.state(|state| state.fails.insert("content.register-taxonomy"));
+    assert!(host.init().is_err());
+}
+
+#[test]
 fn the_generated_files_are_current() {
     let here = env!("CARGO_MANIFEST_DIR");
     for (part, file) in [
