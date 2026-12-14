@@ -29,8 +29,8 @@ pub(crate) fn option(name: &str) -> Result<Json, String> {
     })
 }
 
-/// `init`: the stored types, read from the options. SDK 0.7 serves no option
-/// read while an extension loads, so on that host this fails and says so.
+/// `init`: the stored types, read from the options. A host older than SDK 0.8
+/// serves no option read while an extension loads, so there this fails and says so.
 pub(crate) fn init() -> Result<(), String> {
     register_stored(&option).map_err(|error| {
         format!("registering the stored types needs options::get in init: {error}")
