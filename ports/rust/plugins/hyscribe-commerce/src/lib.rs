@@ -12,6 +12,9 @@ use alloc::vec::Vec;
 
 use hyscribe_sdk::{Plugin, SdkError, Value};
 
+pub mod boot;
+// Written by build.sh, which formats it itself.
+#[rustfmt::skip]
 pub mod callbacks;
 
 fn why(error: SdkError) -> String {
@@ -23,7 +26,7 @@ pub struct Commerce;
 
 impl Plugin for Commerce {
     fn init() -> Result<(), String> {
-        Ok(())
+        boot::register().map_err(why)
     }
 
     fn activate() -> Result<(), String> {
