@@ -6,7 +6,7 @@
 # grants version 3 "or (at your option) any later version"; GPLv3 section 13
 # lets it be combined with AGPLv3 code. What it bundles, each part's licence
 # and whether the port takes it, is listed in README.md.
-# Tested natively against the SDK's test host.
+# Each part of the shop is a crate under crates/; this one is the component.
 [package]
 name = "hyscribe-plugin-commerce"
 description = "HyScribe Commerce: a drop-in port of WooCommerce 11.3.2, as a HyScribe plugin component"

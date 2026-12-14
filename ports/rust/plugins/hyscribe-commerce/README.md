@@ -18,7 +18,15 @@ HyScribe Commerce is an independent port. It is not made, endorsed, sponsored or
 
 ## What is ported and what is left out
 
-Nothing is ported yet: the crate holds one module per part of the shop (`install`, `catalog`, `cart`, `checkout`, `orders`, `tax`, `shipping`, `coupons`, `emails`, `admin`, `rest`, `scheduler`).
+Nothing is ported yet.
+
+## Crates
+
+Each part of the shop is a crate under `crates/`: `commerce-money`, `commerce-geo`, `commerce-tax`, `commerce-shipping`, `commerce-coupons`, `commerce-totals` and `commerce-testkit` without the SDK, and `commerce-model`, `action-scheduler`, `commerce-session`, `commerce-storeapi`, `commerce-front`, `commerce-checkout`, `commerce-emails`, `commerce-admin`, `commerce-rest`, `commerce-analytics` and `commerce-install` on it. This folder's crate is the component: it hands the life cycle and the callbacks to them.
+
+- Each crate lists what it needs of the host in its `grants.toml`, in the manifest's tables; `build.sh` merges them after `extension.toml` into `hyscribe.ext.toml`, each array joined in crate order without repeats
+- Each crate lists its callbacks in a `callbacks.list`, one line each with a name and the function that runs it; `build.sh` numbers them in crate order into `src/callbacks.rs`
+- `build.sh manifest` and `build.sh callbacks` print the two files, and a test fails when the files kept here differ from them
 
 ## Bundled third-party parts
 

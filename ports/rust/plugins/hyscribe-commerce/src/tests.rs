@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+use std::process::Command;
+
+use hyscribe_sdk::Plugin;
 use hyscribe_sdk::test::Host;
-use hyscribe_sdk::{Plugin, Value};
 
 use crate::Commerce;
 
@@ -11,5 +13,29 @@ fn loads_and_answers_nothing_yet() {
     assert_eq!(host.init(), Ok(()));
     assert_eq!(host.activate(), Ok(()));
     assert_eq!(host.deactivate(), Ok(()));
-    assert_eq!(Commerce::invoke(0, Vec::new()), Ok(Value::Null));
+    assert_eq!(
+        Commerce::invoke(0, Vec::new()),
+        Err("no such callback".into())
+    );
+}
+
+#[test]
+fn the_generated_files_are_current() {
+    let here = env!("CARGO_MANIFEST_DIR");
+    for (part, file) in [
+        ("manifest", "hyscribe.ext.toml"),
+        ("callbacks", "src/callbacks.rs"),
+    ] {
+        let made = Command::new("sh")
+            .arg(format!("{here}/build.sh"))
+            .arg(part)
+            .output()
+            .unwrap();
+        assert!(made.status.success(), "{part}");
+        let kept = std::fs::read(format!("{here}/{file}")).unwrap();
+        assert!(
+            made.stdout == kept,
+            "{file} is stale: run build.sh {part} > {file}"
+        );
+    }
 }

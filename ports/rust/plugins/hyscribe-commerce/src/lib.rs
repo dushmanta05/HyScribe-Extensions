@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-//! WooCommerce 11.3.2 ported to HyScribe (ADR 0022), one module per part of
-//! the shop.
+//! WooCommerce 11.3.2 ported to HyScribe (ADR 0022): the component, which
+//! hands each part of the shop to the crate under `crates/` that holds it.
 
 #![cfg_attr(target_arch = "wasm32", no_std)]
 
@@ -12,21 +12,7 @@ use alloc::vec::Vec;
 
 use hyscribe_sdk::{Plugin, Value};
 
-pub mod admin;
-pub mod cart;
-pub mod catalog;
-pub mod checkout;
-pub mod coupons;
-pub mod emails;
-pub mod install;
-pub mod orders;
-pub mod rest;
-pub mod scheduler;
-pub mod shipping;
-pub mod tax;
-
-/// `WC_VERSION`.
-pub const VERSION: &str = "11.3.2";
+pub mod callbacks;
 
 /// The plugin component.
 pub struct Commerce;
@@ -44,8 +30,8 @@ impl Plugin for Commerce {
         Ok(())
     }
 
-    fn invoke(_callback: u32, _args: Vec<Value>) -> Result<Value, String> {
-        Ok(Value::Null)
+    fn invoke(callback: u32, args: Vec<Value>) -> Result<Value, String> {
+        callbacks::invoke(callback, args)
     }
 }
 

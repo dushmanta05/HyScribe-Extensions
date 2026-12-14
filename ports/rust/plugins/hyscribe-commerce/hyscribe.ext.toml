@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# WooCommerce's manifest (HyScribe's ADR 0022).
-
+# Written by build.sh from extension.toml and crates/*/grants.toml: edit those.
 [extension]
 kind = "plugin"
 id = "hyscribe-commerce"

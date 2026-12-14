@@ -9,6 +9,9 @@
 #   rustup target add wasm32-wasip2
 #   ports/rust/plugins/hyscribe-commerce/build.sh [out folder]   (target/packages by default)
 # WC_ZIP=<file> reads the archive from there instead of downloading it.
+# First it writes hyscribe.ext.toml from extension.toml and each crate's
+# grants.toml, and src/callbacks.rs from each crate's callbacks.list:
+#   build.sh manifest | callbacks   prints one of them, writing nothing
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../../.." && pwd)
@@ -16,6 +19,86 @@ slug=woocommerce
 id=hyscribe-commerce
 version=11.3.2
 sha=fc14c4f29b37ce23074bddd243784dcffdd4f991cfe87c24c2a5ff3278881455
+
+# The crates' grants.toml merged: each table's arrays joined in crate order
+# without repeats, a value that is not an array taken from the last crate.
+manifest() {
+  echo '# SPDX-License-Identifier: AGPL-3.0-or-later'
+  echo '# Written by build.sh from extension.toml and crates/*/grants.toml: edit those.'
+  sed 1,3d "$here/extension.toml"
+  awk '
+    /^[[:space:]]*(#|$)/ { next }
+    /^\[/ { table = $0; if (!(table in seen)) { seen[table] = 1; tables[++t] = table }; next }
+    {
+      key = $1; id = table SUBSEP key
+      if (!(id in keyed)) { keyed[id] = 1; keys[table, ++k[table]] = key }
+      rest = $0; sub(/^[^=]*=[[:space:]]*/, "", rest)
+      if (rest !~ /^\[/) { value[id] = rest; next }
+      while (match(rest, /"[^"]*"/)) {
+        item = substr(rest, RSTART, RLENGTH); rest = substr(rest, RSTART + RLENGTH)
+        if (!((id, item) in has)) { has[id, item] = 1; items[id] = items[id] (items[id] == "" ? "" : ", ") item }
+        array[id] = 1
+      }
+      if (!(id in array)) { array[id] = 1; items[id] = items[id] }
+    }
+    END {
+      for (i = 1; i <= t; i++) {
+        print ""; print tables[i]
+        for (j = 1; j <= k[tables[i]]; j++) {
+          key = keys[tables[i], j]; id = tables[i] SUBSEP key
+          if (id in value) print key " = " value[id]; else print key " = [" items[id] "]"
+        }
+      }
+    }' "$here"/crates/*/grants.toml
+}
+
+# Every crate's callbacks, numbered in crate order: a callbacks.list line is
+# a callback's name and the function that runs it.
+callbacks() {
+  echo '// SPDX-License-Identifier: AGPL-3.0-or-later'
+  echo '// Written by build.sh from crates/*/callbacks.list: edit those.'
+  echo
+  echo '//! The plugin'"'"'s callbacks, numbered.'
+  echo
+  lines=$(cat "$here"/crates/*/callbacks.list 2>/dev/null | grep -v '^[[:space:]]*\(#\|$\)' || true)
+  echo 'use alloc::string::String;'
+  echo 'use alloc::vec::Vec;'
+  echo
+  echo 'use hyscribe_sdk::Value;'
+  echo
+  if [ -z "$lines" ]; then
+    echo '/// Runs callback `number` with its arguments: there are none yet.'
+    echo 'pub fn invoke(_number: u32, _args: Vec<Value>) -> Result<Value, String> {'
+    echo '    Err("no such callback".into())'
+    echo '}'
+    return
+  fi
+  n=$(printf '%s\n' "$lines" | wc -l | tr -d ' ')
+  echo '/// The callbacks'"'"' names, by number.'
+  echo "pub const NAMES: [&str; $n] = ["
+  printf '%s\n' "$lines" | awk '{ print "    \"" $1 "\"," }'
+  echo '];'
+  echo
+  echo "type Callback = fn(Vec<Value>) -> Result<Value, String>;"
+  echo
+  echo "const TABLE: [Callback; $n] = ["
+  printf '%s\n' "$lines" | awk '{ print "    " $2 "," }'
+  echo '];'
+  echo
+  echo '/// Runs callback `number` with its arguments.'
+  echo 'pub fn invoke(number: u32, args: Vec<Value>) -> Result<Value, String> {'
+  echo '    let call = usize::try_from(number).ok().and_then(|number| TABLE.get(number));'
+  echo '    call.map_or_else(|| Err("no such callback".into()), |call| call(args))'
+  echo '}'
+}
+
+case "${1:-}" in
+  manifest) manifest; exit ;;
+  callbacks) callbacks; exit ;;
+esac
+manifest > "$here/hyscribe.ext.toml"
+callbacks > "$here/src/callbacks.rs"
+
 out=${1:-$root/target/packages}
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
