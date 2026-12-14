@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The port's fuzz targets. Need nightly:
+#   cargo +nightly fuzz run options
+[package]
+name = "hyscribe-plugin-commerce-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+commerce-install = { path = "../crates/commerce-install" }
+hyscribe-sdk = { path = "../../../../../../HyScribe/crates/hyscribe-sdk" }
+
+[[bin]]
+name = "options"
+path = "fuzz_targets/options.rs"
+test = false
+doc = false
+bench = false

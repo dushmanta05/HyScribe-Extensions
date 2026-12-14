@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "action-scheduler"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
 name = "anyhow"
 version = "1.0.104"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -83,6 +90,93 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
+name = "commerce-admin"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
+name = "commerce-analytics"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
+name = "commerce-checkout"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
+name = "commerce-coupons"
+version = "11.3.2"
+
+[[package]]
+name = "commerce-emails"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
+name = "commerce-front"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
+name = "commerce-install"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+ "serde_json",
+]
+
+[[package]]
+name = "commerce-model"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
+name = "commerce-rest"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
+name = "commerce-session"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
+name = "commerce-shipping"
+version = "11.3.2"
+
+[[package]]
+name = "commerce-storeapi"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
+name = "commerce-testkit"
+version = "11.3.2"
+
+[[package]]
+name = "commerce-totals"
+version = "11.3.2"
+
+[[package]]
 name = "dlmalloc"
 version = "0.2.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -152,6 +246,14 @@ dependencies = [
 name = "hyscribe-plugin-comment-control"
 version = "2.9.2"
 dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
+name = "hyscribe-plugin-commerce"
+version = "11.3.2"
+dependencies = [
+ "commerce-install",
  "hyscribe-sdk",
 ]
 

@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# WooCommerce 11.3.2 ported to HyScribe as a plugin component (HyScribe's
+# ADR 0022). The original, woocommerce.11.3.2.zip from wordpress.org
+# (SHA-256 fc14c4f29b37ce23074bddd243784dcffdd4f991cfe87c24c2a5ff3278881455),
+# is GPL-3.0-or-later: its readme.txt says "License: GPLv3" and license.txt
+# grants version 3 "or (at your option) any later version"; GPLv3 section 13
+# lets it be combined with AGPLv3 code. What it bundles, each part's licence
+# and whether the port takes it, is listed in README.md.
+# Each part of the shop is a crate under crates/; this one is the component.
+[package]
+name = "hyscribe-plugin-commerce"
+description = "HyScribe Commerce: a drop-in port of WooCommerce 11.3.2, as a HyScribe plugin component"
+version = "11.3.2"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+commerce-install = { path = "crates/commerce-install" }
+# Until the SDK is published, a checkout of HyScribe beside this repository.
+hyscribe-sdk = { path = "../../../../../HyScribe/crates/hyscribe-sdk" }
+
+# The workspace's lints, with `unsafe_code` denied rather than forbidden:
+# the component's exports, which the SDK's `plugin!` writes for wasm32 only,
+# are allowed it in that one module.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"

@@ -1,0 +1,270 @@
+comments	index-	name=woo_idx_comment_approved_type
+comments	index-	name=woo_idx_comment_date_type
+comments	index-	name=woo_idx_comment_type
+options	~	option_name=wp_user_roles	option_value=a:5:{s:13:"administrator";a:2:{s:4:"name";s:13:"Administrator";s:12:"capabilities";a:61:{s:13:"switch_themes";b:1;s:11:"edit_themes";b:1;s:16:"activate_plugins";b:1;s:12:"edit_plugins";b:1;s:10:"edit_users";b:1;s:10:"edit_files";b:1;s:14:"manage_options";b:1;s:17:"moderate_comments";b:1;s:17:"manage_categories";b:1;s:12:"manage_links";b:1;s:12:"upload_files";b:1;s:6:"import";b:1;s:15:"unfiltered_html";b:1;s:10:"edit_posts";b:1;s:17:"edit_others_posts";b:1;s:20:"edit_published_posts";b:1;s:13:"publish_posts";b:1;s:10:"edit_pages";b:1;s:4:"read";b:1;s:8:"level_10";b:1;s:7:"level_9";b:1;s:7:"level_8";b:1;s:7:"level_7";b:1;s:7:"level_6";b:1;s:7:"level_5";b:1;s:7:"level_4";b:1;s:7:"level_3";b:1;s:7:"level_2";b:1;s:7:"level_1";b:1;s:7:"level_0";b:1;s:17:"edit_others_pages";b:1;s:20:"edit_published_pages";b:1;s:13:"publish_pages";b:1;s:12:"delete_pages";b:1;s:19:"delete_others_pages";b:1;s:22:"delete_published_pages";b:1;s:12:"delete_posts";b:1;s:19:"delete_others_posts";b:1;s:22:"delete_published_posts";b:1;s:20:"delete_private_posts";b:1;s:18:"edit_private_posts";b:1;s:18:"read_private_posts";b:1;s:20:"delete_private_pages";b:1;s:18:"edit_private_pages";b:1;s:18:"read_private_pages";b:1;s:12:"delete_users";b:1;s:12:"create_users";b:1;s:17:"unfiltered_upload";b:1;s:14:"edit_dashboard";b:1;s:14:"update_plugins";b:1;s:14:"delete_plugins";b:1;s:15:"install_plugins";b:1;s:13:"update_themes";b:1;s:14:"install_themes";b:1;s:11:"update_core";b:1;s:10:"list_users";b:1;s:12:"remove_users";b:1;s:13:"promote_users";b:1;s:18:"edit_theme_options";b:1;s:13:"delete_themes";b:1;s:6:"export";b:1;}}s:6:"editor";a:2:{s:4:"name";s:6:"Editor";s:12:"capabilities";a:34:{s:17:"moderate_comments";b:1;s:17:"manage_categories";b:1;s:12:"manage_links";b:1;s:12:"upload_files";b:1;s:15:"unfiltered_html";b:1;s:10:"edit_posts";b:1;s:17:"edit_others_posts";b:1;s:20:"edit_published_posts";b:1;s:13:"publish_posts";b:1;s:10:"edit_pages";b:1;s:4:"read";b:1;s:7:"level_7";b:1;s:7:"level_6";b:1;s:7:"level_5";b:1;s:7:"level_4";b:1;s:7:"level_3";b:1;s:7:"level_2";b:1;s:7:"level_1";b:1;s:7:"level_0";b:1;s:17:"edit_others_pages";b:1;s:20:"edit_published_pages";b:1;s:13:"publish_pages";b:1;s:12:"delete_pages";b:1;s:19:"delete_others_pages";b:1;s:22:"delete_published_pages";b:1;s:12:"delete_posts";b:1;s:19:"delete_others_posts";b:1;s:22:"delete_published_posts";b:1;s:20:"delete_private_posts";b:1;s:18:"edit_private_posts";b:1;s:18:"read_private_posts";b:1;s:20:"delete_private_pages";b:1;s:18:"edit_private_pages";b:1;s:18:"read_private_pages";b:1;}}s:6:"author";a:2:{s:4:"name";s:6:"Author";s:12:"capabilities";a:10:{s:12:"upload_files";b:1;s:10:"edit_posts";b:1;s:20:"edit_published_posts";b:1;s:13:"publish_posts";b:1;s:4:"read";b:1;s:7:"level_2";b:1;s:7:"level_1";b:1;s:7:"level_0";b:1;s:12:"delete_posts";b:1;s:22:"delete_published_posts";b:1;}}s:11:"contributor";a:2:{s:4:"name";s:11:"Contributor";s:12:"capabilities";a:5:{s:10:"edit_posts";b:1;s:4:"read";b:1;s:7:"level_1";b:1;s:7:"level_0";b:1;s:12:"delete_posts";b:1;}}s:10:"subscriber";a:2:{s:4:"name";s:10:"Subscriber";s:12:"capabilities";a:2:{s:4:"read";b:1;s:7:"level_0";b:1;}}}
+options	-	option_name=widget_woocommerce_brand_nav
+options	-	option_name=widget_woocommerce_layered_nav
+options	-	option_name=widget_woocommerce_layered_nav_filters
+options	-	option_name=widget_woocommerce_price_filter
+options	-	option_name=widget_woocommerce_product_categories
+options	-	option_name=widget_woocommerce_product_search
+options	-	option_name=widget_woocommerce_product_tag_cloud
+options	-	option_name=widget_woocommerce_products
+options	-	option_name=widget_woocommerce_rating_filter
+options	-	option_name=widget_woocommerce_recent_reviews
+options	-	option_name=widget_woocommerce_recently_viewed_products
+options	-	option_name=widget_woocommerce_top_rated_products
+options	-	option_name=widget_woocommerce_widget_cart
+options	-	option_name=woocommerce_address_autocomplete_enabled
+options	-	option_name=woocommerce_admin_install_timestamp
+options	-	option_name=woocommerce_admin_notices
+options	-	option_name=woocommerce_all_except_countries
+options	-	option_name=woocommerce_allow_bulk_remove_personal_data
+options	-	option_name=woocommerce_allow_tracking
+options	-	option_name=woocommerce_allowed_countries
+options	-	option_name=woocommerce_analytics_enabled
+options	-	option_name=woocommerce_anonymize_completed_orders
+options	-	option_name=woocommerce_anonymize_refunded_orders
+options	-	option_name=woocommerce_attribute_lookup_direct_updates
+options	-	option_name=woocommerce_attribute_lookup_enabled
+options	-	option_name=woocommerce_attribute_lookup_optimized_updates
+options	-	option_name=woocommerce_calc_discounts_sequentially
+options	-	option_name=woocommerce_calc_taxes
+options	-	option_name=woocommerce_cart_page_id
+options	-	option_name=woocommerce_cart_redirect_after_add
+options	-	option_name=woocommerce_cart_save_for_later_enabled
+options	-	option_name=woocommerce_checkout_highlight_required_fields
+options	-	option_name=woocommerce_checkout_order_received_endpoint
+options	-	option_name=woocommerce_checkout_page_id
+options	-	option_name=woocommerce_checkout_pay_endpoint
+options	-	option_name=woocommerce_checkout_privacy_policy_text
+options	-	option_name=woocommerce_currency
+options	-	option_name=woocommerce_currency_pos
+options	-	option_name=woocommerce_custom_orders_table_enabled
+options	-	option_name=woocommerce_db_version
+options	-	option_name=woocommerce_default_country
+options	-	option_name=woocommerce_default_customer_address
+options	-	option_name=woocommerce_delete_inactive_accounts
+options	-	option_name=woocommerce_demo_store
+options	-	option_name=woocommerce_dimension_unit
+options	-	option_name=woocommerce_downloads_add_hash_to_filename
+options	-	option_name=woocommerce_downloads_count_partial
+options	-	option_name=woocommerce_downloads_deliver_inline
+options	-	option_name=woocommerce_downloads_grant_access_after_payment
+options	-	option_name=woocommerce_downloads_redirect_fallback_allowed
+options	-	option_name=woocommerce_downloads_require_login
+options	-	option_name=woocommerce_email_auto_sync_with_theme
+options	-	option_name=woocommerce_email_background_color
+options	-	option_name=woocommerce_email_base_color
+options	-	option_name=woocommerce_email_body_background_color
+options	-	option_name=woocommerce_email_font_family
+options	-	option_name=woocommerce_email_footer_text
+options	-	option_name=woocommerce_email_footer_text_color
+options	-	option_name=woocommerce_email_from_address
+options	-	option_name=woocommerce_email_header_alignment
+options	-	option_name=woocommerce_email_header_image
+options	-	option_name=woocommerce_email_header_image_width
+options	-	option_name=woocommerce_email_improvements_disabled_count
+options	-	option_name=woocommerce_email_improvements_first_disabled_at
+options	-	option_name=woocommerce_email_improvements_last_disabled_at
+options	-	option_name=woocommerce_email_reply_to_address
+options	-	option_name=woocommerce_email_reply_to_enabled
+options	-	option_name=woocommerce_email_reply_to_name
+options	-	option_name=woocommerce_email_text_color
+options	-	option_name=woocommerce_enable_ajax_add_to_cart
+options	-	option_name=woocommerce_enable_checkout_login_reminder
+options	-	option_name=woocommerce_enable_coupons
+options	-	option_name=woocommerce_enable_delayed_account_creation
+options	-	option_name=woocommerce_enable_guest_checkout
+options	-	option_name=woocommerce_enable_myaccount_registration
+options	-	option_name=woocommerce_enable_review_rating
+options	-	option_name=woocommerce_enable_reviews
+options	-	option_name=woocommerce_enable_shipping_calc
+options	-	option_name=woocommerce_enable_signup_and_login_from_checkout
+options	-	option_name=woocommerce_erasure_request_removes_download_data
+options	-	option_name=woocommerce_erasure_request_removes_order_data
+options	-	option_name=woocommerce_feature_block_editor_unified_assets_enabled
+options	-	option_name=woocommerce_feature_block_email_editor_enabled
+options	-	option_name=woocommerce_feature_blueprint_enabled
+options	-	option_name=woocommerce_feature_cost_of_goods_sold_enabled
+options	-	option_name=woocommerce_feature_customer_review_request_enabled
+options	-	option_name=woocommerce_feature_customer_stock_notifications_enabled
+options	-	option_name=woocommerce_feature_deferred_transactional_emails_enabled
+options	-	option_name=woocommerce_feature_destroy-empty-sessions_enabled
+options	-	option_name=woocommerce_feature_email_improvements_enabled
+options	-	option_name=woocommerce_feature_extensible_abilities_enabled
+options	-	option_name=woocommerce_feature_order_attribution_enabled
+options	-	option_name=woocommerce_feature_order_withdrawal_enabled
+options	-	option_name=woocommerce_feature_product_gallery_videos_enabled
+options	-	option_name=woocommerce_feature_product_instance_caching_enabled
+options	-	option_name=woocommerce_feature_rate_limit_checkout_enabled
+options	-	option_name=woocommerce_feature_remote_logging_enabled
+options	-	option_name=woocommerce_feature_rest_api_caching_enabled
+options	-	option_name=woocommerce_feature_wc_visual_attribute_enabled
+options	-	option_name=woocommerce_file_download_method
+options	-	option_name=woocommerce_force_ssl_checkout
+options	-	option_name=woocommerce_hide_out_of_stock_items
+options	-	option_name=woocommerce_hold_stock_minutes
+options	-	option_name=woocommerce_hpos_datastore_caching_enabled
+options	-	option_name=woocommerce_hpos_fts_index_enabled
+options	-	option_name=woocommerce_inbox_variant_assignment
+options	-	option_name=woocommerce_logout_endpoint
+options	-	option_name=woocommerce_manage_stock
+options	-	option_name=woocommerce_maxmind_geolocation_settings
+options	-	option_name=woocommerce_myaccount_add_payment_method_endpoint
+options	-	option_name=woocommerce_myaccount_delete_payment_method_endpoint
+options	-	option_name=woocommerce_myaccount_downloads_endpoint
+options	-	option_name=woocommerce_myaccount_edit_account_endpoint
+options	-	option_name=woocommerce_myaccount_edit_address_endpoint
+options	-	option_name=woocommerce_myaccount_lost_password_endpoint
+options	-	option_name=woocommerce_myaccount_orders_endpoint
+options	-	option_name=woocommerce_myaccount_page_id
+options	-	option_name=woocommerce_myaccount_payment_methods_endpoint
+options	-	option_name=woocommerce_myaccount_set_default_payment_method_endpoint
+options	-	option_name=woocommerce_myaccount_view_order_endpoint
+options	-	option_name=woocommerce_newly_installed
+options	-	option_name=woocommerce_notify_backorder
+options	-	option_name=woocommerce_notify_low_stock
+options	-	option_name=woocommerce_notify_low_stock_amount
+options	-	option_name=woocommerce_notify_no_stock
+options	-	option_name=woocommerce_notify_no_stock_amount
+options	-	option_name=woocommerce_order_stats_has_fulfillment_column
+options	-	option_name=woocommerce_paypal_settings
+options	-	option_name=woocommerce_permalinks
+options	-	option_name=woocommerce_placeholder_image
+options	-	option_name=woocommerce_pos_refund_returns_policy
+options	-	option_name=woocommerce_pos_store_address
+options	-	option_name=woocommerce_pos_store_email
+options	-	option_name=woocommerce_pos_store_phone
+options	-	option_name=woocommerce_price_decimal_sep
+options	-	option_name=woocommerce_price_display_suffix
+options	-	option_name=woocommerce_price_num_decimals
+options	-	option_name=woocommerce_price_thousand_sep
+options	-	option_name=woocommerce_prices_include_tax
+options	-	option_name=woocommerce_product_match_featured_image_by_sku
+options	-	option_name=woocommerce_product_wishlist_enabled
+options	-	option_name=woocommerce_queue_flush_rewrite_rules
+options	-	option_name=woocommerce_refund_returns_page_id
+options	-	option_name=woocommerce_registration_generate_password
+options	-	option_name=woocommerce_registration_generate_username
+options	-	option_name=woocommerce_registration_privacy_policy_text
+options	-	option_name=woocommerce_remote_variant_assignment
+options	-	option_name=woocommerce_review_rating_required
+options	-	option_name=woocommerce_review_rating_verification_label
+options	-	option_name=woocommerce_review_rating_verification_required
+options	-	option_name=woocommerce_schema_version
+options	-	option_name=woocommerce_ship_to_countries
+options	-	option_name=woocommerce_ship_to_destination
+options	-	option_name=woocommerce_shipping_cost_requires_address
+options	-	option_name=woocommerce_shipping_debug_mode
+options	-	option_name=woocommerce_shipping_hide_rates_when_free
+options	-	option_name=woocommerce_shipping_tax_class
+options	-	option_name=woocommerce_shop_page_id
+options	-	option_name=woocommerce_show_marketplace_suggestions
+options	-	option_name=woocommerce_single_image_width
+options	-	option_name=woocommerce_specific_allowed_countries
+options	-	option_name=woocommerce_specific_ship_to_countries
+options	-	option_name=woocommerce_stock_email_recipient
+options	-	option_name=woocommerce_stock_format
+options	-	option_name=woocommerce_store_address
+options	-	option_name=woocommerce_store_address_2
+options	-	option_name=woocommerce_store_city
+options	-	option_name=woocommerce_store_id
+options	-	option_name=woocommerce_store_postcode
+options	-	option_name=woocommerce_tax_based_on
+options	-	option_name=woocommerce_tax_classes
+options	-	option_name=woocommerce_tax_display_cart
+options	-	option_name=woocommerce_tax_display_shop
+options	-	option_name=woocommerce_tax_round_at_subtotal
+options	-	option_name=woocommerce_tax_total_display
+options	-	option_name=woocommerce_terms_page_id
+options	-	option_name=woocommerce_thumbnail_image_width
+options	-	option_name=woocommerce_trash_cancelled_orders
+options	-	option_name=woocommerce_trash_failed_orders
+options	-	option_name=woocommerce_trash_pending_orders
+options	-	option_name=woocommerce_unforce_ssl_checkout
+options	-	option_name=woocommerce_version
+options	-	option_name=woocommerce_weight_unit
+postmeta	+	meta_id=%id%	post_id=6	meta_key=_wp_desired_post_slug	meta_value=shop
+postmeta	+	meta_id=%id%	post_id=6	meta_key=_wp_trash_meta_status	meta_value=publish
+postmeta	+	meta_id=%id%	post_id=6	meta_key=_wp_trash_meta_time	meta_value=%now%
+postmeta	+	meta_id=%id%	post_id=7	meta_key=_wp_desired_post_slug	meta_value=cart
+postmeta	+	meta_id=%id%	post_id=7	meta_key=_wp_trash_meta_status	meta_value=publish
+postmeta	+	meta_id=%id%	post_id=7	meta_key=_wp_trash_meta_time	meta_value=%now%
+postmeta	+	meta_id=%id%	post_id=8	meta_key=_wp_desired_post_slug	meta_value=checkout
+postmeta	+	meta_id=%id%	post_id=8	meta_key=_wp_trash_meta_status	meta_value=publish
+postmeta	+	meta_id=%id%	post_id=8	meta_key=_wp_trash_meta_time	meta_value=%now%
+postmeta	+	meta_id=%id%	post_id=9	meta_key=_wp_desired_post_slug	meta_value=my-account
+postmeta	+	meta_id=%id%	post_id=9	meta_key=_wp_trash_meta_status	meta_value=publish
+postmeta	+	meta_id=%id%	post_id=9	meta_key=_wp_trash_meta_time	meta_value=%now%
+postmeta	-	post_id=5	meta_key=_wp_attached_file	meta_value=woocommerce-placeholder.webp
+postmeta	-	post_id=5	meta_key=_wp_attachment_metadata	meta_value=a:6:{s:5:"width";i:1200;s:6:"height";i:1200;s:4:"file";s:28:"woocommerce-placeholder.webp";s:8:"filesize";i:9892;s:5:"sizes";a:4:{s:6:"medium";a:5:{s:4:"file";s:36:"woocommerce-placeholder-300x300.webp";s:5:"width";i:300;s:6:"height";i:300;s:9:"mime-type";s:10:"image/webp";s:8:"filesize";i:1760;}s:5:"large";a:5:{s:4:"file";s:38:"woocommerce-placeholder-1024x1024.webp";s:5:"width";i:1024;s:6:"height";i:1024;s:9:"mime-type";s:10:"image/webp";s:8:"filesize";i:6324;}s:9:"thumbnail";a:5:{s:4:"file";s:36:"woocommerce-placeholder-150x150.webp";s:5:"width";i:150;s:6:"height";i:150;s:9:"mime-type";s:10:"image/webp";s:8:"filesize";i:1082;}s:12:"medium_large";a:5:{s:4:"file";s:36:"woocommerce-placeholder-768x768.webp";s:5:"width";i:768;s:6:"height";i:768;s:9:"mime-type";s:10:"image/webp";s:8:"filesize";i:4394;}}s:10:"image_meta";a:13:{s:8:"aperture";s:1:"0";s:6:"credit";s:0:"";s:6:"camera";s:0:"";s:7:"caption";s:0:"";s:17:"created_timestamp";s:1:"0";s:9:"copyright";s:0:"";s:12:"focal_length";s:1:"0";s:3:"iso";s:1:"0";s:13:"shutter_speed";s:1:"0";s:5:"title";s:0:"";s:11:"orientation";s:1:"0";s:8:"keywords";a:0:{}s:3:"alt";s:0:"";}}
+posts	+	ID=%id%	post_author=1	post_date=%now%	post_date_gmt=%now%	post_content=	post_title=Shop	post_excerpt=	post_status=inherit	comment_status=closed	ping_status=closed	post_password=	post_name=6-revision-v1	to_ping=	pinged=	post_modified=%now%	post_modified_gmt=%now%	post_content_filtered=	post_parent=6	guid=http://127.0.0.1:18060/?p\x3d11	menu_order=0	post_type=revision	post_mime_type=	comment_count=0
+posts	+	ID=%id%	post_author=1	post_date=%now%	post_date_gmt=%now%	post_content=<!--\x20wp:woocommerce/cart\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart\x20alignwide\x20is-loading"><!--\x20wp:woocommerce/filled-cart-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-filled-cart-block"><!--\x20wp:woocommerce/cart-items-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-items-block"><!--\x20wp:woocommerce/cart-line-items-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-line-items-block"></div>\x0a<!--\x20/wp:woocommerce/cart-line-items-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/product-collection\x20{"queryId":0,"query":{"perPage":3,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"dimensions":{"widthType":"fill"},"collection":"woocommerce/product-collection/cross-sells","hideControls":["filterable"],"queryContextIncludes":["collection"]}\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-product-collection"><!--\x20wp:pattern\x20{"slug":"woocommerce/cart-cross-sells-message"}\x20/-->\x0a\x0a<!--\x20wp:woocommerce/product-template\x20-->\x0a<!--\x20wp:woocommerce/product-image\x20{"showSaleBadge":false,"imageSizing":"thumbnail"}\x20-->\x0a<!--\x20wp:woocommerce/product-sale-badge\x20{"align":"right"}\x20/-->\x0a<!--\x20/wp:woocommerce/product-image\x20-->\x0a\x0a<!--\x20wp:post-title\x20{"textAlign":"center","isLink":true,"style":{"spacing":{"margin":{"bottom":"0.75rem","top":"0"}},"typography":{"lineHeight":"1.4"}},"fontSize":"medium","__woocommerceNamespace":"woocommerce/product-collection/product-title"}\x20/-->\x0a\x0a<!--\x20wp:woocommerce/product-price\x20{"textAlign":"center","fontSize":"small"}\x20/-->\x0a\x0a<!--\x20wp:woocommerce/product-button\x20{"textAlign":"center","fontSize":"small"}\x20/-->\x0a<!--\x20/wp:woocommerce/product-template\x20--></div>\x0a<!--\x20/wp:woocommerce/product-collection\x20--></div>\x0a\x0a<!--\x20/wp:woocommerce/cart-items-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/cart-totals-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-totals-block"><!--\x20wp:woocommerce/cart-order-summary-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-order-summary-block"><!--\x20wp:woocommerce/cart-order-summary-heading-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-order-summary-heading-block"></div>\x0a<!--\x20/wp:woocommerce/cart-order-summary-heading-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/cart-order-summary-coupon-form-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-order-summary-coupon-form-block"></div>\x0a<!--\x20/wp:woocommerce/cart-order-summary-coupon-form-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/cart-order-summary-subtotal-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-order-summary-subtotal-block"></div>\x0a<!--\x20/wp:woocommerce/cart-order-summary-subtotal-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/cart-order-summary-fee-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-order-summary-fee-block"></div>\x0a<!--\x20/wp:woocommerce/cart-order-summary-fee-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/cart-order-summary-discount-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-order-summary-discount-block"></div>\x0a<!--\x20/wp:woocommerce/cart-order-summary-discount-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/cart-order-summary-shipping-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-order-summary-shipping-block"></div>\x0a<!--\x20/wp:woocommerce/cart-order-summary-shipping-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/cart-order-summary-taxes-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-order-summary-taxes-block"></div>\x0a<!--\x20/wp:woocommerce/cart-order-summary-taxes-block\x20--></div>\x0a<!--\x20/wp:woocommerce/cart-order-summary-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/cart-express-payment-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-express-payment-block"></div>\x0a<!--\x20/wp:woocommerce/cart-express-payment-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/proceed-to-checkout-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-proceed-to-checkout-block"></div>\x0a<!--\x20/wp:woocommerce/proceed-to-checkout-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/cart-accepted-payment-methods-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-cart-accepted-payment-methods-block"></div>\x0a<!--\x20/wp:woocommerce/cart-accepted-payment-methods-block\x20--></div>\x0a<!--\x20/wp:woocommerce/cart-totals-block\x20--></div>\x0a<!--\x20/wp:woocommerce/filled-cart-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/empty-cart-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-empty-cart-block"><!--\x20wp:pattern\x20{"slug":"woocommerce/cart-empty-message"}\x20/-->\x0a\x0a<!--\x20wp:spacer\x20{"height":"40px"}\x20-->\x0a<div\x20style\x3d"height:40px"\x20aria-hidden\x3d"true"\x20class\x3d"wp-block-spacer"></div>\x0a<!--\x20/wp:spacer\x20-->\x0a\x0a<!--\x20wp:pattern\x20{"slug":"woocommerce/cart-new-in-store-message"}\x20/-->\x0a\x0a<!--\x20wp:woocommerce/product-new\x20{"columns":4,"rows":1}\x20/--></div>\x0a<!--\x20/wp:woocommerce/empty-cart-block\x20--></div>\x0a<!--\x20/wp:woocommerce/cart\x20-->	post_title=Cart	post_excerpt=	post_status=inherit	comment_status=closed	ping_status=closed	post_password=	post_name=7-revision-v1	to_ping=	pinged=	post_modified=%now%	post_modified_gmt=%now%	post_content_filtered=	post_parent=7	guid=http://127.0.0.1:18060/?p\x3d12	menu_order=0	post_type=revision	post_mime_type=	comment_count=0
+posts	+	ID=%id%	post_author=1	post_date=%now%	post_date_gmt=%now%	post_content=<!--\x20wp:woocommerce/checkout\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout\x20alignwide\x20wc-block-checkout\x20is-loading"><!--\x20wp:woocommerce/checkout-fields-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-fields-block"><!--\x20wp:woocommerce/checkout-express-payment-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-express-payment-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-express-payment-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-contact-information-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-contact-information-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-contact-information-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-shipping-method-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-shipping-method-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-shipping-method-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-pickup-options-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-pickup-options-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-pickup-options-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-shipping-address-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-shipping-address-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-shipping-address-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-billing-address-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-billing-address-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-billing-address-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-shipping-methods-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-shipping-methods-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-shipping-methods-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-payment-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-payment-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-payment-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-additional-information-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-additional-information-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-additional-information-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-order-note-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-order-note-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-order-note-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-terms-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-terms-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-terms-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-actions-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-actions-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-actions-block\x20--></div>\x0a<!--\x20/wp:woocommerce/checkout-fields-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-totals-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-totals-block"><!--\x20wp:woocommerce/checkout-order-summary-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-order-summary-block"><!--\x20wp:woocommerce/checkout-order-summary-cart-items-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-order-summary-cart-items-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-order-summary-cart-items-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-order-summary-coupon-form-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-order-summary-coupon-form-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-order-summary-coupon-form-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-order-summary-subtotal-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-order-summary-subtotal-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-order-summary-subtotal-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-order-summary-fee-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-order-summary-fee-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-order-summary-fee-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-order-summary-discount-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-order-summary-discount-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-order-summary-discount-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-order-summary-shipping-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-order-summary-shipping-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-order-summary-shipping-block\x20-->\x0a\x0a<!--\x20wp:woocommerce/checkout-order-summary-taxes-block\x20-->\x0a<div\x20class\x3d"wp-block-woocommerce-checkout-order-summary-taxes-block"></div>\x0a<!--\x20/wp:woocommerce/checkout-order-summary-taxes-block\x20--></div>\x0a<!--\x20/wp:woocommerce/checkout-order-summary-block\x20--></div>\x0a<!--\x20/wp:woocommerce/checkout-totals-block\x20--></div>\x0a<!--\x20/wp:woocommerce/checkout\x20-->	post_title=Checkout	post_excerpt=	post_status=inherit	comment_status=closed	ping_status=closed	post_password=	post_name=8-revision-v1	to_ping=	pinged=	post_modified=%now%	post_modified_gmt=%now%	post_content_filtered=	post_parent=8	guid=http://127.0.0.1:18060/?p\x3d13	menu_order=0	post_type=revision	post_mime_type=	comment_count=0
+posts	+	ID=%id%	post_author=1	post_date=%now%	post_date_gmt=%now%	post_content=<!--\x20wp:shortcode\x20-->[woocommerce_my_account]<!--\x20/wp:shortcode\x20-->	post_title=My\x20account	post_excerpt=	post_status=inherit	comment_status=closed	ping_status=closed	post_password=	post_name=9-revision-v1	to_ping=	pinged=	post_modified=%now%	post_modified_gmt=%now%	post_content_filtered=	post_parent=9	guid=http://127.0.0.1:18060/?p\x3d14	menu_order=0	post_type=revision	post_mime_type=	comment_count=0
+posts	~	ID=%id%	post_status=trash	post_name=shop__trashed	post_modified=%now%	post_modified_gmt=%now%
+posts	~	ID=%id%	post_status=trash	post_name=cart__trashed	post_modified=%now%	post_modified_gmt=%now%
+posts	~	ID=%id%	post_status=trash	post_name=checkout__trashed	post_modified=%now%	post_modified_gmt=%now%
+posts	~	ID=%id%	post_status=trash	post_name=my-account__trashed	post_modified=%now%	post_modified_gmt=%now%
+posts	-	ID=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+term_taxonomy	-	term_taxonomy_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+terms	-	term_id=%id%
+wc_admin_note_actions	dropped
+wc_admin_notes	dropped
+wc_category_lookup	dropped
+wc_customer_lookup	dropped
+wc_download_log	dropped
+wc_order_coupon_lookup	dropped
+wc_order_product_lookup	dropped
+wc_order_stats	dropped
+wc_order_tax_lookup	dropped
+wc_product_attributes_lookup	dropped
+wc_product_download_directories	dropped
+wc_product_meta_lookup	dropped
+wc_rate_limits	dropped
+wc_reserved_stock	dropped
+wc_stock_notificationmeta	dropped
+wc_stock_notifications	dropped
+wc_tax_rate_classes	dropped
+wc_webhooks	dropped
+woocommerce_api_keys	dropped
+woocommerce_attribute_taxonomies	dropped
+woocommerce_downloadable_product_permissions	dropped
+woocommerce_log	dropped
+woocommerce_order_itemmeta	dropped
+woocommerce_order_items	dropped
+woocommerce_payment_tokenmeta	dropped
+woocommerce_payment_tokens	dropped
+woocommerce_sessions	dropped
+woocommerce_shipping_zone_locations	dropped
+woocommerce_shipping_zone_methods	dropped
+woocommerce_shipping_zones	dropped
+woocommerce_tax_rate_locations	dropped
+woocommerce_tax_rates	dropped
