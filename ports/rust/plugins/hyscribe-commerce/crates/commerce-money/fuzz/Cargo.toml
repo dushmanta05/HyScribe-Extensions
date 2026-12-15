@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# commerce-money's fuzz targets. Needs nightly:
+#   cargo +nightly fuzz run format_decimal
+[package]
+name = "commerce-money-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# Its own workspace root, outside the repository's workspace.
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+commerce-money = { path = ".." }
+
+[[bin]]
+name = "format_decimal"
+path = "fuzz_targets/format_decimal.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "normalize"
+path = "fuzz_targets/normalize.rs"
+test = false
+doc = false
+bench = false

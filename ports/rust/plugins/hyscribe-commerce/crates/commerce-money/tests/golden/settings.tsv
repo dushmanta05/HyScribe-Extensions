@@ -1,0 +1,121 @@
+# settings: 20000 cases from seed 18, recorded by reference/golden.php from WooCommerce 11.3.2 on PHP 8.4.28
+s:BHD	s:left_space	s:+5	s:ab	s: 	i:5	s:ab	s: 	s:%1$s&nbsp;%2$s	i:7
+s:BTC	n	s:abc	s:,	s:\\,	i:0	s:,	s:,	s:%1$s%2$s	i:6
+s:CHF	s:0	s:-4	s: 	s:&nbsp;	i:4	s: 	s:&nbsp;	s:%1$s%2$s	i:6
+s:EUR	s:right	s:2.9	s:.	s:\\,	i:2	s:.	s:,	s:%2$s%1$s	i:6
+s:	s:right	n	s:\\,	s: 	i:2	s:,	s: 	s:%2$s%1$s	i:6
+s:USD	s:	s:2.9	s:.	s: 	i:2	s:.	s: 	s:%1$s%2$s	i:6
+s:USD	s:right_space 	s:8	s:	s:,	i:8	s:.	s:,	s:%1$s%2$s	i:10
+s:LBP	s: left	s:1	s: 	s:&nbsp;	i:1	s: 	s:&nbsp;	s:%1$s%2$s	i:6
+s:XYZ	s:left_space	n	s:ab	n	i:2	s:ab	s:	s:%1$s&nbsp;%2$s	i:6
+s:GBP	s:right	s:	s:.	s:ab	i:0	s:.	s:ab	s:%2$s%1$s	i:6
+s:BTC	s:left_space	s:4	n	s:ab	i:4	s:.	s:ab	s:%1$s&nbsp;%2$s	i:6
+s:USD	s:right	s:2.9	n	s:,	i:2	s:.	s:,	s:%2$s%1$s	i:6
+s:JPY	s:left	s:3	s:0	s:'	i:3	s:.	s:'	s:%1$s%2$s	i:6
+s:BHD	s:left_space	s:4	s:.	s:.	i:4	s:.	s:.	s:%1$s&nbsp;%2$s	i:6
+s:XYZ	s:right	n	s:ab	s: 	i:2	s:ab	s: 	s:%2$s%1$s	i:6
+s:KWD	s:LEFT	s:3	s:٫	n	i:3	s:٫	s:	s:%1$s%2$s	i:6
+s:USDT	s:LEFT	n	s:٫	s:0	i:2	s:٫	s:0	s:%1$s%2$s	i:6
+s:0	s:right_space	s:8	s:٫	s:.	i:8	s:٫	s:.	s:%2$s&nbsp;%1$s	i:10
+s:	n	s:1e1	n	s:&nbsp;	i:10	s:.	s:&nbsp;	s:%1$s%2$s	i:12
+s:CHF	s:	s:2	s:ab	s:\\,	i:2	s:ab	s:,	s:%1$s%2$s	i:6
+s:XYZ	s:right	s:2	n	s:0	i:2	s:.	s:0	s:%2$s%1$s	i:6
+s:INR	s: left	s:1e1	s:0	s:,	i:10	s:.	s:,	s:%1$s%2$s	i:12
+s:usd	n	s:abc	s:&nbsp;	s:,	i:0	s:&nbsp;	s:,	s:%1$s%2$s	i:6
+s:	s:left_space	s:abc	s:,	s:.	i:0	s:,	s:.	s:%1$s&nbsp;%2$s	i:6
+s:	s:left_space	s:0	s:ab	s:\\,	i:0	s:ab	s:,	s:%1$s&nbsp;%2$s	i:6
+s:CHF	s:right	s:3	s:	n	i:3	s:.	s:	s:%2$s%1$s	i:6
+s:USD	n	s:1e400	n	s:0	i:0	s:.	s:0	s:%1$s%2$s	i:6
+s:BHD	s:	s: 3	s:\\,	n	i:3	s:,	s:	s:%1$s%2$s	i:6
+s:INR	s:left_space	s:0x10	s:.	s:,	i:0	s:.	s:,	s:%1$s&nbsp;%2$s	i:6
+s:JPY	s:left_space	s:4294967295	s:'	s:\\,	i:4294967295	s:'	s:,	s:%1$s&nbsp;%2$s	i:4294967297
+s:LBP	s:LEFT	s: 3	s:\\,	s:	i:3	s:,	s:	s:%1$s%2$s	i:6
+s:VND	n	s:4294967295	s: 	n	i:4294967295	s: 	s:	s:%1$s%2$s	i:4294967297
+s:JPY	s:0	s:3abc	s:0	s:'	i:3	s:.	s:'	s:%1$s%2$s	i:6
+s:VND	s:	s:0	s: 	s: 	i:0	s: 	s: 	s:%1$s%2$s	i:6
+s:usd	s:left_space	s: 3	s:\\,	n	i:3	s:,	s:	s:%1$s&nbsp;%2$s	i:6
+s:USDT	s:	s:3	s:'	s:&nbsp;	i:3	s:'	s:&nbsp;	s:%1$s%2$s	i:6
+s:ZAR	n	s:2	n	s:\\,	i:2	s:.	s:,	s:%1$s%2$s	i:6
+s:EUR	s: left	s:+5	n	s: 	i:5	s:.	s: 	s:%1$s%2$s	i:7
+s:USD	n	s:2.9	s:0	s:.	i:2	s:.	s:.	s:%1$s%2$s	i:6
+s:BHD	s:LEFT	n	s:,	s:&nbsp;	i:2	s:,	s:&nbsp;	s:%1$s%2$s	i:6
+n	s:right_space	s:3	s:.	s:\\,	i:3	s:.	s:,	s:%2$s&nbsp;%1$s	i:6
+s:BTC	s:left	s:abc	s:'	s:'	i:0	s:'	s:'	s:%1$s%2$s	i:6
+s:ZAR	s:right	s:+5	s:\\,	s:.	i:5	s:,	s:.	s:%2$s%1$s	i:7
+s:ZAR	s: left	s:2.9	s:0	s:0	i:2	s:.	s:0	s:%1$s%2$s	i:6
+s:usd	n	s:-4	s:'	s:,	i:4	s:'	s:,	s:%1$s%2$s	i:6
+s:0	s:right	s:3abc	s:'	s:'	i:3	s:'	s:'	s:%2$s%1$s	i:6
+s:	s:right_space	s:1e400	s:	s:٫	i:0	s:.	s:٫	s:%2$s&nbsp;%1$s	i:6
+s:	s: left	s:+5	s:'	s:ab	i:5	s:'	s:ab	s:%1$s%2$s	i:7
+s:INR	n	s:3abc	s: 	s: 	i:3	s: 	s: 	s:%1$s%2$s	i:6
+s:BTC	n	s:1e400	s:0	s:0	i:0	s:.	s:0	s:%1$s%2$s	i:6
+s:JPY	s:LEFT	s:1	s:,	s:٫	i:1	s:,	s:٫	s:%1$s%2$s	i:6
+s:LBP	s:right	s:3 	s:.	s:.	i:3	s:.	s:.	s:%2$s%1$s	i:6
+n	s:right_space 	s:3abc	n	s: 	i:3	s:.	s: 	s:%1$s%2$s	i:6
+s:EUR	s:0	s:8	s:&nbsp;	s:'	i:8	s:&nbsp;	s:'	s:%1$s%2$s	i:10
+s:XYZ	s:right_space 	s:4	s:	n	i:4	s:.	s:	s:%1$s%2$s	i:6
+s:LBP	s:right_space	s:0x10	s: 	s:,	i:0	s: 	s:,	s:%2$s&nbsp;%1$s	i:6
+n	s:LEFT	s:4	s:	s:&nbsp;	i:4	s:.	s:&nbsp;	s:%1$s%2$s	i:6
+s:USDT	s: left	s:1e400	n	s:٫	i:0	s:.	s:٫	s:%1$s%2$s	i:6
+s:XYZ	s: left	s:3abc	s:	s:ab	i:3	s:.	s:ab	s:%1$s%2$s	i:6
+s:USDT	n	s:4294967295	s:&nbsp;	s:ab	i:4294967295	s:&nbsp;	s:ab	s:%1$s%2$s	i:4294967297
+s:BHD	s:LEFT	s:1e1	s:0	s:&nbsp;	i:10	s:.	s:&nbsp;	s:%1$s%2$s	i:12
+s:BTC	s:	s:3abc	s:.	s:,	i:3	s:.	s:,	s:%1$s%2$s	i:6
+n	s:left_space	s:+5	s:0	s:ab	i:5	s:.	s:ab	s:%1$s&nbsp;%2$s	i:7
+s:VND	n	s:3abc	s:\\,	s:ab	i:3	s:,	s:ab	s:%1$s%2$s	i:6
+s:GBP	s:	s:2	s:&nbsp;	s:\\,	i:2	s:&nbsp;	s:,	s:%1$s%2$s	i:6
+n	s:left_space	s:	s:٫	s:٫	i:0	s:٫	s:٫	s:%1$s&nbsp;%2$s	i:6
+s:JPY	s:	s:2.9	s:'	s: 	i:2	s:'	s: 	s:%1$s%2$s	i:6
+s:USD	s: left	s:0x10	s:&nbsp;	s:٫	i:0	s:&nbsp;	s:٫	s:%1$s%2$s	i:6
+s:LBP	s:	s:3	s:\\,	s:,	i:3	s:,	s:,	s:%1$s%2$s	i:6
+s:GBP	s:0	s:4	n	s:0	i:4	s:.	s:0	s:%1$s%2$s	i:6
+s:usd	s:0	s:abc	s:0	s:&nbsp;	i:0	s:.	s:&nbsp;	s:%1$s%2$s	i:6
+s:AED	s:0	s:3abc	s:\\,	s:\\,	i:3	s:,	s:,	s:%1$s%2$s	i:6
+s:XYZ	s: left	s:	s:0	s:\\,	i:0	s:.	s:,	s:%1$s%2$s	i:6
+s:CHF	s:right_space	n	s:0	s:0	i:2	s:.	s:0	s:%2$s&nbsp;%1$s	i:6
+s:LBP	s:right_space 	s:3 	s:,	s:.	i:3	s:,	s:.	s:%1$s%2$s	i:6
+s:LBP	s:right	s:4294967295	s:	s:'	i:4294967295	s:.	s:'	s:%2$s%1$s	i:4294967297
+n	s:	n	s:0	s:0	i:2	s:.	s:0	s:%1$s%2$s	i:6
+n	s:left_space	s:3 	s: 	s:0	i:3	s: 	s:0	s:%1$s&nbsp;%2$s	i:6
+s:BHD	s:LEFT	s:	s:0	s:.	i:0	s:.	s:.	s:%1$s%2$s	i:6
+s:USDT	s:0	n	s:.	s:0	i:2	s:.	s:0	s:%1$s%2$s	i:6
+s:KWD	s:right	s:2.9	s: 	s:.	i:2	s: 	s:.	s:%2$s%1$s	i:6
+n	s:right	s:abc	s: 	s:0	i:0	s: 	s:0	s:%2$s%1$s	i:6
+s:JPY	s:right_space 	s:+5	s:٫	s:,	i:5	s:٫	s:,	s:%1$s%2$s	i:7
+n	s:left	s:abc	s:ab	s:٫	i:0	s:ab	s:٫	s:%1$s%2$s	i:6
+n	s:left	s:1e400	s:'	s:'	i:0	s:'	s:'	s:%1$s%2$s	i:6
+s:USDT	s:left_space	s:3	s:&nbsp;	s:,	i:3	s:&nbsp;	s:,	s:%1$s&nbsp;%2$s	i:6
+s:GBP	s:right	s:8	s:.	s:.	i:8	s:.	s:.	s:%2$s%1$s	i:10
+s:USDT	n	s:2.9	n	s:'	i:2	s:.	s:'	s:%1$s%2$s	i:6
+s:INR	s:	s:-4	s:,	s:\\,	i:4	s:,	s:,	s:%1$s%2$s	i:6
+s:EUR	s:0	s:2	s:.	s:٫	i:2	s:.	s:٫	s:%1$s%2$s	i:6
+s:USD	s: left	s:4294967295	s:٫	s:&nbsp;	i:4294967295	s:٫	s:&nbsp;	s:%1$s%2$s	i:4294967297
+s:XOF	s:right	s:8	s: 	s:٫	i:8	s: 	s:٫	s:%2$s%1$s	i:10
+s:usd	s:	s:abc	s:'	s:0	i:0	s:'	s:0	s:%1$s%2$s	i:6
+s:VND	n	s:2.9	s:&nbsp;	s:&nbsp;	i:2	s:&nbsp;	s:&nbsp;	s:%1$s%2$s	i:6
+s:GBP	s:right	s:2.9	n	s:&nbsp;	i:2	s:.	s:&nbsp;	s:%2$s%1$s	i:6
+s:LBP	s:	s:3abc	s:0	s:&nbsp;	i:3	s:.	s:&nbsp;	s:%1$s%2$s	i:6
+n	s:right_space	s:4	s:\\,	s: 	i:4	s:,	s: 	s:%2$s&nbsp;%1$s	i:6
+s:JPY	s:LEFT	s:	s:&nbsp;	s:&nbsp;	i:0	s:&nbsp;	s:&nbsp;	s:%1$s%2$s	i:6
+n	s:right	n	s:&nbsp;	s: 	i:2	s:&nbsp;	s: 	s:%2$s%1$s	i:6
+s:USD	s:	s:-4	s:0	s:	i:4	s:.	s:	s:%1$s%2$s	i:6
+#chunk	0	059aebd6488dce22
+#chunk	1	0d2676b38c35807d
+#chunk	2	25665cb362da1d12
+#chunk	3	085d256044f91e45
+#chunk	4	64cdc2cd2906d849
+#chunk	5	9ae8056c4f726108
+#chunk	6	92e4d4850cb8efab
+#chunk	7	66079ac7d7a4c573
+#chunk	8	9b06752c79192c03
+#chunk	9	cc7cbe21212a8ce0
+#chunk	10	74412143ebed9e90
+#chunk	11	d41fb464728ee053
+#chunk	12	c388c2ea366d2093
+#chunk	13	d764d6cada464140
+#chunk	14	bc65707fc6578371
+#chunk	15	2f443002bd895248
+#chunk	16	03614b8b9ca3adf6
+#chunk	17	aefa46aa726fe7c0
+#chunk	18	6111b9e8c64e3559
+#chunk	19	571191c82a97df01

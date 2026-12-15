@@ -144,6 +144,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "commerce-money"
+version = "11.3.2"
+
+[[package]]
 name = "commerce-rest"
 version = "11.3.2"
 dependencies = [
