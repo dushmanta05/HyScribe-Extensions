@@ -699,7 +699,7 @@ struct Commerce;
 
 impl Plugin for Commerce {
     fn init() -> Result<(), String> {
-        super::register().map_err(|error| alloc::format!("{error:?}"))
+        crate::register().map_err(|error| alloc::format!("{error:?}"))
     }
 
     fn activate() -> Result<(), String> {
