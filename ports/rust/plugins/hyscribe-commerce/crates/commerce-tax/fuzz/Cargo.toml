@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# commerce-tax's fuzz targets. Need nightly:
+#   cargo +nightly fuzz run calc
+[package]
+name = "commerce-tax-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+commerce-tax = { path = ".." }
+
+[[bin]]
+name = "calc"
+path = "fuzz_targets/calc.rs"
+test = false
+doc = false
+bench = false

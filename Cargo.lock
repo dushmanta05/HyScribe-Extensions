@@ -169,6 +169,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "commerce-tax"
+version = "11.3.2"
+
+[[package]]
 name = "commerce-testkit"
 version = "11.3.2"
 
