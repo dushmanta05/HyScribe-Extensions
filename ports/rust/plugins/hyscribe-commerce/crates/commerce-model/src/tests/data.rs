@@ -5,7 +5,7 @@ use std::rc::Rc;
 use hyscribe_sdk::test::Host;
 use hyscribe_sdk::{SdkError, Value};
 
-use super::{Dummy, Log, at_site, dump, hex, lines, read};
+use super::{Dummy, Log, at_site, dump, lines, read};
 use crate::data::{CloneMode, Data, DataException, MetaData, MetaStore};
 use crate::prop::{Key, Prop};
 
@@ -305,5 +305,4 @@ fn data_matches_php() {
             assert_eq!(*step, case[i + 1], "{} op {i} {}", case[0], ops[i]);
         }
     }
-    let _ = hex("");
 }

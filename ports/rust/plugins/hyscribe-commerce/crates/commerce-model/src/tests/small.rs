@@ -4,7 +4,6 @@ use crate::helpers::{
     wc_bool_to_string, wc_clean_with, wc_sanitize_textarea_with, wc_string_to_bool, wc_strtolower,
 };
 use crate::php::{html_entity_decode, htmlspecialchars};
-use crate::prop::Prop;
 
 const HELPERS: &str = include_str!("../../tests/golden/helpers.tsv");
 
@@ -60,5 +59,4 @@ fn entities_match_php() {
         assert_eq!(hex(&html_entity_decode(&text)), row[2], "{text:?}");
         assert_eq!(hex(&htmlspecialchars(&text)), row[3], "{text:?}");
     }
-    let _ = Prop::Null;
 }

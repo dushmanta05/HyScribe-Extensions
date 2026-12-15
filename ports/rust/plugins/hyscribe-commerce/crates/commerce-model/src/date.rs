@@ -217,7 +217,7 @@ pub(crate) fn at_seconds(text: &str) -> Option<i64> {
     let (negative, digits) = text
         .strip_prefix('-')
         .map_or((false, text), |rest| (true, rest));
-    let (whole, rest) = number(digits, 18).filter(|(_, rest)| digits.len() - rest.len() > 0)?;
+    let (whole, rest) = number(digits, 18)?;
     let fraction = match rest.strip_prefix('.') {
         Some(fraction) => ((1..=6).contains(&fraction.len())
             && fraction.bytes().all(|b| b.is_ascii_digit()))

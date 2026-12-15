@@ -150,8 +150,7 @@ pub fn at_site<R>(
                     .strip_prefix("the test host has no ")
                     .unwrap()
                     .to_string();
-                let answer = if let Some(rest) = call.strip_prefix("wp_date(\"Z\", Some(") {
-                    let _ = rest;
+                let answer = if call.starts_with("wp_date(\"Z\", Some(") {
                     offset.to_string()
                 } else {
                     let local = call
