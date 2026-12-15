@@ -392,14 +392,20 @@ mod live {
     }
 
     #[test]
-    fn the_host_without_options_in_init_is_named() {
+    fn init_reads_the_options_the_host_serves() {
         let host = Host::<ContentTypes>::new();
+        host.init().unwrap();
+        let _ = ContentTypes::deactivate();
+    }
+
+    #[test]
+    fn a_host_refusing_options_in_init_is_named() {
+        let host = Host::<ContentTypes>::new();
+        host.state(|state| state.fails.insert("options.get"));
         let error = host.init().unwrap_err();
         let text = format!("{error:?}");
-        assert!(text.contains("needs options::get in init"));
-        assert!(text.contains("not in init"), "{text}");
+        assert!(text.contains("needs options::get in init"), "{text}");
         let _ = Value::Null;
-        let _ = ContentTypes::deactivate();
     }
 }
 
