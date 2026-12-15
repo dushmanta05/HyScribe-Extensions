@@ -129,6 +129,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "commerce-geo"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+ "serde_json",
+]
+
+[[package]]
 name = "commerce-install"
 version = "11.3.2"
 dependencies = [
