@@ -1,0 +1,201 @@
+# price: 100000 cases from seed 19, recorded by reference/golden.php from WooCommerce 11.3.2 on PHP 8.4.28
+s:VND	s:left	s:1e400	s:0	s:0	b:0	a[s:thousand_separator>s:0,s:currency>s:LBP,s:price_format>s:%2$s%1$s]	b:1	s:<span class="woocommerce-Price-amount amount"><bdi>1<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#x644;.&#x644;</span></bdi></span>
+s:EUR	s:	s:2.9	s:0	s: 	b:0	a[s:decimal_separator>s:\\,,s:price_format>s:%1$s&nbsp;%2$s,s:aria-hidden>b:1]	b:0	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&euro;</span>&nbsp;0\\,00</bdi></span>
+n	s:left	s:abc	s:&nbsp;	s:ab	b:0	a[s:price_format>s:%1$s%2$s,s:ex_tax_label>b:0]	d:c12b29acf479d503	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>890ab070</bdi></span>
+s:CHF	s:	s: 3	s:ab	s:,	b:1	a[s:currency>s:USD,s:price_format>s:%2$s%1$s,s:in_span>b:0,s:aria-hidden>b:1,s:ex_tax_label>b:1]	s:a#..#5.-	s:0&#36;
+s:CHF	s:	s:8	n	s:,	b:0	a[]	s:&#36;.	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#67;&#72;&#70;</span>0.00000000</bdi></span>
+s:BTC	s:right_space	n	s:&nbsp;	s:\\,	b:1	a[s:decimals>i:2,s:ex_tax_label>b:0]	s:&#36;..\n	s:<span class="woocommerce-Price-amount amount"><bdi>0&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#3647;</span></bdi></span>
+s:BHD	s:left	n	s:'	n	b:0	a[s:decimal_separator>s:\\,,s:aria-hidden>b:1]	d:408d08676c8b4395	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">.&#x62f;.&#x628;</span>929\\,05</bdi></span>
+s:XOF	s:right_space	s:-4	s:0	s:ab	b:0	a[s:decimals>i:4,s:thousand_separator>s:٫,s:currency>s:XOF]	d:3fd23d70a3d70a3d	s:<span class="woocommerce-Price-amount amount"><bdi>0.2850&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">CFA</span></bdi></span>
+s:JPY	s:right_space	n	s: 	s:&nbsp;	b:0	a[s:decimals>i:3,s:in_span>b:1,s:aria-hidden>b:0]	s:&nbsp;1,234.56-0	s:<span class="woocommerce-Price-amount amount"><bdi>0 000&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&yen;</span></bdi></span>
+s:0	n	s:-4	s:٫	s:'	b:1	a[s:decimal_separator>s:.,s:currency>s:EUR,s:price_format>s:%1$s%2$s,s:aria-hidden>b:0]	d:4055a23d70a3d709	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&euro;</span>86.5350</bdi></span>
+s:XYZ	s:right_space	s:2	s:,	s:0	b:0	a[s:decimals>i:-3,s:aria-hidden>b:1]	d:40503eae7d566cf4	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi>0&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span></bdi></span>
+s:0	s:right_space 	s:4	s:\\,	n	b:0	a[s:decimals>i:2,s:decimal_separator>s:',s:thousand_separator>s:\\,,s:price_format>s:%1$s%2$s]	s:\r-573376600475061.03 	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>573\\,376\\,600\\,475\\,061'00</bdi></span>
+s:XOF	s: left	s:	s:\\,	n	b:0	a[s:currency>s:KWD,s:price_format>s:%2$s&nbsp;%1$s]	d:4341c37937e07fff	s:<span class="woocommerce-Price-amount amount"><bdi>9999999999999998&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#x62f;.&#x643;</span></bdi></span>
+s:BHD	s:right_space	s:4	s: 	s:ab	b:1	a[s:decimals>i:0,s:thousand_separator>s:,s:currency>s:0,s:price_format>s:%2$s&nbsp;%1$s,s:ex_tax_label>b:0]	d:c1b1a9fad92a4744	s:<span class="woocommerce-Price-amount amount"><bdi>-296352473&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">.&#x62f;.&#x628;</span></bdi></span>
+n	s:right_space 	s:0x10	s:&nbsp;	s:,	b:0	a[s:decimals>i:5,s:thousand_separator>s:.,s:currency>s:GBP,s:ex_tax_label>b:1]	d:c084500000000000	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&pound;</span>650&nbsp;00000</bdi></span>
+s:EUR	s:left	s:0	n	s:٫	b:0	a[s:decimals>i:6,s:currency>s:ZAR]	s:8.3082735	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#82;</span>8.308274</bdi></span>
+s:USD	s:left_space	s:+5	s:,	s:٫	b:0	a[s:decimal_separator>s:,s:thousand_separator>s:.,s:currency>s:VND]	i:12987	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#8363;</span>&nbsp;12.98700000</bdi></span>
+s:0	s:	s:1	n	n	b:0	a[s:decimal_separator>s:\\,,s:currency>s:BTC,s:aria-hidden>b:1,s:ex_tax_label>b:1]	s:\x0c380864295.5\t	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#3647;</span>380864295\\,5</bdi></span>
+s:XYZ	s:	n	n	s:.	b:1	a[s:decimals>i:4,s:currency>s:USDT,s:price_format>s:%2$s&nbsp;%1$s,s:in_span>b:1]	b:0	s:<span class="woocommerce-Price-amount amount"><bdi>0&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span></bdi></span>
+s:KWD	n	s:2	s:\\,	s: 	b:0	a[s:decimals>i:6,s:currency>s:ZAR,s:ex_tax_label>b:1]	s: 057621693.02	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#82;</span>57 621 693,020000</bdi></span>
+s:BTC	s:left	s: 3	s:0	s:.	b:1	a[s:decimal_separator>s:,,s:price_format>s:%1$s%2$s,s:ex_tax_label>b:0]	d:c024000000000000	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#3647;</span>10,000</bdi></span>
+n	s:left	s:3abc	s: 	n	b:1	a[s:decimal_separator>s:,s:currency>s:CHF,s:price_format>s:%2$s%1$s]	s:\x0b935432.2\n	s:<span class="woocommerce-Price-amount amount"><bdi>935432200<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#67;&#72;&#70;</span></bdi></span>
+s:XOF	s:right_space 	s:3abc	s:	s:	b:1	a[s:currency>s:INR,s:price_format>s:%2$s&nbsp;%1$s]	b:0	s:<span class="woocommerce-Price-amount amount"><bdi>0&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#8377;</span></bdi></span>
+s:INR	s:left	s:+5	s:0	s:	b:1	a[s:price_format>s:%2$s%1$s,s:in_span>b:1,s:aria-hidden>b:0]	s:x+%2e'	s:<span class="woocommerce-Price-amount amount"><bdi>0<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#8377;</span></bdi></span>
+s:USDT	s:left	s:	s:&nbsp;	s:ab	b:1	a[s:decimals>i:4,s:decimal_separator>s:',s:thousand_separator>s:٫,s:price_format>s:%1$s%2$s,s:aria-hidden>b:0,s:ex_tax_label>b:0]	d:c1b591a348000000	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>361٫866٫056'0000</bdi></span>
+s:LBP	s:right_space 	s:3abc	s:,	s: 	b:1	a[s:ex_tax_label>b:0]	d:c01a65a87a072d1b	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#x644;.&#x644;</span>6,599</bdi></span>
+s:USDT	s:0	n	s:,	s:'	b:0	a[s:decimals>i:6,s:aria-hidden>b:1]	d:c32db20fd26abe72	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>4'179'277'674'536'761,000000</bdi></span>
+s:ZAR	n	s:0	n	s:	b:0	a[s:decimals>i:-3,s:decimal_separator>s:,s:price_format>s:%1$s&nbsp;%2$s]	b:0	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#82;</span>&nbsp;0</bdi></span>
+s:USDT	s:	s:1e1	s:\\,	s:'	b:1	a[s:decimals>i:-3,s:thousand_separator>s:,,s:currency>s:0]	d:41060d26d999999b	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>181,000</bdi></span>
+s:AED	s: left	s:8	s:,	s:\\,	b:1	a[s:currency>s:CHF]	d:c006666666666666	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#67;&#72;&#70;</span>2,80000000</bdi></span>
+s:VND	s:right	s:	s:.	s:	b:1	a[s:decimal_separator>s:,,s:thousand_separator>s:,s:in_span>b:0]	d:e0e5616bd5ccc6ef	s:-587092644687681893502714698167102080928903953641128015572648227747014651607857156687289377434437793784671694345077954921823701615337883827217828078076068626432&#8363;
+s:ZAR	s:right	n	s:'	s:&nbsp;	b:1	a[s:currency>s:XYZ,s:price_format>s:%1$s%2$s,s:in_span>b:1,s:aria-hidden>b:0,s:ex_tax_label>b:0]	i:-4131237569	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>4&nbsp;131&nbsp;237&nbsp;569</bdi></span>
+s:XYZ	s:0	s:3abc	s:٫	n	b:0	a[s:thousand_separator>s:\\,]	n	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>0٫000</bdi></span>
+s:EUR	s:0	n	s:,	s:0	b:0	a[s:thousand_separator>s:.,s:aria-hidden>b:1]	d:c112836c54e380e6	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&euro;</span>303.323,08</bdi></span>
+s:JPY	s:right_space 	s:0	s:\\,	n	b:0	a[s:decimal_separator>s:\\,,s:thousand_separator>s:٫,s:ex_tax_label>b:0]	d:40168b645a1cac08	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&yen;</span>6</bdi></span>
+s:0	s:left	s:0x10	s: 	s:ab	b:0	a[s:thousand_separator>s:.,s:ex_tax_label>b:0]	d:401370d4b907fc81	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>5</bdi></span>
+s:BTC	s:LEFT	s:-4	s: 	s:ab	b:1	a[s:aria-hidden>b:1]	b:0	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#3647;</span>0</bdi></span>
+s:USDT	s:left_space	s:+5	s:.	s:,	b:1	a[s:price_format>s:%2$s%1$s]	b:1	s:<span class="woocommerce-Price-amount amount"><bdi>1<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span></bdi></span>
+s:VND	s:left	s:1	s:٫	s:ab	b:1	a[s:decimals>i:4,s:decimal_separator>s:ab,s:currency>s:XYZ,s:in_span>b:0]	d:404c6d0d887ebf22	s:56ab8520
+n	s:right	s:2	s:.	n	b:0	a[s:decimal_separator>s:٫,s:aria-hidden>b:0]	s:444107332861777.1819748\x0c	s:<span class="woocommerce-Price-amount amount"><bdi>444107332861777٫19<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span></bdi></span>
+s:JPY	s:right	s:1	s: 	s:'	b:0	a[s:decimals>i:0,s:price_format>s:%1$s%2$s,s:aria-hidden>b:1,s:ex_tax_label>b:1]	d:409108a37b4a233a	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&yen;</span>1'090</bdi></span>
+s:BTC	s: left	n	s:	s:&nbsp;	b:1	a[s:thousand_separator>s:٫,s:aria-hidden>b:1,s:ex_tax_label>b:0]	s:\x0c-8.0\t	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#3647;</span>8</bdi></span>
+s:USD	s:LEFT	s:3abc	s:,	n	b:0	a[s:decimals>i:-1,s:thousand_separator>s:',s:currency>s:XOF,s:price_format>s:%2$s&nbsp;%1$s]	b:0	s:<span class="woocommerce-Price-amount amount"><bdi>0&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">CFA</span></bdi></span>
+s:0	s:	s:abc	s: 	s:ab	b:1	a[s:price_format>s:%1$s&nbsp;%2$s,s:in_span>b:0,s:ex_tax_label>b:0]	d:c2b0a65d6181d280	s:-&nbsp;18ab306ab717ab286ab867
+s:GBP	s:0	s:2.9	n	n	b:0	a[s:decimal_separator>s: ,s:aria-hidden>b:1,s:ex_tax_label>b:0]	i:466751	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&pound;</span>466751 00</bdi></span>
+s:INR	s:right_space 	s:4	s:'	s:.	b:0	a[s:decimals>i:2,s:decimal_separator>s:ab,s:price_format>s:%1$s&nbsp;%2$s]	d:4057887fb8a693ed	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#8377;</span>&nbsp;94ab13</bdi></span>
+s:GBP	s:right_space 	s:8	s:٫	n	b:0	a[s:decimals>i:5,s:price_format>s:%1$s%2$s,s:ex_tax_label>b:1]	d:4160559e0dae147a	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&pound;</span>8563952٫42750</bdi></span>
+s:0	n	s:3abc	s:.	s:\\,	b:0	a[s:in_span>b:1,s:aria-hidden>b:0]	i:-251723975087314745	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>251,723,975,087,314,752.000</bdi></span>
+n	n	s:0x10	n	s:	b:0	a[s:decimal_separator>s:0,s:in_span>b:0,s:aria-hidden>b:0]	d:4043247ae147ae15	s:38
+s:AED	s:LEFT	s:3	n	s:,	b:0	a[s:decimals>i:4,s:in_span>b:1]	s:\x002.0516186306\x0b	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#x62f;.&#x625;</span>0.0000</bdi></span>
+s:VND	s:LEFT	s:1e1	s:ab	s:,	b:1	a[s:decimal_separator>s:,s:thousand_separator>s:\\,,s:price_format>s:%1$s%2$s,s:aria-hidden>b:0,s:ex_tax_label>b:0]	d:7b9aaf52e06ff52a	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#8363;</span>253\\,957\\,347\\,610\\,392\\,849\\,358\\,946\\,304\\,311\\,750\\,472\\,697\\,525\\,801\\,861\\,097\\,314\\,526\\,828\\,240\\,558\\,495\\,632\\,043\\,114\\,959\\,426\\,205\\,997\\,548\\,587\\,641\\,565\\,243\\,747\\,578\\,078\\,706\\,918\\,190\\,738\\,351\\,009\\,156\\,333\\,545\\,787\\,585\\,089\\,787\\,912\\,984\\,183\\,641\\,635\\,074\\,830\\,626\\,651\\,739\\,618\\,897\\,159\\,196\\,523\\,784\\,552\\,831\\,598\\,314\\,586\\,510\\,397\\,684\\,808\\,983\\,230\\,712\\,462\\,632\\,432\\,118\\,680\\,455\\,402\\,526\\,817\\,994\\,658\\,278\\,557\\,213\\,607\\,854\\,0800000000000</bdi></span>
+s:AED	s:	s:1	n	s:ab	b:1	a[s:thousand_separator>s:']	s:  -81.54\t	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#x62f;.&#x625;</span>81.5</bdi></span>
+s:GBP	s:right	s:2	s:٫	s: 	b:1	a[s:decimals>i:5,s:in_span>b:0,s:ex_tax_label>b:1]	d:bd35a59a395aca79	s:-0&pound;
+s:	s:LEFT	s:3abc	s:&nbsp;	s:\\,	b:1	a[s:decimals>i:2,s:in_span>b:1,s:aria-hidden>b:0]	d:3fff47ae147ae148	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>1&nbsp;96</bdi></span>
+s:0	n	s:4	s:\\,	s:&nbsp;	b:0	a[s:price_format>s:%1$s%2$s]	s:\x00963024897.2375458009	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>0,0000</bdi></span>
+s:0	s: left	s:abc	s:٫	s:&nbsp;	b:0	a[s:thousand_separator>s:&nbsp;,s:currency>s:BTC,s:ex_tax_label>b:1]	d:412cdad6f87021d2	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#3647;</span>945&nbsp;515</bdi></span>
+s:LBP	s:right	n	s:0	n	b:0	a[s:decimal_separator>s:٫,s:thousand_separator>s:ab]	i:-983868435955157089	s:<span class="woocommerce-Price-amount amount"><bdi>-983ab868ab435ab955ab157ab120٫00<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#x644;.&#x644;</span></bdi></span>
+s:USD	n	s:0	s:ab	s:,	b:0	a[s:decimal_separator>s:٫,s:currency>s:VND]	s:51,234.56##;.5	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#8363;</span>51</bdi></span>
+s:usd	s:right	s:1e400	n	s:\\,	b:1	a[s:currency>s:JPY,s:ex_tax_label>b:1]	s:-8.9242\x0c	s:<span class="woocommerce-Price-amount amount"><bdi>-9<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&yen;</span></bdi></span>
+s:USD	s:LEFT	s:2	s:	s:\\,	b:1	a[s:decimal_separator>s:,s:aria-hidden>b:0,s:ex_tax_label>b:1]	i:-28160655517621	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#36;</span>28,160,655,517,62100</bdi></span>
+s:usd	s:right_space	s:0x10	s:&nbsp;	s:,	b:1	a[s:decimal_separator>s:,,s:thousand_separator>s:\\,,s:currency>s:0,s:ex_tax_label>b:0]	d:a726fef867c19204	s:<span class="woocommerce-Price-amount amount"><bdi>-0&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span></bdi></span>
+s:CHF	n	s:0x10	s:	s:ab	b:1	a[s:decimals>i:1,s:decimal_separator>s: ]	d:422efb8db4470000	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#67;&#72;&#70;</span>66ab534ab693ab411 5</bdi></span>
+s:EUR	s:right	n	s: 	s:,	b:0	a[s:decimal_separator>s:',s:currency>s:,s:price_format>s:%1$s&nbsp;%2$s,s:aria-hidden>b:1]	d:40bafc82ce9a2c68	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&euro;</span>&nbsp;6,908'51</bdi></span>
+s:KWD	s:LEFT	s: 3	s: 	s:&nbsp;	b:0	a[s:currency>s:XOF,s:aria-hidden>b:1]	s:\t701002218759325.5567558	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">CFA</span>701&nbsp;002&nbsp;218&nbsp;759&nbsp;325 500</bdi></span>
+s:EUR	s:LEFT	s:-4	s:,	s:.	b:1	a[s:thousand_separator>s: ,s:price_format>s:%2$s%1$s,s:ex_tax_label>b:0]	b:0	s:<span class="woocommerce-Price-amount amount"><bdi>0<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&euro;</span></bdi></span>
+s:KWD	s:LEFT	n	n	s:\\,	b:1	a[s:decimals>i:5,s:in_span>b:0]	s:\x0c560592.35294213	s:&#x62f;.&#x643;560,592.35294
+s:USDT	s:right	s:+5	n	s: 	b:0	a[s:decimals>i:2,s:thousand_separator>s:\\,,s:in_span>b:1,s:ex_tax_label>b:1]	d:4092290efb4c3c18	s:<span class="woocommerce-Price-amount amount"><bdi>1\\,162.26<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span></bdi></span>
+s:INR	s:LEFT	s:0	s:ab	s:\\,	b:0	a[]	s:\n-5628.16514168\x0c	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#8377;</span>5,628</bdi></span>
+s:XOF	s:LEFT	s:0x10	s:0	s:\\,	b:0	a[s:decimals>i:-2,s:currency>s:BHD,s:in_span>b:1]	b:1	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">.&#x62f;.&#x628;</span>0</bdi></span>
+s:ZAR	s:0	s: 3	s:&nbsp;	s:٫	b:1	a[s:aria-hidden>b:1,s:ex_tax_label>b:1]	d:40a01f3f952d234f	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#82;</span>2٫063&nbsp;624</bdi></span>
+s:KWD	s: left	s:+5	s:\\,	s:\\,	b:1	a[s:thousand_separator>s:٫,s:price_format>s:%2$s%1$s,s:in_span>b:0,s:ex_tax_label>b:0]	b:0	s:0&#x62f;.&#x643;
+s:GBP	s:left	s:2.9	s:,	s: 	b:0	a[s:decimals>i:0,s:thousand_separator>s:\\,,s:price_format>s:%2$s%1$s,s:in_span>b:0,s:aria-hidden>b:1]	s:\x0b1.6682853\x00	s:2&pound;
+s:XYZ	n	s:abc	s:٫	n	b:0	a[s:decimals>i:-2,s:thousand_separator>s:ab,s:in_span>b:1]	i:-1218236333	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>1ab218ab236ab300</bdi></span>
+s:XOF	s:0	n	s:	s:&nbsp;	b:1	a[s:aria-hidden>b:0]	s:€%2٫#$	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">CFA</span>0</bdi></span>
+n	n	s:3 	s: 	n	b:1	a[s:aria-hidden>b:0,s:ex_tax_label>b:0]	i:-20	s:<span class="woocommerce-Price-amount amount"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>20</bdi></span>
+s:EUR	n	s:+5	s:\\,	s:&nbsp;	b:1	a[s:decimal_separator>s:',s:aria-hidden>b:0,s:ex_tax_label>b:1]	d:40e15278a29c779a	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&euro;</span>35&nbsp;475'76985</bdi></span>
+s:AED	s:	n	s:&nbsp;	s: 	b:1	a[s:decimals>i:2,s:decimal_separator>s:\\,]	b:1	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#x62f;.&#x625;</span>1\\,00</bdi></span>
+s:JPY	s:left_space	n	s:٫	s:ab	b:1	a[s:decimal_separator>s: ,s:aria-hidden>b:1]	d:4021a6013f702d65	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&yen;</span>&nbsp;8 82</bdi></span>
+s:ZAR	s:0	s:1	s:ab	s:0	b:1	a[]	b:0	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#82;</span>0</bdi></span>
+s:XYZ	s: left	s:0x10	s:0	s:\\,	b:1	a[s:decimal_separator>s:,s:in_span>b:0]	s:502163.7391\x0b	s:502,164
+s:	s:0	s:	s:0	s:\\,	b:1	a[s:decimal_separator>s:,s:thousand_separator>s: ,s:currency>s:XOF,s:price_format>s:%2$s%1$s,s:in_span>b:1]	s:€&#36;\x0b--\x00	s:<span class="woocommerce-Price-amount amount"><bdi>0<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">CFA</span></bdi></span>
+s:USDT	s:left_space	s:abc	s:,	s:\\,	b:0	a[s:decimal_separator>s:ab,s:price_format>s:%1$s%2$s,s:aria-hidden>b:0]	i:75779194450080	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>75,779,194,450,080</bdi></span>
+s:0	s:left_space	s: 3	s:\\,	s:&nbsp;	b:0	a[s:aria-hidden>b:1]	s:.5&	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>&nbsp;0,500</bdi></span>
+s:XYZ	s:left	s:2	s:'	s:\\,	b:1	a[s:decimal_separator>s:&nbsp;,s:price_format>s:%2$s&nbsp;%1$s,s:in_span>b:0,s:ex_tax_label>b:0]	d:4083d60646f15618	s:634&nbsp;75&nbsp;
+s:BTC	s:LEFT	s:3abc	s: 	s:ab	b:0	a[s:price_format>s:%1$s%2$s,s:in_span>b:0,s:aria-hidden>b:0,s:ex_tax_label>b:1]	d:c0c7970000000000	s:-&#3647;12ab078 000
+s:XOF	s:right_space 	s:3abc	n	s:ab	b:0	a[s:decimals>i:-2,s:decimal_separator>s:,s:currency>s:XOF]	d:4114bed38f21a495	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">CFA</span>339ab900</bdi></span>
+n	s:right_space	s:abc	s:٫	s:'	b:0	a[s:price_format>s:%2$s%1$s]	d:4004000000000000	s:<span class="woocommerce-Price-amount amount"><bdi>3<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span></bdi></span>
+s:BHD	s:0	s:0	s:٫	s:.	b:1	a[s:currency>s:CHF,s:price_format>s:%1$s&nbsp;%2$s]	d:430c6bf526340000	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#67;&#72;&#70;</span>&nbsp;1.000.000.000.000.000</bdi></span>
+n	s:0	s: 3	s:	s:0	b:0	a[s:currency>s:,s:price_format>s:%1$s%2$s,s:in_span>b:1,s:aria-hidden>b:1]	d:c32e59c89c31c0c4	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi>-<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span>402710483072500780626.000</bdi></span>
+s:EUR	s:left_space	s:2.9	s:\\,	s:	b:0	a[s:price_format>s:%1$s%2$s,s:in_span>b:1]	d:40efabe0b8c35830	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&euro;</span>64863,02</bdi></span>
+s:usd	s:left	s:3 	s: 	s: 	b:1	a[s:decimals>i:-2,s:decimal_separator>s:,s:price_format>s:%2$s%1$s]	d:40f26847a09d4951	s:<span class="woocommerce-Price-amount amount"><bdi>75 400<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto"></span></bdi></span>
+s:XYZ	n	s:1e400	s:.	s:&nbsp;	b:0	a[s:decimals>i:3,s:thousand_separator>s:0,s:currency>s:GBP,s:price_format>s:%1$s%2$s]	s:105.421179011901\n	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&pound;</span>105.421</bdi></span>
+s:BTC	s: left	s:0x10	s:'	n	b:0	a[s:decimals>i:4,s:thousand_separator>s:,,s:aria-hidden>b:0]	d:416dd7b5a8bc8834	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#3647;</span>15,646,125'2730</bdi></span>
+s:KWD	s:left_space	s:3abc	s:'	s:	b:0	a[s:decimal_separator>s:',s:thousand_separator>s:,,s:price_format>s:%2$s&nbsp;%1$s]	d:42597e130138c000	s:<span class="woocommerce-Price-amount amount"><bdi>437,957,428,451'000&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#x62f;.&#x643;</span></bdi></span>
+s:BTC	n	s:2.9	s:٫	s:ab	b:0	a[s:decimals>i:5]	s:.51.005;	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#3647;</span>0٫51000</bdi></span>
+s:USD	s:right	s:abc	s: 	s:ab	b:1	a[s:thousand_separator>s:٫,s:currency>s:CHF,s:price_format>s:%1$s&nbsp;%2$s]	n	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#67;&#72;&#70;</span>&nbsp;0</bdi></span>
+s:USDT	n	s:3 	s:	s:ab	b:1	a[s:thousand_separator>s: ,s:price_format>s:%2$s%1$s,s:in_span>b:0]	i:-94610836	s:-94 610 836
+s:BHD	n	s:3abc	s:0	s:	b:0	a[s:decimals>i:-1,s:decimal_separator>s:\\,,s:aria-hidden>b:0,s:ex_tax_label>b:0]	d:430c6bf526340000	s:<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">.&#x62f;.&#x628;</span>1000000000000000</bdi></span>
+s:USD	s:left	s: 3	s:'	s:	b:0	a[s:thousand_separator>s:',s:price_format>s:%1$s%2$s,s:aria-hidden>b:1]	d:228d637152838400	s:<span class="woocommerce-Price-amount amount" aria-hidden="true"><bdi><span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&#36;</span>0'000</bdi></span>
+s:CHF	n	s:abc	s:&nbsp;	s:'	b:0	a[s:decimal_separator>s:,,s:thousand_separator>s:٫,s:currency>s:AED,s:price_format>s:%2$s&nbsp;%1$s,s:in_span>b:0]	i:-7876	s:-7٫876&nbsp;&#x62f;.&#x625;
+#chunk	0	abbec3a921d428ad
+#chunk	1	a6c19d2e2b668c1f
+#chunk	2	1b9b885547cc488d
+#chunk	3	43a8ed8a4bd191d0
+#chunk	4	7d4ba66a9ced027e
+#chunk	5	fd37f031c174f1b0
+#chunk	6	0f27aad82d5d2617
+#chunk	7	e013e4710012d54a
+#chunk	8	98caa0ff23d5741e
+#chunk	9	1f25b84d018ad001
+#chunk	10	412d27ec3af09651
+#chunk	11	ab7f66ca2a6e5b93
+#chunk	12	72b06fe15d474289
+#chunk	13	58b4c9a104234264
+#chunk	14	e8c1c80f21b0d277
+#chunk	15	455089db9b9c3751
+#chunk	16	59b06f14ae341bc9
+#chunk	17	807ec2372bbbe40c
+#chunk	18	d5b95ccad920b0eb
+#chunk	19	bbc02be067dbeee6
+#chunk	20	67f7001f2b12df3a
+#chunk	21	ccc4312f7c948751
+#chunk	22	d2928f53dd2fbc5d
+#chunk	23	8969e74eb01bce4c
+#chunk	24	4b00881317a6febc
+#chunk	25	93215bc80178e279
+#chunk	26	79c4099df650cf2e
+#chunk	27	408c81fec2dc618b
+#chunk	28	e6987d4fce45fb2d
+#chunk	29	f6f259b67825af2b
+#chunk	30	be10346f2da9935f
+#chunk	31	8c4f24d984c09d77
+#chunk	32	3da1f8e92f40ff5c
+#chunk	33	aa52cb4a6c440028
+#chunk	34	e2826ef627f020d7
+#chunk	35	c7c41e7a1096c9d6
+#chunk	36	97abf2203af9de65
+#chunk	37	b425d2ea5e1bc54f
+#chunk	38	8fdf9d5ce7b78232
+#chunk	39	55cc5c26a9243aef
+#chunk	40	d01e6347c7b4ee3f
+#chunk	41	b0c420fc16114464
+#chunk	42	f0741fedaf128739
+#chunk	43	c726c30cdcf2d1a0
+#chunk	44	f051499329c27fc7
+#chunk	45	3c03d971fc2628ce
+#chunk	46	2d39792d35737b4e
+#chunk	47	23bedf221e02bdda
+#chunk	48	8b147e14cfb4f457
+#chunk	49	c895d08576fed654
+#chunk	50	b49b18f74b308a9e
+#chunk	51	343ef4754e9822f9
+#chunk	52	db285b067539b400
+#chunk	53	3dc8a5d45794bf5b
+#chunk	54	e29d81a05d2cb462
+#chunk	55	bc1457c3ee6b4ba7
+#chunk	56	0559a2319f8c97d3
+#chunk	57	de7af97cb7e4d306
+#chunk	58	246c5769bd6b6581
+#chunk	59	6b5c87f6d3027f5c
+#chunk	60	be05acd36368abbd
+#chunk	61	e875069e6b6749b0
+#chunk	62	55267e030f03efed
+#chunk	63	e35f0e5f0c687cbc
+#chunk	64	3a4ece8528c48b39
+#chunk	65	eeac910607f6570e
+#chunk	66	dfc4d8bbadd68a33
+#chunk	67	6a2799d648a0b2fc
+#chunk	68	05631f7e55664e00
+#chunk	69	06b1ee8cfc599c8c
+#chunk	70	6b39a197c9a34e7e
+#chunk	71	59626700cc97dc99
+#chunk	72	5ec7dca6d716e1f3
+#chunk	73	65085df1d9b2c9ba
+#chunk	74	dad2e07495950113
+#chunk	75	1b5247fe47be4d5c
+#chunk	76	36e2b6eb5b5f90f1
+#chunk	77	7bbd9b1b7265df0b
+#chunk	78	704b041cb9bef39c
+#chunk	79	362266974615ab87
+#chunk	80	d1fdda2209294182
+#chunk	81	cb17202bb591479e
+#chunk	82	0d0a97c44b509706
+#chunk	83	12500b32645dcfcb
+#chunk	84	6bf642a19c00db14
+#chunk	85	874f59b46ccfea27
+#chunk	86	027f5fc3baf7d829
+#chunk	87	af6972efc604c268
+#chunk	88	ffe8db75d6c862b9
+#chunk	89	e3a0da89aa129837
+#chunk	90	1cbaf20890b7a2ca
+#chunk	91	534b1dff6648a51e
+#chunk	92	b412e3d3ed4a4f22
+#chunk	93	1e272da104ea3104
+#chunk	94	f0865fe3e47411cb
+#chunk	95	d3b5dd26249c6aaa
+#chunk	96	26b51d2b387640b1
+#chunk	97	d8d095768cc4f87b
+#chunk	98	390b7d6a44cdbdbb
+#chunk	99	651abd4a6b353040

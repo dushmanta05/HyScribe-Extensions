@@ -129,6 +129,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "commerce-geo"
+version = "11.3.2"
+dependencies = [
+ "hyscribe-sdk",
+ "serde_json",
+]
+
+[[package]]
 name = "commerce-install"
 version = "11.3.2"
 dependencies = [
@@ -141,7 +149,12 @@ name = "commerce-model"
 version = "11.3.2"
 dependencies = [
  "hyscribe-sdk",
+ "serde_json",
 ]
+
+[[package]]
+name = "commerce-money"
+version = "11.3.2"
 
 [[package]]
 name = "commerce-rest"
@@ -259,6 +272,7 @@ version = "11.3.2"
 dependencies = [
  "action-scheduler",
  "commerce-install",
+ "commerce-model",
  "hyscribe-sdk",
 ]
 

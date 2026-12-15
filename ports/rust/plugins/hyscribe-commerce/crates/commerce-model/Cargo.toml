@@ -1,4 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+# The data object base of WooCommerce 11.3.2 (abstract-wc-data.php,
+# class-wc-meta-data.php, class-wc-datetime.php, class-wc-data-exception.php)
+# and the helpers of wc-formatting-functions.php, wc-core-functions.php and
+# wc-page-functions.php. WooCommerce is GPL-3.0-or-later (readme.txt
+# "License: GPLv3", license.txt "or (at your option) any later version"),
+# archive SHA-256 fc14c4f29b37ce23074bddd243784dcffdd4f991cfe87c24c2a5ff3278881455.
 [package]
 name = "commerce-model"
 description = "HyScribe Commerce: WooCommerce's data objects, data stores and queries"
@@ -11,6 +17,7 @@ publish.workspace = true
 [dependencies]
 # Until the SDK is published, a checkout of HyScribe beside this repository.
 hyscribe-sdk = { path = "../../../../../../../HyScribe/crates/hyscribe-sdk" }
+serde_json = { version = "=1.0.154", default-features = false, features = ["alloc"] }
 
 [lints.rust]
 unsafe_code = "forbid"

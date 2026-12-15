@@ -1,0 +1,329 @@
+C	AED	United Arab Emirates dirham
+C	AFN	Afghan afghani
+C	ALL	Albanian lek
+C	AMD	Armenian dram
+C	ANG	Netherlands Antillean guilder
+C	AOA	Angolan kwanza
+C	ARS	Argentine peso
+C	AUD	Australian dollar
+C	AWG	Aruban florin
+C	AZN	Azerbaijani manat
+C	BAM	Bosnia and Herzegovina convertible mark
+C	BBD	Barbadian dollar
+C	BDT	Bangladeshi taka
+C	BGN	Bulgarian lev
+C	BHD	Bahraini dinar
+C	BIF	Burundian franc
+C	BMD	Bermudian dollar
+C	BND	Brunei dollar
+C	BOB	Bolivian boliviano
+C	BRL	Brazilian real
+C	BSD	Bahamian dollar
+C	BTC	Bitcoin
+C	BTN	Bhutanese ngultrum
+C	BWP	Botswana pula
+C	BYR	Belarusian ruble (old)
+C	BYN	Belarusian ruble
+C	BZD	Belize dollar
+C	CAD	Canadian dollar
+C	CDF	Congolese franc
+C	CHF	Swiss franc
+C	CHW	WIR franc
+C	CLP	Chilean peso
+C	CNY	Chinese yuan
+C	COP	Colombian peso
+C	CRC	Costa Rican col&oacute;n
+C	CUC	Cuban convertible peso
+C	CUP	Cuban peso
+C	CVE	Cape Verdean escudo
+C	CZK	Czech koruna
+C	DJF	Djiboutian franc
+C	DKK	Danish krone
+C	DOP	Dominican peso
+C	DZD	Algerian dinar
+C	EGP	Egyptian pound
+C	ERN	Eritrean nakfa
+C	ETB	Ethiopian birr
+C	EUR	Euro
+C	FJD	Fijian dollar
+C	FKP	Falkland Islands pound
+C	GBP	Pound sterling
+C	GEL	Georgian lari
+C	GGP	Guernsey pound
+C	GHS	Ghana cedi
+C	GIP	Gibraltar pound
+C	GMD	Gambian dalasi
+C	GNF	Guinean franc
+C	GTQ	Guatemalan quetzal
+C	GYD	Guyanese dollar
+C	HKD	Hong Kong dollar
+C	HNL	Honduran lempira
+C	HRK	Croatian kuna
+C	HTG	Haitian gourde
+C	HUF	Hungarian forint
+C	IDR	Indonesian rupiah
+C	ILS	Israeli new shekel
+C	IMP	Manx pound
+C	INR	Indian rupee
+C	IQD	Iraqi dinar
+C	IRR	Iranian rial
+C	IRT	Iranian toman
+C	ISK	Icelandic kr&oacute;na
+C	JEP	Jersey pound
+C	JMD	Jamaican dollar
+C	JOD	Jordanian dinar
+C	JPY	Japanese yen
+C	KES	Kenyan shilling
+C	KGS	Kyrgyzstani som
+C	KHR	Cambodian riel
+C	KMF	Comorian franc
+C	KPW	North Korean won
+C	KRW	South Korean won
+C	KWD	Kuwaiti dinar
+C	KYD	Cayman Islands dollar
+C	KZT	Kazakhstani tenge
+C	LAK	Lao kip
+C	LBP	Lebanese pound
+C	LKR	Sri Lankan rupee
+C	LRD	Liberian dollar
+C	LSL	Lesotho loti
+C	LYD	Libyan dinar
+C	MAD	Moroccan dirham
+C	MDL	Moldovan leu
+C	MGA	Malagasy ariary
+C	MKD	Macedonian denar
+C	MMK	Burmese kyat
+C	MNT	Mongolian t&ouml;gr&ouml;g
+C	MOP	Macanese pataca
+C	MRU	Mauritanian ouguiya
+C	MUR	Mauritian rupee
+C	MVR	Maldivian rufiyaa
+C	MWK	Malawian kwacha
+C	MXN	Mexican peso
+C	MYR	Malaysian ringgit
+C	MZN	Mozambican metical
+C	NAD	Namibian dollar
+C	NGN	Nigerian naira
+C	NIO	Nicaraguan c&oacute;rdoba
+C	NOK	Norwegian krone
+C	NPR	Nepalese rupee
+C	NZD	New Zealand dollar
+C	OMR	Omani rial
+C	PAB	Panamanian balboa
+C	PEN	Sol
+C	PGK	Papua New Guinean kina
+C	PHP	Philippine peso
+C	PKR	Pakistani rupee
+C	PLN	Polish z&#x142;oty
+C	PRB	Transnistrian ruble
+C	PYG	Paraguayan guaran&iacute;
+C	QAR	Qatari riyal
+C	RON	Romanian leu
+C	RSD	Serbian dinar
+C	RUB	Russian ruble
+C	RWF	Rwandan franc
+C	SAR	Saudi riyal
+C	SBD	Solomon Islands dollar
+C	SCR	Seychellois rupee
+C	SDG	Sudanese pound
+C	SEK	Swedish krona
+C	SGD	Singapore dollar
+C	SHP	Saint Helena pound
+C	SLL	Sierra Leonean leone
+C	SOS	Somali shilling
+C	SRD	Surinamese dollar
+C	SSP	South Sudanese pound
+C	STN	S&atilde;o Tom&eacute; and Pr&iacute;ncipe dobra
+C	SYP	Syrian pound
+C	SZL	Swazi lilangeni
+C	THB	Thai baht
+C	TJS	Tajikistani somoni
+C	TMT	Turkmenistan manat
+C	TND	Tunisian dinar
+C	TOP	Tongan pa&#x2bb;anga
+C	TRY	Turkish lira
+C	TTD	Trinidad and Tobago dollar
+C	TWD	New Taiwan dollar
+C	TZS	Tanzanian shilling
+C	UAH	Ukrainian hryvnia
+C	UGX	Ugandan shilling
+C	USD	United States (US) dollar
+C	UYU	Uruguayan peso
+C	UZS	Uzbekistani som
+C	VEF	Venezuelan bol&iacute;var (2008–2018)
+C	VES	Venezuelan bol&iacute;var
+C	VND	Vietnamese &#x111;&#x1ed3;ng
+C	VUV	Vanuatu vatu
+C	WST	Samoan t&#x101;l&#x101;
+C	XAF	Central African CFA franc
+C	XCD	East Caribbean dollar
+C	XOF	West African CFA franc
+C	XPF	CFP franc
+C	YER	Yemeni rial
+C	ZAR	South African rand
+C	ZMW	Zambian kwacha
+S	AED	&#x62f;.&#x625;
+S	AFN	&#x60b;
+S	ALL	L
+S	AMD	AMD
+S	ANG	&fnof;
+S	AOA	Kz
+S	ARS	&#36;
+S	AUD	&#36;
+S	AWG	Afl.
+S	AZN	&#8380;
+S	BAM	KM
+S	BBD	&#36;
+S	BDT	&#2547;&nbsp;
+S	BGN	&#1083;&#1074;.
+S	BHD	.&#x62f;.&#x628;
+S	BIF	Fr
+S	BMD	&#36;
+S	BND	&#36;
+S	BOB	Bs.
+S	BRL	&#82;&#36;
+S	BSD	&#36;
+S	BTC	&#3647;
+S	BTN	Nu.
+S	BWP	P
+S	BYR	Br
+S	BYN	Br
+S	BZD	&#36;
+S	CAD	&#36;
+S	CDF	Fr
+S	CHF	&#67;&#72;&#70;
+S	CHW	CHW
+S	CLP	&#36;
+S	CNY	&yen;
+S	COP	&#36;
+S	CRC	&#x20a1;
+S	CUC	&#36;
+S	CUP	&#36;
+S	CVE	&#36;
+S	CZK	&#75;&#269;
+S	DJF	Fr
+S	DKK	kr.
+S	DOP	RD&#36;
+S	DZD	&#x62f;.&#x62c;
+S	EGP	EGP
+S	ERN	Nfk
+S	ETB	Br
+S	EUR	&euro;
+S	FJD	&#36;
+S	FKP	&pound;
+S	GBP	&pound;
+S	GEL	&#x20be;
+S	GGP	&pound;
+S	GHS	&#x20b5;
+S	GIP	&pound;
+S	GMD	D
+S	GNF	Fr
+S	GTQ	Q
+S	GYD	&#36;
+S	HKD	&#36;
+S	HNL	L
+S	HRK	kn
+S	HTG	G
+S	HUF	&#70;&#116;
+S	IDR	Rp
+S	ILS	&#8362;
+S	IMP	&pound;
+S	INR	&#8377;
+S	IQD	&#x62f;.&#x639;
+S	IRR	&#xfdfc;
+S	IRT	&#x062A;&#x0648;&#x0645;&#x0627;&#x0646;
+S	ISK	kr.
+S	JEP	&pound;
+S	JMD	&#36;
+S	JOD	&#x62f;.&#x627;
+S	JPY	&yen;
+S	KES	KSh
+S	KGS	&#x441;&#x43e;&#x43c;
+S	KHR	&#x17db;
+S	KMF	Fr
+S	KPW	&#x20a9;
+S	KRW	&#8361;
+S	KWD	&#x62f;.&#x643;
+S	KYD	&#36;
+S	KZT	&#8376;
+S	LAK	&#8365;
+S	LBP	&#x644;.&#x644;
+S	LKR	&#xdbb;&#xdd4;
+S	LRD	&#36;
+S	LSL	L
+S	LYD	&#x62f;.&#x644;
+S	MAD	&#x62f;.&#x645;.
+S	MDL	MDL
+S	MGA	Ar
+S	MKD	&#x434;&#x435;&#x43d;
+S	MMK	Ks
+S	MNT	&#x20ae;
+S	MOP	MOP&#36;
+S	MRU	UM
+S	MUR	&#x20a8;
+S	MVR	.&#x783;
+S	MWK	MK
+S	MXN	&#36;
+S	MYR	&#82;&#77;
+S	MZN	MT
+S	NAD	N&#36;
+S	NGN	&#8358;
+S	NIO	C&#36;
+S	NOK	&#107;&#114;
+S	NPR	&#8360;
+S	NZD	&#36;
+S	OMR	&#x631;.&#x639;.
+S	PAB	B/.
+S	PEN	S/
+S	PGK	K
+S	PHP	&#8369;
+S	PKR	&#8360;
+S	PLN	&#122;&#322;
+S	PRB	&#x440;.
+S	PYG	&#8370;
+S	QAR	&#x631;.&#x642;
+S	RMB	&yen;
+S	RON	lei
+S	RSD	&#1088;&#1089;&#1076;
+S	RUB	&#8381;
+S	RWF	Fr
+S	SAR	&#x631;.&#x633;
+S	SBD	&#36;
+S	SCR	&#x20a8;
+S	SDG	&#x62c;.&#x633;.
+S	SEK	&#107;&#114;
+S	SGD	&#36;
+S	SHP	&pound;
+S	SLL	Le
+S	SOS	Sh
+S	SRD	&#36;
+S	SSP	&pound;
+S	STN	Db
+S	SYP	&#x644;.&#x633;
+S	SZL	E
+S	THB	&#3647;
+S	TJS	&#x405;&#x41c;
+S	TMT	m
+S	TND	&#x62f;.&#x62a;
+S	TOP	T&#36;
+S	TRY	&#8378;
+S	TTD	&#36;
+S	TWD	&#78;&#84;&#36;
+S	TZS	Sh
+S	UAH	&#8372;
+S	UGX	UGX
+S	USD	&#36;
+S	UYU	&#36;
+S	UZS	UZS
+S	VEF	Bs F
+S	VES	Bs.
+S	VND	&#8363;
+S	VUV	Vt
+S	WST	T
+S	XAF	CFA
+S	XCD	&#36;
+S	XOF	CFA
+S	XPF	XPF
+S	YER	&#xfdfc;
+S	ZAR	&#82;
+S	ZMW	K

@@ -27,6 +27,7 @@ pub struct Commerce;
 impl Plugin for Commerce {
     fn init() -> Result<(), String> {
         boot::register().map_err(why)?;
+        commerce_model::register().map_err(why)?;
         action_scheduler::init(&callbacks::NAMES).map_err(why)
     }
 

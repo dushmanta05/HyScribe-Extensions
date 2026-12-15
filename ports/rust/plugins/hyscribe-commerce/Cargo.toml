@@ -22,6 +22,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 action-scheduler = { path = "crates/action-scheduler" }
 commerce-install = { path = "crates/commerce-install" }
+commerce-model = { path = "crates/commerce-model" }
 # Until the SDK is published, a checkout of HyScribe beside this repository.
 hyscribe-sdk = { path = "../../../../../HyScribe/crates/hyscribe-sdk" }
 

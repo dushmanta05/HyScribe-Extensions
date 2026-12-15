@@ -1,0 +1,201 @@
+# format_decimal: 100000 cases from seed 14, recorded by reference/golden.php from WooCommerce 11.3.2 on PHP 8.4.28
+s:-#5.\x00	s:	b:0	n	s:0x10	s:-5
+d:402e3f48f3751364	b:0	b:0	s:'	s: 3	s:15.123603
+d:c057dbc7dc3d0240	i:2	b:1	s:,	s:1e1	s:-95.43
+s:\x0b569497660520053.562737619\x0b	i:1	b:0	s:,	s:3 	s:569497660520053.8
+d:40f08b8392daa5d3	i:0	b:1	s:ab	s:1	s:67768
+s:3,116255423490	b:0	b:1	s:٫	s:3abc	s:3116255423490
+s:e,5.12\x00	i:2	b:0	s:ab	s:8	s:5.12
+d:40b8b5bdd2f1a9fb	b:0	b:0	s:,	s:3	s:6325.7415
+d:4160e89e84ccccce	i:13	b:0	s:.	s:3	s:8865012.1500000022352
+s:\t815848.5450445\x0b	b:0	b:0	s:'	n	s:815848.5450445
+s:a	b:0	b:0	s:ab	s:abc	s:
+s:-2.1846	i:5	b:1	s:,	s:	s:-2.1846
+d:3f38c897e36d4bc2	i:3	b:1	s:	s:+5	s:0
+s:e٫,%2C	b:0	b:1	n	n	s:
+d:4196eb145c1efc65	i:3	b:0	n	s:0x10	s:96126231.030
+d:42e4954969ba376a	i:0	b:0	s:\\,	s:3 	s:181051314786747
+i:33344991	i:5	b:0	s:	s:+5	s:33344991.00000
+s:+1e3\x00	i:6	b:0	s: 	s:1	s:13.000000
+s:2 132025321	b:0	b:0	s:'	s:+5	s:2132025321
+d:7fefffffffffffff	b:0	b:1	s:.	s:2	s:179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368
+s:3546	b:0	b:0	s:0	s:1e1	s:3546
+s:-7.71  	b:0	b:1	s:0	n	s:-7.71
+i:1685	s:	b:1	s:٫	s:4	s:1685
+d:41bfe275300dd2f2	s:	b:0	s:&nbsp;	s:1	s:534934832.1
+d:4052f572474538ef	b:0	b:0	s:.	s:1e400	s:75.8351
+s:475480917189605.09	i:0	b:1	s: 	s:1e400	s:475480917189605
+s:	i:0	b:1	s:,	s:4	s:
+s:x&nbsp;0.0.&nbsp;	i:0	b:1	s:٫	s:1	s:0
+s: \x0b&a٫&nbsp;	i:4	b:0	s:٫	s:+5	s:0.0000
+s:\t6577.262312919167  	b:0	b:1	s:&nbsp;	s:abc	s:6577.262312919167
+i:1035805	b:0	b:1	s:ab	n	s:1035805
+d:c1f1135f7a4bc28e	b:0	b:0	s:'	s:0	s:-4583716772.734999
+d:41da765a24b89ba5	i:6	b:1	s:0	s:8	s:1775855762.8845
+d:41f473cc3cd9d709	b:0	b:0	s: 	s:abc	s:5490131917.614999
+i:143756044058961517	b:0	b:1	s:	s:2	s:143756044058961517
+d:c3084d4afb7b3fc9	i:-6	b:1	s:,	s:4	s:-855047985000000
+s:&nbsp;"	s:	b:1	s:,	s:	s:0
+d:40521fffffffffff	b:0	b:0	s:'	s: 3	s:72.5
+d:c31acc4767e9c980	i:5	b:0	s:,	s:1e1	s:-1885739113149024.00000
+i:343890577	b:0	b:0	s:	s:abc	s:343890577
+s: 50.9622562\n	s:	b:0	s:٫	n	s:50.96
+s:	b:0	b:0	n	s:0	s:
+s:\x0c8.438939 	i:5	b:1	s:.	s:-4	s:8.43894
+d:4053533333333333	i:2	b:0	s:0	s:-4	s:77.30
+s:\r151674949\x0c	i:3	b:0	s:0	s:1e1	s:151674949.000
+s:\x0b-0254.05216	i:1	b:0	s:	s:	s:-254.1
+i:2934	i:6	b:0	s:&nbsp;	s:-4	s:2934.000000
+d:c1fb570630026666	i:6	b:0	s:&nbsp;	s:1e400	s:-7339008768.150001
+s:&	b:0	b:1	s:&nbsp;	s:1e1	s:
+d:42b941e3566b2b1c	i:19	b:1	s:	s:0x10	s:27770777660203.109375
+d:40696283ca8fdbab	b:0	b:0	s:'	s:0	s:203.078588
+s:7,731880054	b:0	b:1	s: 	s:	s:7731880054
+d:415c18f26014b9ca	b:0	b:0	s:	s:1e1	s:7365577.501264998689
+s:.5+1e3	b:0	b:1	s: 	s:	s:.513
+s:1.005	b:0	b:1	s:,	s:1e1	s:1.005
+d:c3a54aeaddb5c584	b:0	b:0	s:,	s:1e400	s:-767148430515683840
+s:\x00860884255.216003941053	b:0	b:1	s:&nbsp;	n	s:860884255.216003941053
+d:4082993333333333	i:-8	b:0	s:.	s:0x10	s:0
+s:\x0089.2\t	i:3	b:0	s:ab	s:0x10	s:89.200
+s:	i:3	b:0	s:&nbsp;	s: 3	s:
+d:4181b3d78ed3ff26	s:	b:1	s:0	s:0	s:37124850
+d:4054264f765fd8ae	i:2	b:1	s:,	s:+5	s:80.6
+s:\r9.7243 	i:6	b:1	s:&nbsp;	s:1	s:9.7243
+d:404f633333333333	i:6	b:1	s:&nbsp;	s:1e400	s:62.775
+d:401da05e68403046	i:1	b:0	s:.	s:+5	s:7.4
+d:400c000000000000	i:6	b:0	s:'	s:abc	s:3.500000
+d:417ad5d19c1fab6f	i:2	b:0	s:&nbsp;	s:8	s:28138777.76
+s:\t55.68098449102  	i:-3	b:0	s:	s:1e400	s:0
+n	i:-14	b:1	s:'	s:4	s:
+d:422ca274f6d38ccc	b:0	b:1	s:ab	s:8	s:61492329321.7749938965
+d:1d50a7e83c19c4fe	b:0	b:1	s:	s:4	s:0
+d:4004000000000000	b:0	b:0	s:0	n	s:2.5
+s:E%2	i:-17	b:1	s:	s:0x10	s:0
+d:4187a340ac000001	b:0	b:1	s:0	s:0	s:49571861.5
+s:	i:0	b:0	s: 	n	s:
+d:435c2152e2f99674	i:6	b:1	s:&nbsp;	s:8	s:31671756907764176
+s:5.$x	i:5	b:1	s:.	s:abc	s:5
+s:\t-73  	i:2	b:1	s:,	s:abc	s:-73
+s:0.0a&&٫	b:0	b:1	s:\\,	s:2	s:0
+s:	b:0	b:1	s: 	s:0x10	s:
+s:-3069.616957844	b:0	b:1	s:ab	s:8	s:-3069.616957844
+d:412a8babc51eb852	i:3	b:1	s:	s:3abc	s:869845.885
+d:412972f696e10275	b:0	b:1	s:\\,	s:3	s:833915.294685
+d:42507a70e7b8e75b	i:4	b:0	s:,	s:2	s:283094785763.6150
+s:\n5.093389808020\r	s:	b:1	s:.	s: 3	s:5.093
+d:40153a1fd1569f49	i:3	b:0	s:,	s:1e1	s:5.307
+s:09 1130	i:-4	b:0	s:.	s:3abc	s:90000
+d:4073cb4db1209edc	b:0	b:0	n	s:0	s:316.706468
+s:. ,	b:0	b:1	n	s:3abc	s:
+d:41b470c0e6f3126e	b:0	b:0	n	s:3abc	s:342933734.9495
+s:10.0#+€--	i:2	b:0	s:,	s:3 	s:10.00
+s:e\na&\n&nbsp;	i:1	b:0	n	s:abc	s:0.0
+s:\r-283902683937317.816458401	i:2	b:1	s:.	s:0x10	s:-283902683937317.81
+s:\x0c325925.30623	i:5	b:0	s:	s:	s:325925.30623
+s:-\x0c+0	b:0	b:1	s:\\,	s:+5	s:-0
+s:-0.0%20;%41	s:	b:1	s:&nbsp;	s:3	s:0
+s:35.6985484\r	b:0	b:0	n	n	s:35.6985484
+d:4155817a87810625	b:0	b:1	s:	s:3abc	s:5637610.11725
+d:3ff8000000000000	i:3	b:0	s:.	s:4	s:1.500
+s:x	b:0	b:1	s:	s:3	s:
+#chunk	0	3e18f58338a8c2a1
+#chunk	1	bda3bac2cf5c9ce0
+#chunk	2	8ae2acb1a1b283d0
+#chunk	3	8fbd9d5f6796404d
+#chunk	4	bfecb6d3896bd951
+#chunk	5	a8aa9abf1da777dd
+#chunk	6	0dccfca6b5760321
+#chunk	7	f812642ad41bfb2f
+#chunk	8	7ad318a1ac6ff18e
+#chunk	9	3d0b9ae95b2841d1
+#chunk	10	3a22ec058dc706a5
+#chunk	11	f033e1096e9b8b74
+#chunk	12	bae246227f4d664b
+#chunk	13	2eb2361fcec8344b
+#chunk	14	f49476984687ad9d
+#chunk	15	f5629aaa4f697339
+#chunk	16	6ff9541d2d40d3e1
+#chunk	17	dcc07a3ec6a8ce0e
+#chunk	18	73c8ca1b8b92c294
+#chunk	19	d1c743511f812243
+#chunk	20	522d44bf993642c4
+#chunk	21	a01c584832bd2c69
+#chunk	22	04d9379bcfedfef1
+#chunk	23	50dfa90449e1ea1f
+#chunk	24	0472a7bdd6a1f2f4
+#chunk	25	845328a5939239ee
+#chunk	26	d3a063787ba37263
+#chunk	27	1a69efa382558b70
+#chunk	28	286593222a45182c
+#chunk	29	0a5999e87ab1dcbe
+#chunk	30	faa4e73be5df95b7
+#chunk	31	6acb00785eb667d2
+#chunk	32	da9647a91238d48c
+#chunk	33	b07b81ac692467e9
+#chunk	34	df38b62d0505d549
+#chunk	35	21379a6ee3a1f10e
+#chunk	36	066fcd5d8c4a5cd3
+#chunk	37	c362f7fec0831051
+#chunk	38	fceb798890861b36
+#chunk	39	397e481015c87481
+#chunk	40	48dbc53b7cc27261
+#chunk	41	88fa1d172e9f73fe
+#chunk	42	62008d435b324ec0
+#chunk	43	841dc6a60cdc7e7c
+#chunk	44	cdbe1b6b28edb9d3
+#chunk	45	71a6c5cb6a03a055
+#chunk	46	cc2844573b86072d
+#chunk	47	83e94d484ce9aa15
+#chunk	48	97b380dd33ace523
+#chunk	49	fa5e06d6e44d1e31
+#chunk	50	e93279e257092dad
+#chunk	51	be91602d02d0affd
+#chunk	52	15adbdab0b1016e9
+#chunk	53	e23fd3c00b2b42a8
+#chunk	54	fc632a57f782b78f
+#chunk	55	57a42bd588876941
+#chunk	56	16c4337b45825829
+#chunk	57	f53d0f019c7dd12a
+#chunk	58	d4ed072010751681
+#chunk	59	fb7fdaaa397d6f7f
+#chunk	60	7cbf31154549b5b7
+#chunk	61	d36133e421578415
+#chunk	62	c34c5430ea92c6de
+#chunk	63	6942e7bc78dce0c0
+#chunk	64	7ce7b455c0e96782
+#chunk	65	b10549daeb4b6d04
+#chunk	66	68fc9cc4f29d59c2
+#chunk	67	342dfb3304286d5e
+#chunk	68	5fc8037e0a6c58bc
+#chunk	69	da080a6766654bdb
+#chunk	70	9bd5d8cf36f3aacb
+#chunk	71	f12e213f80615282
+#chunk	72	b20226be4163d32d
+#chunk	73	9c962bc1b79e1bb6
+#chunk	74	521303c741479c4f
+#chunk	75	03cf9730021d7938
+#chunk	76	1d5694dac7bebd51
+#chunk	77	7dbc57885af6e13e
+#chunk	78	745dad85cb3bb09b
+#chunk	79	68dd07fdd22c4647
+#chunk	80	702bce553940988b
+#chunk	81	d2e24935cf131866
+#chunk	82	b444012415eafb61
+#chunk	83	b1561dca3839efbb
+#chunk	84	967de14bd64f05a9
+#chunk	85	58a0246e4de7fa49
+#chunk	86	5a4fef222882bed2
+#chunk	87	0744f0fcd4d79506
+#chunk	88	b70c980e87716f1a
+#chunk	89	38cd6e119966c583
+#chunk	90	68b83045c2ef2ecc
+#chunk	91	16244985600ae8d1
+#chunk	92	1a76af639ce17e01
+#chunk	93	e3223e2fc9f6d58f
+#chunk	94	f6cd0661f0b9252e
+#chunk	95	b4ea9ea3cef1798b
+#chunk	96	81dbd35c9bf5da4c
+#chunk	97	81c7a39f8798bb05
+#chunk	98	4897d2c929199df8
+#chunk	99	4332dbe7a6d90a67
