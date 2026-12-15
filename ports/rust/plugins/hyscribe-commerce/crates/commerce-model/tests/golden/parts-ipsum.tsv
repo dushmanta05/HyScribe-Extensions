@@ -5,13 +5,13 @@ post_type	product_variation	args	{"name":"product_variation","label":"Variations
 post_type	product_variation	taxonomies	["product_visibility","product_shipping_class","pos_product_visibility"]
 post_type	product_variation	supports	[]
 taxonomy	product_brand	args	{"name":"product_brand","label":"Product brands","labels":{"name":"Product brands","singular_name":"Brand","search_items":"Search Brands","popular_items":null,"all_items":"All Brands","parent_item":"Parent Brand","parent_item_colon":"Parent Brand:","name_field_description":"The name is how it appears on your site.","slug_field_description":"The &#8220;slug&#8221; is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens.","parent_field_description":"Assign a parent term to create a hierarchy. The term Jazz, for example, would be the parent of Bebop and Big Band.","desc_field_description":"The description is not prominent by default; however, some themes may show it.","edit_item":"Edit Brand","view_item":"View Category","update_item":"Update Brand","add_new_item":"Add New Brand","new_item_name":"New Brand Name","separate_items_with_commas":null,"add_or_remove_items":null,"choose_from_most_used":null,"not_found":"No Brands Found","no_terms":"No brands","filter_by_item":"Filter by category","items_list_navigation":"Categories list navigation","items_list":"Categories list","most_used":"Most Used","back_to_items":"&larr; Go to Brands","item_link":"Category Link","item_link_description":"A link to a category.","menu_name":"Brands","template_name":"Products by Brand","name_admin_bar":"Brand","archives":"All Brands"},"description":"","public":true,"publicly_queryable":true,"hierarchical":true,"show_ui":true,"show_in_menu":true,"show_in_nav_menus":true,"show_tagcloud":true,"show_in_quick_edit":true,"show_admin_column":true,"meta_box_cb":"post_categories_meta_box","meta_box_sanitize_cb":"taxonomy_meta_box_sanitize_cb_checkboxes","object_type":["product"],"cap":{"manage_terms":"manage_product_terms","edit_terms":"edit_product_terms","delete_terms":"delete_product_terms","assign_terms":"assign_product_terms"},"rewrite":{"slug":"brand","with_front":false,"hierarchical":true},"query_var":"product_brand","update_count_callback":"_wc_term_recount","show_in_rest":true,"rest_base":false,"rest_namespace":"wp/v2","rest_controller_class":false,"rest_controller":[],"default_term":null,"sort":null,"args":null,"_builtin":false}
-taxonomy	product_brand	terms	[]
+taxonomy	product_brand	terms	[[33,"Acme","acme",0,2],[34,"Globex","globex",0,1]]
 taxonomy	product_type	args	{"name":"product_type","label":"Product type","labels":{"name":"Product type","singular_name":"Product type","search_items":"Search Tags","popular_items":"Popular Tags","all_items":"Product type","parent_item":null,"parent_item_colon":null,"name_field_description":"The name is how it appears on your site.","slug_field_description":"The &#8220;slug&#8221; is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens.","parent_field_description":null,"desc_field_description":"The description is not prominent by default; however, some themes may show it.","edit_item":"Edit Tag","view_item":"View Tag","update_item":"Update Tag","add_new_item":"Add Tag","new_item_name":"New Tag Name","separate_items_with_commas":"Separate tags with commas","add_or_remove_items":"Add or remove tags","choose_from_most_used":"Choose from the most used tags","not_found":"No tags found.","no_terms":"No tags","filter_by_item":null,"items_list_navigation":"Tags list navigation","items_list":"Tags list","most_used":"Most Used","back_to_items":"&larr; Go to Tags","item_link":"Tag Link","item_link_description":"A link to a tag.","menu_name":"Product type","name_admin_bar":"Product type","archives":"Product type","template_name":"Product type Archives"},"description":"","public":false,"publicly_queryable":false,"hierarchical":false,"show_ui":false,"show_in_menu":false,"show_in_nav_menus":false,"show_tagcloud":false,"show_in_quick_edit":false,"show_admin_column":false,"meta_box_cb":"post_tags_meta_box","meta_box_sanitize_cb":"taxonomy_meta_box_sanitize_cb_input","object_type":["product"],"cap":{"manage_terms":"manage_categories","edit_terms":"manage_categories","delete_terms":"manage_categories","assign_terms":"edit_posts"},"rewrite":false,"query_var":false,"update_count_callback":"","show_in_rest":false,"rest_base":false,"rest_namespace":false,"rest_controller_class":false,"rest_controller":null,"default_term":null,"sort":null,"args":null,"_builtin":false}
-taxonomy	product_type	terms	[[2,"simple","simple",0,14],[3,"grouped","grouped",0,1],[4,"variable","variable",0,2],[5,"external","external",0,1]]
+taxonomy	product_type	terms	[[2,"simple","simple",0,21],[3,"grouped","grouped",0,1],[4,"variable","variable",0,3],[5,"external","external",0,1]]
 taxonomy	product_visibility	args	{"name":"product_visibility","label":"Product visibility","labels":{"name":"Product visibility","singular_name":"Product visibility","search_items":"Search Tags","popular_items":"Popular Tags","all_items":"Product visibility","parent_item":null,"parent_item_colon":null,"name_field_description":"The name is how it appears on your site.","slug_field_description":"The &#8220;slug&#8221; is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens.","parent_field_description":null,"desc_field_description":"The description is not prominent by default; however, some themes may show it.","edit_item":"Edit Tag","view_item":"View Tag","update_item":"Update Tag","add_new_item":"Add Tag","new_item_name":"New Tag Name","separate_items_with_commas":"Separate tags with commas","add_or_remove_items":"Add or remove tags","choose_from_most_used":"Choose from the most used tags","not_found":"No tags found.","no_terms":"No tags","filter_by_item":null,"items_list_navigation":"Tags list navigation","items_list":"Tags list","most_used":"Most Used","back_to_items":"&larr; Go to Tags","item_link":"Tag Link","item_link_description":"A link to a tag.","menu_name":"Product visibility","name_admin_bar":"Product visibility","archives":"Product visibility","template_name":"Product visibility Archives"},"description":"","public":false,"publicly_queryable":false,"hierarchical":false,"show_ui":false,"show_in_menu":false,"show_in_nav_menus":false,"show_tagcloud":false,"show_in_quick_edit":false,"show_admin_column":false,"meta_box_cb":"post_tags_meta_box","meta_box_sanitize_cb":"taxonomy_meta_box_sanitize_cb_input","object_type":["product","product_variation"],"cap":{"manage_terms":"manage_categories","edit_terms":"manage_categories","delete_terms":"manage_categories","assign_terms":"edit_posts"},"rewrite":false,"query_var":false,"update_count_callback":"","show_in_rest":false,"rest_base":false,"rest_namespace":false,"rest_controller_class":false,"rest_controller":null,"default_term":null,"sort":null,"args":null,"_builtin":false}
-taxonomy	product_visibility	terms	[[6,"exclude-from-search","exclude-from-search",0,1],[7,"exclude-from-catalog","exclude-from-catalog",0,1],[8,"featured","featured",0,6],[9,"outofstock","outofstock",0,0],[10,"rated-1","rated-1",0,0],[11,"rated-2","rated-2",0,0],[12,"rated-3","rated-3",0,0],[13,"rated-4","rated-4",0,0],[14,"rated-5","rated-5",0,0]]
+taxonomy	product_visibility	terms	[[6,"exclude-from-search","exclude-from-search",0,2],[7,"exclude-from-catalog","exclude-from-catalog",0,2],[8,"featured","featured",0,6],[9,"outofstock","outofstock",0,1],[10,"rated-1","rated-1",0,0],[11,"rated-2","rated-2",0,0],[12,"rated-3","rated-3",0,0],[13,"rated-4","rated-4",0,0],[14,"rated-5","rated-5",0,0]]
 taxonomy	product_cat	args	{"name":"product_cat","label":"Product categories","labels":{"name":"Product categories","singular_name":"Category","search_items":"Search categories","popular_items":null,"all_items":"All categories","parent_item":"Parent category","parent_item_colon":"Parent category:","name_field_description":"The name is how it appears on your site.","slug_field_description":"The &#8220;slug&#8221; is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens.","parent_field_description":"Assign a parent term to create a hierarchy. The term Jazz, for example, would be the parent of Bebop and Big Band.","desc_field_description":"The description is not prominent by default; however, some themes may show it.","edit_item":"Edit category","view_item":"View Category","update_item":"Update category","add_new_item":"Add new category","new_item_name":"New category name","separate_items_with_commas":null,"add_or_remove_items":null,"choose_from_most_used":null,"not_found":"No categories found","no_terms":"No categories","filter_by_item":"Filter by category","items_list_navigation":"Categories list navigation","items_list":"Categories list","most_used":"Most Used","back_to_items":"&larr; Go to Categories","item_link":"Product Category Link","item_link_description":"A link to a product category.","menu_name":"Categories","template_name":"Products by Category","name_admin_bar":"Category","archives":"All categories"},"description":"","public":true,"publicly_queryable":true,"hierarchical":true,"show_ui":true,"show_in_menu":true,"show_in_nav_menus":true,"show_tagcloud":true,"show_in_quick_edit":true,"show_admin_column":false,"meta_box_cb":"post_categories_meta_box","meta_box_sanitize_cb":"taxonomy_meta_box_sanitize_cb_checkboxes","object_type":["product"],"cap":{"manage_terms":"manage_product_terms","edit_terms":"edit_product_terms","delete_terms":"delete_product_terms","assign_terms":"assign_product_terms"},"rewrite":{"slug":"product-category","with_front":false,"hierarchical":true},"query_var":"product_cat","update_count_callback":"_wc_term_recount","show_in_rest":true,"rest_base":false,"rest_namespace":"wp/v2","rest_controller_class":false,"rest_controller":[],"default_term":null,"sort":null,"args":null,"_builtin":false}
-taxonomy	product_cat	terms	[[15,"Uncategorized","uncategorized",0,0],[22,"Tshirts","tshirts",0,5],[23,"Hoodies","hoodies",0,3],[25,"Accessories","accessories",0,5],[27,"Music","music",0,2],[28,"Clothing","clothing",0,1],[29,"Decor","decor",0,1]]
+taxonomy	product_cat	terms	[[15,"Uncategorized","uncategorized",0,7],[22,"Tshirts","tshirts",0,5],[23,"Hoodies","hoodies",0,4],[25,"Accessories","accessories",0,5],[27,"Music","music",0,2],[28,"Clothing","clothing",0,1],[29,"Decor","decor",0,1],[32,"Zipped","zipped",23,1]]
 taxonomy	product_tag	args	{"name":"product_tag","label":"Product tags","labels":{"name":"Product tags","singular_name":"Tag","search_items":"Search tags","popular_items":"Popular tags","all_items":"All tags","parent_item":null,"parent_item_colon":null,"name_field_description":"The name is how it appears on your site.","slug_field_description":"The &#8220;slug&#8221; is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens.","parent_field_description":null,"desc_field_description":"The description is not prominent by default; however, some themes may show it.","edit_item":"Edit tag","view_item":"View Tag","update_item":"Update tag","add_new_item":"Add new tag","new_item_name":"New tag name","separate_items_with_commas":"Separate tags with commas","add_or_remove_items":"Add or remove tags","choose_from_most_used":"Choose from the most used tags","not_found":"No tags found","no_terms":"No tags","filter_by_item":null,"items_list_navigation":"Tags list navigation","items_list":"Tags list","most_used":"Most Used","back_to_items":"&larr; Go to Tags","item_link":"Product Tag Link","item_link_description":"A link to a product tag.","menu_name":"Tags","template_name":"Products by Tag","name_admin_bar":"Tag","archives":"All tags"},"description":"","public":true,"publicly_queryable":true,"hierarchical":false,"show_ui":true,"show_in_menu":true,"show_in_nav_menus":true,"show_tagcloud":true,"show_in_quick_edit":true,"show_admin_column":false,"meta_box_cb":"post_tags_meta_box","meta_box_sanitize_cb":"taxonomy_meta_box_sanitize_cb_input","object_type":["product"],"cap":{"manage_terms":"manage_product_terms","edit_terms":"edit_product_terms","delete_terms":"delete_product_terms","assign_terms":"assign_product_terms"},"rewrite":{"slug":"product-tag","with_front":false},"query_var":"product_tag","update_count_callback":"_wc_term_recount","show_in_rest":true,"rest_base":false,"rest_namespace":"wp/v2","rest_controller_class":false,"rest_controller":[],"default_term":null,"sort":null,"args":null,"_builtin":false}
 taxonomy	product_tag	terms	[[30,"hot","hot",0,3],[31,"gift","gift",0,3]]
 taxonomy	product_shipping_class	args	{"name":"product_shipping_class","label":"Product shipping classes","labels":{"name":"Product shipping classes","singular_name":"Shipping class","search_items":"Search shipping classes","popular_items":"Popular Tags","all_items":"All shipping classes","parent_item":"Parent shipping class","parent_item_colon":"Parent shipping class:","name_field_description":"The name is how it appears on your site.","slug_field_description":"The &#8220;slug&#8221; is the URL-friendly version of the name. It is usually all lowercase and contains only letters, numbers, and hyphens.","parent_field_description":null,"desc_field_description":"The description is not prominent by default; however, some themes may show it.","edit_item":"Edit shipping class","view_item":"View Tag","update_item":"Update shipping class","add_new_item":"Add new shipping class","new_item_name":"New shipping class Name","separate_items_with_commas":"Separate tags with commas","add_or_remove_items":"Add or remove tags","choose_from_most_used":"Choose from the most used tags","not_found":"No tags found.","no_terms":"No tags","filter_by_item":null,"items_list_navigation":"Tags list navigation","items_list":"Tags list","most_used":"Most Used","back_to_items":"&larr; Go to Tags","item_link":"Tag Link","item_link_description":"A link to a tag.","menu_name":"Shipping classes","name_admin_bar":"Shipping class","archives":"All shipping classes","template_name":"Shipping class Archives"},"description":"","public":false,"publicly_queryable":false,"hierarchical":false,"show_ui":false,"show_in_menu":false,"show_in_nav_menus":false,"show_tagcloud":false,"show_in_quick_edit":false,"show_admin_column":false,"meta_box_cb":"post_tags_meta_box","meta_box_sanitize_cb":"taxonomy_meta_box_sanitize_cb_input","object_type":["product","product_variation"],"cap":{"manage_terms":"manage_product_terms","edit_terms":"edit_product_terms","delete_terms":"delete_product_terms","assign_terms":"assign_product_terms"},"rewrite":false,"query_var":false,"update_count_callback":"_update_post_term_count","show_in_rest":false,"rest_base":false,"rest_namespace":false,"rest_controller_class":false,"rest_controller":null,"default_term":null,"sort":null,"args":null,"_builtin":false}
@@ -56,7 +56,7 @@ product	v-neck-t-shirt	gallery_image_ids	[32,33]
 product	v-neck-t-shirt	upsell_ids	[]
 product	v-neck-t-shirt	cross_sell_ids	[]
 product	v-neck-t-shirt	parent_id	0
-product	v-neck-t-shirt	children	[25,26,27]
+product	v-neck-t-shirt	children	[26,27,28]
 product	v-neck-t-shirt	average_rating	"0"
 product	v-neck-t-shirt	rating_counts	[]
 product	v-neck-t-shirt	review_count	0
@@ -90,20 +90,20 @@ product	v-neck-t-shirt	stock_html	""
 product	v-neck-t-shirt	formatted_name	"V-Neck T-Shirt (woo-vneck-tee)"
 product	v-neck-t-shirt	rating_html	""
 product	v-neck-t-shirt	dimensions	"24 &times; 1 &times; 2 in"
-product	v-neck-t-shirt	related	["21","31","14","22"]
+product	v-neck-t-shirt	related	["32","23","15","22"]
 product	v-neck-t-shirt	category_list	"<a href=\"http://default-install.test/?product_cat=tshirts\" rel=\"tag\">Tshirts</a>"
 product	v-neck-t-shirt	attributes	[["pa_color",[16,17,20],0,true,true,true,["blue","green","red"],"Color"],["pa_size",[18,19,21],1,true,true,true,["large","medium","small"],"Size"]]
 product	v-neck-t-shirt	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">0.5 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">24 &times; 1 &times; 2 in</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_color\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Color</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Blue, Green, Red</p>\n</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_size\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Size</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Large, Medium, Small</p>\n</td>\n\t\t</tr>\n\t</table>\n"
-product	v-neck-t-shirt	meta_lookup	{"product_id":"11","sku":"woo-vneck-tee","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"15.0000","max_price":"20.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	v-neck-t-shirt	meta_lookup	{"product_id":"12","sku":"woo-vneck-tee","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"15.0000","max_price":"20.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	v-neck-t-shirt	attributes_lookup	[]
-product	v-neck-t-shirt	variation_prices	{"price":{"27":"15.00","25":"20.00","26":"20.00"},"regular_price":{"27":"15.00","25":"20.00","26":"20.00"},"sale_price":{"27":"15.00","25":"20.00","26":"20.00"}}
-product	v-neck-t-shirt	variation_prices_raw	{"price":{"27":"15.00","25":"20.00","26":"20.00"},"regular_price":{"27":"15.00","25":"20.00","26":"20.00"},"sale_price":{"27":"15.00","25":"20.00","26":"20.00"}}
-product	v-neck-t-shirt	available_variations	[{"attributes":{"attribute_pa_color":"red","attribute_pa_size":""},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"24","width":"1","height":"2"},"dimensions_html":"24 &times; 1 &times; 2 in","display_price":20.0,"display_regular_price":20.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>20.00</bdi></span></span>","sku":"woo-vneck-tee-red","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":25,"variation_is_active":true,"variation_is_visible":true,"weight":"0.5","weight_html":"0.5 lbs"},{"attributes":{"attribute_pa_color":"green","attribute_pa_size":""},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"24","width":"1","height":"2"},"dimensions_html":"24 &times; 1 &times; 2 in","display_price":20.0,"display_regular_price":20.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>20.00</bdi></span></span>","sku":"woo-vneck-tee-green","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":26,"variation_is_active":true,"variation_is_visible":true,"weight":"0.5","weight_html":"0.5 lbs"},{"attributes":{"attribute_pa_color":"blue","attribute_pa_size":""},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"24","width":"1","height":"2"},"dimensions_html":"24 &times; 1 &times; 2 in","display_price":15.0,"display_regular_price":15.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>15.00</bdi></span></span>","sku":"woo-vneck-tee-blue","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":27,"variation_is_active":true,"variation_is_visible":true,"weight":"0.5","weight_html":"0.5 lbs"}]
+product	v-neck-t-shirt	variation_prices	{"price":{"28":"15.00","26":"20.00","27":"20.00"},"regular_price":{"28":"15.00","26":"20.00","27":"20.00"},"sale_price":{"28":"15.00","26":"20.00","27":"20.00"}}
+product	v-neck-t-shirt	variation_prices_raw	{"price":{"28":"15.00","26":"20.00","27":"20.00"},"regular_price":{"28":"15.00","26":"20.00","27":"20.00"},"sale_price":{"28":"15.00","26":"20.00","27":"20.00"}}
+product	v-neck-t-shirt	available_variations	[{"attributes":{"attribute_pa_color":"red","attribute_pa_size":""},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"24","width":"1","height":"2"},"dimensions_html":"24 &times; 1 &times; 2 in","display_price":20.0,"display_regular_price":20.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>20.00</bdi></span></span>","sku":"woo-vneck-tee-red","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":26,"variation_is_active":true,"variation_is_visible":true,"weight":"0.5","weight_html":"0.5 lbs"},{"attributes":{"attribute_pa_color":"green","attribute_pa_size":""},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"24","width":"1","height":"2"},"dimensions_html":"24 &times; 1 &times; 2 in","display_price":20.0,"display_regular_price":20.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>20.00</bdi></span></span>","sku":"woo-vneck-tee-green","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":27,"variation_is_active":true,"variation_is_visible":true,"weight":"0.5","weight_html":"0.5 lbs"},{"attributes":{"attribute_pa_color":"blue","attribute_pa_size":""},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"24","width":"1","height":"2"},"dimensions_html":"24 &times; 1 &times; 2 in","display_price":15.0,"display_regular_price":15.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>15.00</bdi></span></span>","sku":"woo-vneck-tee-blue","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":28,"variation_is_active":true,"variation_is_visible":true,"weight":"0.5","weight_html":"0.5 lbs"}]
 product	v-neck-t-shirt	variation_attributes	{"pa_color":["red","green","blue"],"pa_size":["large","medium","small"]}
 product	v-neck-t-shirt	variation_default_attributes	[]
-variation	v-neck-t-shirt-red	data	[25,11,"V-Neck T-Shirt - Red",{"pa_color":"red","pa_size":""},"20","20","","instock",null,"woo-vneck-tee-red","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>20.00</bdi></span>","Color: Red"]
-variation	v-neck-t-shirt-green	data	[26,11,"V-Neck T-Shirt - Green",{"pa_color":"green","pa_size":""},"20","20","","instock",null,"woo-vneck-tee-green","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>20.00</bdi></span>","Color: Green"]
-variation	v-neck-t-shirt-blue	data	[27,11,"V-Neck T-Shirt - Blue",{"pa_color":"blue","pa_size":""},"15","15","","instock",null,"woo-vneck-tee-blue","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>15.00</bdi></span>","Color: Blue"]
+variation	v-neck-t-shirt-red	data	[26,12,"V-Neck T-Shirt - Red",{"pa_color":"red","pa_size":""},"20","20","","instock",null,"woo-vneck-tee-red","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>20.00</bdi></span>","Color: Red"]
+variation	v-neck-t-shirt-green	data	[27,12,"V-Neck T-Shirt - Green",{"pa_color":"green","pa_size":""},"20","20","","instock",null,"woo-vneck-tee-green","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>20.00</bdi></span>","Color: Green"]
+variation	v-neck-t-shirt-blue	data	[28,12,"V-Neck T-Shirt - Blue",{"pa_color":"blue","pa_size":""},"15","15","","instock",null,"woo-vneck-tee-blue","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>15.00</bdi></span>","Color: Blue"]
 product	hoodie	type	"variable"
 product	hoodie	name	"Hoodie"
 product	hoodie	status	"publish"
@@ -136,7 +136,7 @@ product	hoodie	gallery_image_ids	[35,36,37]
 product	hoodie	upsell_ids	[]
 product	hoodie	cross_sell_ids	[]
 product	hoodie	parent_id	0
-product	hoodie	children	[35,28,29,30]
+product	hoodie	children	[36,29,30,31]
 product	hoodie	average_rating	"0"
 product	hoodie	rating_counts	[]
 product	hoodie	review_count	0
@@ -170,21 +170,21 @@ product	hoodie	stock_html	""
 product	hoodie	formatted_name	"Hoodie (woo-hoodie)"
 product	hoodie	rating_html	""
 product	hoodie	dimensions	"10 &times; 8 &times; 3 in"
-product	hoodie	related	["15","13","20"]
+product	hoodie	related	["14","21","16"]
 product	hoodie	category_list	"<a href=\"http://default-install.test/?product_cat=hoodies\" rel=\"tag\">Hoodies</a>"
 product	hoodie	attributes	[["pa_color",[16,17,20],0,true,true,true,["blue","green","red"],"Color"],["Logo",["Yes","No"],1,true,true,false,["Yes","No"],"Logo"]]
 product	hoodie	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">1.5 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">10 &times; 8 &times; 3 in</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_color\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Color</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Blue, Green, Red</p>\n</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_logo\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Logo</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Yes, No</p>\n</td>\n\t\t</tr>\n\t</table>\n"
-product	hoodie	meta_lookup	{"product_id":"12","sku":"woo-hoodie","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"42.0000","max_price":"45.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	hoodie	meta_lookup	{"product_id":"13","sku":"woo-hoodie","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"42.0000","max_price":"45.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	hoodie	attributes_lookup	[]
-product	hoodie	variation_prices	{"price":{"28":"42.00","35":"45.00","29":"45.00","30":"45.00"},"regular_price":{"35":"45.00","28":"45.00","29":"45.00","30":"45.00"},"sale_price":{"28":"42.00","35":"45.00","29":"45.00","30":"45.00"}}
-product	hoodie	variation_prices_raw	{"price":{"28":"42.00","35":"45.00","29":"45.00","30":"45.00"},"regular_price":{"35":"45.00","28":"45.00","29":"45.00","30":"45.00"},"sale_price":{"28":"42.00","35":"45.00","29":"45.00","30":"45.00"}}
-product	hoodie	available_variations	[{"attributes":{"attribute_pa_color":"blue","attribute_logo":"Yes"},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"10","width":"8","height":"3"},"dimensions_html":"10 &times; 8 &times; 3 in","display_price":45.0,"display_regular_price":45.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span></span>","sku":"woo-hoodie-blue-logo","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":35,"variation_is_active":true,"variation_is_visible":true,"weight":"1.5","weight_html":"1.5 lbs"},{"attributes":{"attribute_pa_color":"red","attribute_logo":"No"},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"10","width":"8","height":"3"},"dimensions_html":"10 &times; 8 &times; 3 in","display_price":42.0,"display_regular_price":45.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span></del> <span class=\"screen-reader-text\">Original price was: &#036;45.00.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>42.00</bdi></span></ins><span class=\"screen-reader-text\">Current price is: &#036;42.00.</span></span>","sku":"woo-hoodie-red","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":28,"variation_is_active":true,"variation_is_visible":true,"weight":"1.5","weight_html":"1.5 lbs"},{"attributes":{"attribute_pa_color":"green","attribute_logo":"No"},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"10","width":"8","height":"3"},"dimensions_html":"10 &times; 8 &times; 3 in","display_price":45.0,"display_regular_price":45.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span></span>","sku":"woo-hoodie-green","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":29,"variation_is_active":true,"variation_is_visible":true,"weight":"1.5","weight_html":"1.5 lbs"},{"attributes":{"attribute_pa_color":"blue","attribute_logo":"No"},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"10","width":"8","height":"3"},"dimensions_html":"10 &times; 8 &times; 3 in","display_price":45.0,"display_regular_price":45.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span></span>","sku":"woo-hoodie-blue","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":30,"variation_is_active":true,"variation_is_visible":true,"weight":"1.5","weight_html":"1.5 lbs"}]
+product	hoodie	variation_prices	{"price":{"29":"42.00","36":"45.00","30":"45.00","31":"45.00"},"regular_price":{"36":"45.00","29":"45.00","30":"45.00","31":"45.00"},"sale_price":{"29":"42.00","36":"45.00","30":"45.00","31":"45.00"}}
+product	hoodie	variation_prices_raw	{"price":{"29":"42.00","36":"45.00","30":"45.00","31":"45.00"},"regular_price":{"36":"45.00","29":"45.00","30":"45.00","31":"45.00"},"sale_price":{"29":"42.00","36":"45.00","30":"45.00","31":"45.00"}}
+product	hoodie	available_variations	[{"attributes":{"attribute_pa_color":"blue","attribute_logo":"Yes"},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"10","width":"8","height":"3"},"dimensions_html":"10 &times; 8 &times; 3 in","display_price":45.0,"display_regular_price":45.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span></span>","sku":"woo-hoodie-blue-logo","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":36,"variation_is_active":true,"variation_is_visible":true,"weight":"1.5","weight_html":"1.5 lbs"},{"attributes":{"attribute_pa_color":"red","attribute_logo":"No"},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"10","width":"8","height":"3"},"dimensions_html":"10 &times; 8 &times; 3 in","display_price":42.0,"display_regular_price":45.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span></del> <span class=\"screen-reader-text\">Original price was: &#036;45.00.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>42.00</bdi></span></ins><span class=\"screen-reader-text\">Current price is: &#036;42.00.</span></span>","sku":"woo-hoodie-red","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":29,"variation_is_active":true,"variation_is_visible":true,"weight":"1.5","weight_html":"1.5 lbs"},{"attributes":{"attribute_pa_color":"green","attribute_logo":"No"},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"10","width":"8","height":"3"},"dimensions_html":"10 &times; 8 &times; 3 in","display_price":45.0,"display_regular_price":45.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span></span>","sku":"woo-hoodie-green","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":30,"variation_is_active":true,"variation_is_visible":true,"weight":"1.5","weight_html":"1.5 lbs"},{"attributes":{"attribute_pa_color":"blue","attribute_logo":"No"},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"10","width":"8","height":"3"},"dimensions_html":"10 &times; 8 &times; 3 in","display_price":45.0,"display_regular_price":45.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span></span>","sku":"woo-hoodie-blue","variation_description":"<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</p>\n","variation_id":31,"variation_is_active":true,"variation_is_visible":true,"weight":"1.5","weight_html":"1.5 lbs"}]
 product	hoodie	variation_attributes	{"pa_color":["red","green","blue"],"Logo":["Yes","No"]}
 product	hoodie	variation_default_attributes	[]
-variation	hoodie-blue-yes	data	[35,12,"Hoodie - Blue, Yes",{"pa_color":"blue","logo":"Yes"},"45","45","","instock",null,"woo-hoodie-blue-logo","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span>","Color: Blue, Logo: Yes"]
-variation	hoodie-red-no	data	[28,12,"Hoodie - Red, No",{"pa_color":"red","logo":"No"},"42","45","42","instock",null,"woo-hoodie-red","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span></del> <span class=\"screen-reader-text\">Original price was: &#036;45.00.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>42.00</bdi></span></ins><span class=\"screen-reader-text\">Current price is: &#036;42.00.</span>","Color: Red, Logo: No"]
-variation	hoodie-green-no	data	[29,12,"Hoodie - Green, No",{"pa_color":"green","logo":"No"},"45","45","","instock",null,"woo-hoodie-green","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span>","Color: Green, Logo: No"]
-variation	hoodie-blue-no	data	[30,12,"Hoodie - Blue, No",{"pa_color":"blue","logo":"No"},"45","45","","instock",null,"woo-hoodie-blue","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span>","Color: Blue, Logo: No"]
+variation	hoodie-blue-yes	data	[36,13,"Hoodie - Blue, Yes",{"pa_color":"blue","logo":"Yes"},"45","45","","instock",null,"woo-hoodie-blue-logo","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span>","Color: Blue, Logo: Yes"]
+variation	hoodie-red-no	data	[29,13,"Hoodie - Red, No",{"pa_color":"red","logo":"No"},"42","45","42","instock",null,"woo-hoodie-red","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span></del> <span class=\"screen-reader-text\">Original price was: &#036;45.00.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>42.00</bdi></span></ins><span class=\"screen-reader-text\">Current price is: &#036;42.00.</span>","Color: Red, Logo: No"]
+variation	hoodie-green-no	data	[30,13,"Hoodie - Green, No",{"pa_color":"green","logo":"No"},"45","45","","instock",null,"woo-hoodie-green","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span>","Color: Green, Logo: No"]
+variation	hoodie-blue-no	data	[31,13,"Hoodie - Blue, No",{"pa_color":"blue","logo":"No"},"45","45","","instock",null,"woo-hoodie-blue","Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span>","Color: Blue, Logo: No"]
 product	hoodie-with-logo	type	"simple"
 product	hoodie-with-logo	name	"Hoodie with Logo"
 product	hoodie-with-logo	status	"publish"
@@ -243,7 +243,7 @@ product	hoodie-with-logo	needs_shipping	true
 product	hoodie-with-logo	is_taxable	false
 product	hoodie-with-logo	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span>"
 product	hoodie-with-logo	permalink	"http://default-install.test/?product=hoodie-with-logo"
-product	hoodie-with-logo	add_to_cart_url	"?add-to-cart=13"
+product	hoodie-with-logo	add_to_cart_url	"?add-to-cart=14"
 product	hoodie-with-logo	add_to_cart_text	"Add to cart"
 product	hoodie-with-logo	add_to_cart_description	"Add to cart: &ldquo;Hoodie with Logo&rdquo;"
 product	hoodie-with-logo	availability	{"availability":"","class":"in-stock"}
@@ -251,11 +251,11 @@ product	hoodie-with-logo	stock_html	""
 product	hoodie-with-logo	formatted_name	"Hoodie with Logo (woo-hoodie-with-logo)"
 product	hoodie-with-logo	rating_html	""
 product	hoodie-with-logo	dimensions	"10 &times; 6 &times; 3 in"
-product	hoodie-with-logo	related	["15","20","12"]
+product	hoodie-with-logo	related	["21","16","13"]
 product	hoodie-with-logo	category_list	"<a href=\"http://default-install.test/?product_cat=hoodies\" rel=\"tag\">Hoodies</a>"
 product	hoodie-with-logo	attributes	[["pa_color",[16],0,true,false,true,["blue"],"Color"]]
 product	hoodie-with-logo	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">2 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">10 &times; 6 &times; 3 in</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_color\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Color</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Blue</p>\n</td>\n\t\t</tr>\n\t</table>\n"
-product	hoodie-with-logo	meta_lookup	{"product_id":"13","sku":"woo-hoodie-with-logo","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"45.0000","max_price":"45.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	hoodie-with-logo	meta_lookup	{"product_id":"14","sku":"woo-hoodie-with-logo","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"45.0000","max_price":"45.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	hoodie-with-logo	attributes_lookup	[{"taxonomy":"pa_color","term_id":"16","is_variation_attribute":"0","in_stock":"1"}]
 product	t-shirt	type	"simple"
 product	t-shirt	name	"T-Shirt"
@@ -292,7 +292,7 @@ product	t-shirt	parent_id	0
 product	t-shirt	children	[]
 product	t-shirt	average_rating	"0"
 product	t-shirt	rating_counts	[]
-product	t-shirt	review_count	0
+product	t-shirt	review_count	1
 product	t-shirt	purchase_note	""
 product	t-shirt	menu_order	0
 product	t-shirt	reviews_allowed	true
@@ -315,7 +315,7 @@ product	t-shirt	needs_shipping	true
 product	t-shirt	is_taxable	false
 product	t-shirt	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>18.00</bdi></span>"
 product	t-shirt	permalink	"http://default-install.test/?product=t-shirt"
-product	t-shirt	add_to_cart_url	"?add-to-cart=14"
+product	t-shirt	add_to_cart_url	"?add-to-cart=15"
 product	t-shirt	add_to_cart_text	"Add to cart"
 product	t-shirt	add_to_cart_description	"Add to cart: &ldquo;T-Shirt&rdquo;"
 product	t-shirt	availability	{"availability":"","class":"in-stock"}
@@ -323,11 +323,11 @@ product	t-shirt	stock_html	""
 product	t-shirt	formatted_name	"T-Shirt (woo-tshirt)"
 product	t-shirt	rating_html	""
 product	t-shirt	dimensions	"8 &times; 6 &times; 1 in"
-product	t-shirt	related	["31","22","11","21"]
+product	t-shirt	related	["23","32","12","22"]
 product	t-shirt	category_list	"<a href=\"http://default-install.test/?product_cat=tshirts\" rel=\"tag\">Tshirts</a>"
 product	t-shirt	attributes	[["pa_color",[24],0,true,false,true,["gray"],"Color"]]
 product	t-shirt	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">0.8 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">8 &times; 6 &times; 1 in</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_color\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Color</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Gray</p>\n</td>\n\t\t</tr>\n\t</table>\n"
-product	t-shirt	meta_lookup	{"product_id":"14","sku":"woo-tshirt","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"18.0000","max_price":"18.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	t-shirt	meta_lookup	{"product_id":"15","sku":"woo-tshirt","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"18.0000","max_price":"18.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	t-shirt	attributes_lookup	[{"taxonomy":"pa_color","term_id":"24","is_variation_attribute":"0","in_stock":"1"}]
 product	beanie	type	"simple"
 product	beanie	name	"Beanie"
@@ -387,7 +387,7 @@ product	beanie	needs_shipping	true
 product	beanie	is_taxable	false
 product	beanie	price_html	"<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>20.00</bdi></span></del> <span class=\"screen-reader-text\">Original price was: &#036;20.00.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>18.00</bdi></span></ins><span class=\"screen-reader-text\">Current price is: &#036;18.00.</span>"
 product	beanie	permalink	"http://default-install.test/?product=beanie"
-product	beanie	add_to_cart_url	"?add-to-cart=15"
+product	beanie	add_to_cart_url	"?add-to-cart=16"
 product	beanie	add_to_cart_text	"Add to cart"
 product	beanie	add_to_cart_description	"Add to cart: &ldquo;Beanie&rdquo;"
 product	beanie	availability	{"availability":"","class":"in-stock"}
@@ -395,11 +395,11 @@ product	beanie	stock_html	""
 product	beanie	formatted_name	"Beanie (woo-beanie)"
 product	beanie	rating_html	""
 product	beanie	dimensions	"4 &times; 5 &times; 0.5 in"
-product	beanie	related	["32","16","18","12","13"]
+product	beanie	related	["18","17","14","33","19"]
 product	beanie	category_list	"<a href=\"http://default-install.test/?product_cat=accessories\" rel=\"tag\">Accessories</a>"
 product	beanie	attributes	[["pa_color",[20],0,true,false,true,["red"],"Color"]]
 product	beanie	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">0.2 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">4 &times; 5 &times; 0.5 in</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_color\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Color</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Red</p>\n</td>\n\t\t</tr>\n\t</table>\n"
-product	beanie	meta_lookup	{"product_id":"15","sku":"woo-beanie","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"18.0000","max_price":"18.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	beanie	meta_lookup	{"product_id":"16","sku":"woo-beanie","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"18.0000","max_price":"18.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	beanie	attributes_lookup	[{"taxonomy":"pa_color","term_id":"20","is_variation_attribute":"0","in_stock":"1"}]
 product	belt	type	"simple"
 product	belt	name	"Belt"
@@ -459,7 +459,7 @@ product	belt	needs_shipping	true
 product	belt	is_taxable	false
 product	belt	price_html	"<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>65.00</bdi></span></del> <span class=\"screen-reader-text\">Original price was: &#036;65.00.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>55.00</bdi></span></ins><span class=\"screen-reader-text\">Current price is: &#036;55.00.</span>"
 product	belt	permalink	"http://default-install.test/?product=belt"
-product	belt	add_to_cart_url	"?add-to-cart=16"
+product	belt	add_to_cart_url	"?add-to-cart=17"
 product	belt	add_to_cart_text	"Add to cart"
 product	belt	add_to_cart_description	"Add to cart: &ldquo;Belt&rdquo;"
 product	belt	availability	{"availability":"","class":"in-stock"}
@@ -467,11 +467,11 @@ product	belt	stock_html	""
 product	belt	formatted_name	"Belt (woo-belt)"
 product	belt	rating_html	""
 product	belt	dimensions	"12 &times; 2 &times; 1.5 in"
-product	belt	related	["17","24","15","18","23"]
+product	belt	related	["24","16","25","33","18"]
 product	belt	category_list	"<a href=\"http://default-install.test/?product_cat=accessories\" rel=\"tag\">Accessories</a>"
 product	belt	attributes	[]
 product	belt	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">1.2 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">12 &times; 2 &times; 1.5 in</td>\n\t\t</tr>\n\t</table>\n"
-product	belt	meta_lookup	{"product_id":"16","sku":"woo-belt","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"55.0000","max_price":"55.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	belt	meta_lookup	{"product_id":"17","sku":"woo-belt","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"55.0000","max_price":"55.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	belt	attributes_lookup	[]
 product	cap	type	"simple"
 product	cap	name	"Cap"
@@ -531,7 +531,7 @@ product	cap	needs_shipping	true
 product	cap	is_taxable	false
 product	cap	price_html	"<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>18.00</bdi></span></del> <span class=\"screen-reader-text\">Original price was: &#036;18.00.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>16.00</bdi></span></ins><span class=\"screen-reader-text\">Current price is: &#036;16.00.</span>"
 product	cap	permalink	"http://default-install.test/?product=cap"
-product	cap	add_to_cart_url	"?add-to-cart=17"
+product	cap	add_to_cart_url	"?add-to-cart=18"
 product	cap	add_to_cart_text	"Add to cart"
 product	cap	add_to_cart_description	"Add to cart: &ldquo;Cap&rdquo;"
 product	cap	availability	{"availability":"","class":"in-stock"}
@@ -539,11 +539,11 @@ product	cap	stock_html	""
 product	cap	formatted_name	"Cap (woo-cap)"
 product	cap	rating_html	""
 product	cap	dimensions	"8 &times; 6.5 &times; 4 in"
-product	cap	related	["15","18","32","16"]
+product	cap	related	["16","33","17","19"]
 product	cap	category_list	"<a href=\"http://default-install.test/?product_cat=accessories\" rel=\"tag\">Accessories</a>"
 product	cap	attributes	[["pa_color",[26],0,true,false,true,["yellow"],"Color"]]
 product	cap	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">0.6 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">8 &times; 6.5 &times; 4 in</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_color\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Color</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Yellow</p>\n</td>\n\t\t</tr>\n\t</table>\n"
-product	cap	meta_lookup	{"product_id":"17","sku":"woo-cap","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"16.0000","max_price":"16.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	cap	meta_lookup	{"product_id":"18","sku":"woo-cap","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"16.0000","max_price":"16.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	cap	attributes_lookup	[{"taxonomy":"pa_color","term_id":"26","is_variation_attribute":"0","in_stock":"1"}]
 product	sunglasses	type	"simple"
 product	sunglasses	name	"Sunglasses"
@@ -603,7 +603,7 @@ product	sunglasses	needs_shipping	true
 product	sunglasses	is_taxable	false
 product	sunglasses	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>90.00</bdi></span>"
 product	sunglasses	permalink	"http://default-install.test/?product=sunglasses"
-product	sunglasses	add_to_cart_url	"?add-to-cart=18"
+product	sunglasses	add_to_cart_url	"?add-to-cart=19"
 product	sunglasses	add_to_cart_text	"Add to cart"
 product	sunglasses	add_to_cart_description	"Add to cart: &ldquo;Sunglasses&rdquo;"
 product	sunglasses	availability	{"availability":"","class":"in-stock"}
@@ -611,11 +611,11 @@ product	sunglasses	stock_html	""
 product	sunglasses	formatted_name	"Sunglasses (woo-sunglasses)"
 product	sunglasses	rating_html	""
 product	sunglasses	dimensions	"4 &times; 1.4 &times; 1 in"
-product	sunglasses	related	["15","16","17","32"]
+product	sunglasses	related	["17","33","18","16"]
 product	sunglasses	category_list	"<a href=\"http://default-install.test/?product_cat=accessories\" rel=\"tag\">Accessories</a>"
 product	sunglasses	attributes	[]
 product	sunglasses	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">0.2 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">4 &times; 1.4 &times; 1 in</td>\n\t\t</tr>\n\t</table>\n"
-product	sunglasses	meta_lookup	{"product_id":"18","sku":"woo-sunglasses","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"90.0000","max_price":"90.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	sunglasses	meta_lookup	{"product_id":"19","sku":"woo-sunglasses","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"90.0000","max_price":"90.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	sunglasses	attributes_lookup	[]
 product	hoodie-with-pocket	type	"simple"
 product	hoodie-with-pocket	name	"Hoodie with Pocket"
@@ -675,7 +675,7 @@ product	hoodie-with-pocket	needs_shipping	true
 product	hoodie-with-pocket	is_taxable	false
 product	hoodie-with-pocket	price_html	"<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span></del> <span class=\"screen-reader-text\">Original price was: &#036;45.00.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>35.00</bdi></span></ins><span class=\"screen-reader-text\">Current price is: &#036;35.00.</span>"
 product	hoodie-with-pocket	permalink	"http://default-install.test/?product=hoodie-with-pocket"
-product	hoodie-with-pocket	add_to_cart_url	"?add-to-cart=19"
+product	hoodie-with-pocket	add_to_cart_url	"?add-to-cart=20"
 product	hoodie-with-pocket	add_to_cart_text	"Add to cart"
 product	hoodie-with-pocket	add_to_cart_description	"Add to cart: &ldquo;Hoodie with Pocket&rdquo;"
 product	hoodie-with-pocket	availability	{"availability":"","class":"in-stock"}
@@ -683,11 +683,11 @@ product	hoodie-with-pocket	stock_html	""
 product	hoodie-with-pocket	formatted_name	"Hoodie with Pocket (woo-hoodie-with-pocket)"
 product	hoodie-with-pocket	rating_html	""
 product	hoodie-with-pocket	dimensions	"10 &times; 8 &times; 2 in"
-product	hoodie-with-pocket	related	["20","12","13"]
+product	hoodie-with-pocket	related	["13","14","21"]
 product	hoodie-with-pocket	category_list	"<a href=\"http://default-install.test/?product_cat=hoodies\" rel=\"tag\">Hoodies</a>"
 product	hoodie-with-pocket	attributes	[["pa_color",[24],0,true,false,true,["gray"],"Color"]]
 product	hoodie-with-pocket	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">3 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">10 &times; 8 &times; 2 in</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_color\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Color</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Gray</p>\n</td>\n\t\t</tr>\n\t</table>\n"
-product	hoodie-with-pocket	meta_lookup	{"product_id":"19","sku":"woo-hoodie-with-pocket","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"35.0000","max_price":"35.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	hoodie-with-pocket	meta_lookup	{"product_id":"20","sku":"woo-hoodie-with-pocket","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"35.0000","max_price":"35.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	hoodie-with-pocket	attributes_lookup	[{"taxonomy":"pa_color","term_id":"24","is_variation_attribute":"0","in_stock":"1"}]
 product	hoodie-with-zipper	type	"simple"
 product	hoodie-with-zipper	name	"Hoodie with Zipper"
@@ -747,7 +747,7 @@ product	hoodie-with-zipper	needs_shipping	true
 product	hoodie-with-zipper	is_taxable	false
 product	hoodie-with-zipper	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>45.00</bdi></span>"
 product	hoodie-with-zipper	permalink	"http://default-install.test/?product=hoodie-with-zipper"
-product	hoodie-with-zipper	add_to_cart_url	"?add-to-cart=20"
+product	hoodie-with-zipper	add_to_cart_url	"?add-to-cart=21"
 product	hoodie-with-zipper	add_to_cart_text	"Add to cart"
 product	hoodie-with-zipper	add_to_cart_description	"Add to cart: &ldquo;Hoodie with Zipper&rdquo;"
 product	hoodie-with-zipper	availability	{"availability":"","class":"in-stock"}
@@ -755,11 +755,11 @@ product	hoodie-with-zipper	stock_html	""
 product	hoodie-with-zipper	formatted_name	"Hoodie with Zipper (woo-hoodie-with-zipper)"
 product	hoodie-with-zipper	rating_html	""
 product	hoodie-with-zipper	dimensions	"8 &times; 6 &times; 2 in"
-product	hoodie-with-zipper	related	["13","12"]
+product	hoodie-with-zipper	related	["14","13"]
 product	hoodie-with-zipper	category_list	"<a href=\"http://default-install.test/?product_cat=hoodies\" rel=\"tag\">Hoodies</a>"
 product	hoodie-with-zipper	attributes	[]
 product	hoodie-with-zipper	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">2 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">8 &times; 6 &times; 2 in</td>\n\t\t</tr>\n\t</table>\n"
-product	hoodie-with-zipper	meta_lookup	{"product_id":"20","sku":"woo-hoodie-with-zipper","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"45.0000","max_price":"45.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	hoodie-with-zipper	meta_lookup	{"product_id":"21","sku":"woo-hoodie-with-zipper","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"45.0000","max_price":"45.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	hoodie-with-zipper	attributes_lookup	[]
 product	long-sleeve-tee	type	"simple"
 product	long-sleeve-tee	name	"Long Sleeve Tee"
@@ -819,7 +819,7 @@ product	long-sleeve-tee	needs_shipping	true
 product	long-sleeve-tee	is_taxable	false
 product	long-sleeve-tee	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>25.00</bdi></span>"
 product	long-sleeve-tee	permalink	"http://default-install.test/?product=long-sleeve-tee"
-product	long-sleeve-tee	add_to_cart_url	"?add-to-cart=21"
+product	long-sleeve-tee	add_to_cart_url	"?add-to-cart=22"
 product	long-sleeve-tee	add_to_cart_text	"Add to cart"
 product	long-sleeve-tee	add_to_cart_description	"Add to cart: &ldquo;Long Sleeve Tee&rdquo;"
 product	long-sleeve-tee	availability	{"availability":"","class":"in-stock"}
@@ -827,11 +827,11 @@ product	long-sleeve-tee	stock_html	""
 product	long-sleeve-tee	formatted_name	"Long Sleeve Tee (woo-long-sleeve-tee)"
 product	long-sleeve-tee	rating_html	""
 product	long-sleeve-tee	dimensions	"7 &times; 5 &times; 1 in"
-product	long-sleeve-tee	related	["31","14","11","22"]
+product	long-sleeve-tee	related	["12","15","23","32"]
 product	long-sleeve-tee	category_list	"<a href=\"http://default-install.test/?product_cat=tshirts\" rel=\"tag\">Tshirts</a>"
 product	long-sleeve-tee	attributes	[["pa_color",[17],0,true,false,true,["green"],"Color"]]
 product	long-sleeve-tee	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">1 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">7 &times; 5 &times; 1 in</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_color\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Color</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Green</p>\n</td>\n\t\t</tr>\n\t</table>\n"
-product	long-sleeve-tee	meta_lookup	{"product_id":"21","sku":"woo-long-sleeve-tee","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"25.0000","max_price":"25.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	long-sleeve-tee	meta_lookup	{"product_id":"22","sku":"woo-long-sleeve-tee","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"25.0000","max_price":"25.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	long-sleeve-tee	attributes_lookup	[{"taxonomy":"pa_color","term_id":"17","is_variation_attribute":"0","in_stock":"1"}]
 product	polo	type	"simple"
 product	polo	name	"Polo"
@@ -891,7 +891,7 @@ product	polo	needs_shipping	true
 product	polo	is_taxable	false
 product	polo	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>20.00</bdi></span>"
 product	polo	permalink	"http://default-install.test/?product=polo"
-product	polo	add_to_cart_url	"?add-to-cart=22"
+product	polo	add_to_cart_url	"?add-to-cart=23"
 product	polo	add_to_cart_text	"Add to cart"
 product	polo	add_to_cart_description	"Add to cart: &ldquo;Polo&rdquo;"
 product	polo	availability	{"availability":"","class":"in-stock"}
@@ -899,11 +899,11 @@ product	polo	stock_html	""
 product	polo	formatted_name	"Polo (woo-polo)"
 product	polo	rating_html	""
 product	polo	dimensions	"6 &times; 5 &times; 1 in"
-product	polo	related	["31","21","14","11"]
+product	polo	related	["22","15","32","12"]
 product	polo	category_list	"<a href=\"http://default-install.test/?product_cat=tshirts\" rel=\"tag\">Tshirts</a>"
 product	polo	attributes	[["pa_color",[16],0,true,false,true,["blue"],"Color"]]
 product	polo	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">0.8 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">6 &times; 5 &times; 1 in</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_color\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Color</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Blue</p>\n</td>\n\t\t</tr>\n\t</table>\n"
-product	polo	meta_lookup	{"product_id":"22","sku":"woo-polo","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"20.0000","max_price":"20.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	polo	meta_lookup	{"product_id":"23","sku":"woo-polo","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"20.0000","max_price":"20.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	polo	attributes_lookup	[{"taxonomy":"pa_color","term_id":"16","is_variation_attribute":"0","in_stock":"1"}]
 product	album	type	"simple"
 product	album	name	"Album"
@@ -963,7 +963,7 @@ product	album	needs_shipping	false
 product	album	is_taxable	false
 product	album	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>15.00</bdi></span>"
 product	album	permalink	"http://default-install.test/?product=album"
-product	album	add_to_cart_url	"?add-to-cart=23"
+product	album	add_to_cart_url	"?add-to-cart=24"
 product	album	add_to_cart_text	"Add to cart"
 product	album	add_to_cart_description	"Add to cart: &ldquo;Album&rdquo;"
 product	album	availability	{"availability":"","class":"in-stock"}
@@ -971,11 +971,11 @@ product	album	stock_html	""
 product	album	formatted_name	"Album (woo-album)"
 product	album	rating_html	""
 product	album	dimensions	"N/A"
-product	album	related	["16","24"]
+product	album	related	["17","25"]
 product	album	category_list	"<a href=\"http://default-install.test/?product_cat=music\" rel=\"tag\">Music</a>"
 product	album	attributes	[]
 product	album	attributes_html	""
-product	album	meta_lookup	{"product_id":"23","sku":"woo-album","global_unique_id":null,"virtual":"1","downloadable":"1","min_price":"15.0000","max_price":"15.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	album	meta_lookup	{"product_id":"24","sku":"woo-album","global_unique_id":null,"virtual":"1","downloadable":"1","min_price":"15.0000","max_price":"15.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	album	attributes_lookup	[]
 product	single	type	"simple"
 product	single	name	"Single"
@@ -1035,7 +1035,7 @@ product	single	needs_shipping	false
 product	single	is_taxable	false
 product	single	price_html	"<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>3.00</bdi></span></del> <span class=\"screen-reader-text\">Original price was: &#036;3.00.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>2.00</bdi></span></ins><span class=\"screen-reader-text\">Current price is: &#036;2.00.</span>"
 product	single	permalink	"http://default-install.test/?product=single"
-product	single	add_to_cart_url	"?add-to-cart=24"
+product	single	add_to_cart_url	"?add-to-cart=25"
 product	single	add_to_cart_text	"Add to cart"
 product	single	add_to_cart_description	"Add to cart: &ldquo;Single&rdquo;"
 product	single	availability	{"availability":"","class":"in-stock"}
@@ -1043,11 +1043,11 @@ product	single	stock_html	""
 product	single	formatted_name	"Single (woo-single)"
 product	single	rating_html	""
 product	single	dimensions	"N/A"
-product	single	related	["16","23"]
+product	single	related	["17","24"]
 product	single	category_list	"<a href=\"http://default-install.test/?product_cat=music\" rel=\"tag\">Music</a>"
 product	single	attributes	[]
 product	single	attributes_html	""
-product	single	meta_lookup	{"product_id":"24","sku":"woo-single","global_unique_id":null,"virtual":"1","downloadable":"1","min_price":"2.0000","max_price":"2.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	single	meta_lookup	{"product_id":"25","sku":"woo-single","global_unique_id":null,"virtual":"1","downloadable":"1","min_price":"2.0000","max_price":"2.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	single	attributes_lookup	[]
 product	t-shirt-with-logo	type	"simple"
 product	t-shirt-with-logo	name	"T-Shirt with Logo"
@@ -1107,7 +1107,7 @@ product	t-shirt-with-logo	needs_shipping	true
 product	t-shirt-with-logo	is_taxable	false
 product	t-shirt-with-logo	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>18.00</bdi></span>"
 product	t-shirt-with-logo	permalink	"http://default-install.test/?product=t-shirt-with-logo"
-product	t-shirt-with-logo	add_to_cart_url	"?add-to-cart=31"
+product	t-shirt-with-logo	add_to_cart_url	"?add-to-cart=32"
 product	t-shirt-with-logo	add_to_cart_text	"Add to cart"
 product	t-shirt-with-logo	add_to_cart_description	"Add to cart: &ldquo;T-Shirt with Logo&rdquo;"
 product	t-shirt-with-logo	availability	{"availability":"","class":"in-stock"}
@@ -1115,11 +1115,11 @@ product	t-shirt-with-logo	stock_html	""
 product	t-shirt-with-logo	formatted_name	"T-Shirt with Logo (Woo-tshirt-logo)"
 product	t-shirt-with-logo	rating_html	""
 product	t-shirt-with-logo	dimensions	"10 &times; 12 &times; 0.5 in"
-product	t-shirt-with-logo	related	["21","14","11","22"]
+product	t-shirt-with-logo	related	["22","12","23","15"]
 product	t-shirt-with-logo	category_list	"<a href=\"http://default-install.test/?product_cat=tshirts\" rel=\"tag\">Tshirts</a>"
 product	t-shirt-with-logo	attributes	[["pa_color",[24],0,true,false,true,["gray"],"Color"]]
 product	t-shirt-with-logo	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">0.5 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">10 &times; 12 &times; 0.5 in</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_color\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Color</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Gray</p>\n</td>\n\t\t</tr>\n\t</table>\n"
-product	t-shirt-with-logo	meta_lookup	{"product_id":"31","sku":"Woo-tshirt-logo","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"18.0000","max_price":"18.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	t-shirt-with-logo	meta_lookup	{"product_id":"32","sku":"Woo-tshirt-logo","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"18.0000","max_price":"18.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	t-shirt-with-logo	attributes_lookup	[{"taxonomy":"pa_color","term_id":"24","is_variation_attribute":"0","in_stock":"1"}]
 product	beanie-with-logo	type	"simple"
 product	beanie-with-logo	name	"Beanie with Logo"
@@ -1179,7 +1179,7 @@ product	beanie-with-logo	needs_shipping	true
 product	beanie-with-logo	is_taxable	false
 product	beanie-with-logo	price_html	"<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>20.00</bdi></span></del> <span class=\"screen-reader-text\">Original price was: &#036;20.00.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>18.00</bdi></span></ins><span class=\"screen-reader-text\">Current price is: &#036;18.00.</span>"
 product	beanie-with-logo	permalink	"http://default-install.test/?product=beanie-with-logo"
-product	beanie-with-logo	add_to_cart_url	"?add-to-cart=32"
+product	beanie-with-logo	add_to_cart_url	"?add-to-cart=33"
 product	beanie-with-logo	add_to_cart_text	"Add to cart"
 product	beanie-with-logo	add_to_cart_description	"Add to cart: &ldquo;Beanie with Logo&rdquo;"
 product	beanie-with-logo	availability	{"availability":"","class":"in-stock"}
@@ -1187,11 +1187,11 @@ product	beanie-with-logo	stock_html	""
 product	beanie-with-logo	formatted_name	"Beanie with Logo (Woo-beanie-logo)"
 product	beanie-with-logo	rating_html	""
 product	beanie-with-logo	dimensions	"6 &times; 4 &times; 1 in"
-product	beanie-with-logo	related	["18","16","17","15"]
+product	beanie-with-logo	related	["16","19","17","18"]
 product	beanie-with-logo	category_list	"<a href=\"http://default-install.test/?product_cat=accessories\" rel=\"tag\">Accessories</a>"
 product	beanie-with-logo	attributes	[["pa_color",[20],0,true,false,true,["red"],"Color"]]
 product	beanie-with-logo	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--weight\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Weight</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">0.2 lbs</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--dimensions\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Dimensions</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\">6 &times; 4 &times; 1 in</td>\n\t\t</tr>\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_pa_color\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Color</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Red</p>\n</td>\n\t\t</tr>\n\t</table>\n"
-product	beanie-with-logo	meta_lookup	{"product_id":"32","sku":"Woo-beanie-logo","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"18.0000","max_price":"18.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	beanie-with-logo	meta_lookup	{"product_id":"33","sku":"Woo-beanie-logo","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"18.0000","max_price":"18.0000","onsale":"1","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	beanie-with-logo	attributes_lookup	[{"taxonomy":"pa_color","term_id":"20","is_variation_attribute":"0","in_stock":"1"}]
 product	logo-collection	type	"grouped"
 product	logo-collection	name	"Logo Collection"
@@ -1225,7 +1225,7 @@ product	logo-collection	gallery_image_ids	[50,49,37]
 product	logo-collection	upsell_ids	[]
 product	logo-collection	cross_sell_ids	[]
 product	logo-collection	parent_id	0
-product	logo-collection	children	[13,14,15]
+product	logo-collection	children	[14,15,16]
 product	logo-collection	average_rating	"0"
 product	logo-collection	rating_counts	[]
 product	logo-collection	review_count	0
@@ -1263,7 +1263,7 @@ product	logo-collection	related	[]
 product	logo-collection	category_list	"<a href=\"http://default-install.test/?product_cat=clothing\" rel=\"tag\">Clothing</a>"
 product	logo-collection	attributes	[]
 product	logo-collection	attributes_html	""
-product	logo-collection	meta_lookup	{"product_id":"33","sku":"logo-collection","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"18.0000","max_price":"45.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	logo-collection	meta_lookup	{"product_id":"34","sku":"logo-collection","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"18.0000","max_price":"45.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	logo-collection	attributes_lookup	[]
 product	wordpress-pennant	type	"external"
 product	wordpress-pennant	name	"WordPress Pennant"
@@ -1337,14 +1337,743 @@ product	wordpress-pennant	related	[]
 product	wordpress-pennant	category_list	"<a href=\"http://default-install.test/?product_cat=decor\" rel=\"tag\">Decor</a>"
 product	wordpress-pennant	attributes	[]
 product	wordpress-pennant	attributes_html	""
-product	wordpress-pennant	meta_lookup	{"product_id":"34","sku":"wp-pennant","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"11.0500","max_price":"11.0500","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	wordpress-pennant	meta_lookup	{"product_id":"35","sku":"wp-pennant","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"11.0500","max_price":"11.0500","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
 product	wordpress-pennant	attributes_lookup	[]
+product	sale-scheduled	type	"simple"
+product	sale-scheduled	name	"Scheduled sale"
+product	sale-scheduled	status	"publish"
+product	sale-scheduled	catalog_visibility	"visible"
+product	sale-scheduled	featured	false
+product	sale-scheduled	sku	"edge-sale-scheduled"
+product	sale-scheduled	price	"30"
+product	sale-scheduled	regular_price	"30"
+product	sale-scheduled	sale_price	"20"
+product	sale-scheduled	date_on_sale_from	"2037-03-01T00:00:00+00:00"
+product	sale-scheduled	date_on_sale_to	"2037-03-31T23:59:59+00:00"
+product	sale-scheduled	total_sales	0
+product	sale-scheduled	tax_status	"taxable"
+product	sale-scheduled	tax_class	""
+product	sale-scheduled	manage_stock	false
+product	sale-scheduled	stock_quantity	null
+product	sale-scheduled	stock_status	"instock"
+product	sale-scheduled	backorders	"no"
+product	sale-scheduled	sold_individually	false
+product	sale-scheduled	weight	""
+product	sale-scheduled	length	""
+product	sale-scheduled	width	""
+product	sale-scheduled	height	""
+product	sale-scheduled	virtual	false
+product	sale-scheduled	downloadable	false
+product	sale-scheduled	category_ids	[15,32]
+product	sale-scheduled	tag_ids	[]
+product	sale-scheduled	image_id	""
+product	sale-scheduled	gallery_image_ids	[]
+product	sale-scheduled	upsell_ids	[]
+product	sale-scheduled	cross_sell_ids	[]
+product	sale-scheduled	parent_id	0
+product	sale-scheduled	children	[]
+product	sale-scheduled	average_rating	"0"
+product	sale-scheduled	rating_counts	[]
+product	sale-scheduled	review_count	0
+product	sale-scheduled	purchase_note	""
+product	sale-scheduled	menu_order	0
+product	sale-scheduled	reviews_allowed	true
+product	sale-scheduled	shipping_class_id	0
+product	sale-scheduled	default_attributes	[]
+product	sale-scheduled	is_on_sale	false
+product	sale-scheduled	is_in_stock	true
+product	sale-scheduled	is_purchasable	true
+product	sale-scheduled	is_visible	true
+product	sale-scheduled	is_featured	false
+product	sale-scheduled	is_virtual	false
+product	sale-scheduled	is_downloadable	false
+product	sale-scheduled	managing_stock	false
+product	sale-scheduled	backorders_allowed	false
+product	sale-scheduled	is_sold_individually	false
+product	sale-scheduled	has_child	false
+product	sale-scheduled	has_dimensions	false
+product	sale-scheduled	has_weight	false
+product	sale-scheduled	needs_shipping	true
+product	sale-scheduled	is_taxable	false
+product	sale-scheduled	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>30.00</bdi></span>"
+product	sale-scheduled	permalink	"http://default-install.test/?product=sale-scheduled"
+product	sale-scheduled	add_to_cart_url	"?add-to-cart=55"
+product	sale-scheduled	add_to_cart_text	"Add to cart"
+product	sale-scheduled	add_to_cart_description	"Add to cart: &ldquo;Scheduled sale&rdquo;"
+product	sale-scheduled	availability	{"availability":"","class":"in-stock"}
+product	sale-scheduled	stock_html	""
+product	sale-scheduled	formatted_name	"Scheduled sale (edge-sale-scheduled)"
+product	sale-scheduled	rating_html	""
+product	sale-scheduled	dimensions	"N/A"
+product	sale-scheduled	related	["62","56","58","64","57"]
+product	sale-scheduled	category_list	"<a href=\"http://default-install.test/?product_cat=uncategorized\" rel=\"tag\">Uncategorized</a>, <a href=\"http://default-install.test/?product_cat=zipped\" rel=\"tag\">Zipped</a>"
+product	sale-scheduled	attributes	[]
+product	sale-scheduled	attributes_html	""
+product	sale-scheduled	meta_lookup	{"product_id":"55","sku":"edge-sale-scheduled","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"30.0000","max_price":"30.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	sale-scheduled	attributes_lookup	[]
+product	sale-ended	type	"simple"
+product	sale-ended	name	"Ended sale"
+product	sale-ended	status	"publish"
+product	sale-ended	catalog_visibility	"visible"
+product	sale-ended	featured	false
+product	sale-ended	sku	"edge-sale-ended"
+product	sale-ended	price	"30"
+product	sale-ended	regular_price	"30"
+product	sale-ended	sale_price	"20"
+product	sale-ended	date_on_sale_from	"2026-01-01T00:00:00+00:00"
+product	sale-ended	date_on_sale_to	"2026-02-01T23:59:59+00:00"
+product	sale-ended	total_sales	0
+product	sale-ended	tax_status	"taxable"
+product	sale-ended	tax_class	""
+product	sale-ended	manage_stock	false
+product	sale-ended	stock_quantity	null
+product	sale-ended	stock_status	"instock"
+product	sale-ended	backorders	"no"
+product	sale-ended	sold_individually	false
+product	sale-ended	weight	""
+product	sale-ended	length	""
+product	sale-ended	width	""
+product	sale-ended	height	""
+product	sale-ended	virtual	false
+product	sale-ended	downloadable	false
+product	sale-ended	category_ids	[15]
+product	sale-ended	tag_ids	[]
+product	sale-ended	image_id	""
+product	sale-ended	gallery_image_ids	[]
+product	sale-ended	upsell_ids	[]
+product	sale-ended	cross_sell_ids	[]
+product	sale-ended	parent_id	0
+product	sale-ended	children	[]
+product	sale-ended	average_rating	"0"
+product	sale-ended	rating_counts	[]
+product	sale-ended	review_count	0
+product	sale-ended	purchase_note	""
+product	sale-ended	menu_order	0
+product	sale-ended	reviews_allowed	true
+product	sale-ended	shipping_class_id	0
+product	sale-ended	default_attributes	[]
+product	sale-ended	is_on_sale	false
+product	sale-ended	is_in_stock	true
+product	sale-ended	is_purchasable	true
+product	sale-ended	is_visible	true
+product	sale-ended	is_featured	false
+product	sale-ended	is_virtual	false
+product	sale-ended	is_downloadable	false
+product	sale-ended	managing_stock	false
+product	sale-ended	backorders_allowed	false
+product	sale-ended	is_sold_individually	false
+product	sale-ended	has_child	false
+product	sale-ended	has_dimensions	false
+product	sale-ended	has_weight	false
+product	sale-ended	needs_shipping	true
+product	sale-ended	is_taxable	false
+product	sale-ended	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>30.00</bdi></span>"
+product	sale-ended	permalink	"http://default-install.test/?product=sale-ended"
+product	sale-ended	add_to_cart_url	"?add-to-cart=56"
+product	sale-ended	add_to_cart_text	"Add to cart"
+product	sale-ended	add_to_cart_description	"Add to cart: &ldquo;Ended sale&rdquo;"
+product	sale-ended	availability	{"availability":"","class":"in-stock"}
+product	sale-ended	stock_html	""
+product	sale-ended	formatted_name	"Ended sale (edge-sale-ended)"
+product	sale-ended	rating_html	""
+product	sale-ended	dimensions	"N/A"
+product	sale-ended	related	["62","57","55","59","64"]
+product	sale-ended	category_list	"<a href=\"http://default-install.test/?product_cat=uncategorized\" rel=\"tag\">Uncategorized</a>"
+product	sale-ended	attributes	[]
+product	sale-ended	attributes_html	""
+product	sale-ended	meta_lookup	{"product_id":"56","sku":"edge-sale-ended","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"30.0000","max_price":"30.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	sale-ended	attributes_lookup	[]
+product	out-of-stock	type	"simple"
+product	out-of-stock	name	"Out of stock"
+product	out-of-stock	status	"publish"
+product	out-of-stock	catalog_visibility	"visible"
+product	out-of-stock	featured	false
+product	out-of-stock	sku	"edge-out-of-stock"
+product	out-of-stock	price	"12"
+product	out-of-stock	regular_price	"12"
+product	out-of-stock	sale_price	""
+product	out-of-stock	date_on_sale_from	null
+product	out-of-stock	date_on_sale_to	null
+product	out-of-stock	total_sales	0
+product	out-of-stock	tax_status	"taxable"
+product	out-of-stock	tax_class	""
+product	out-of-stock	manage_stock	true
+product	out-of-stock	stock_quantity	0
+product	out-of-stock	stock_status	"outofstock"
+product	out-of-stock	backorders	"no"
+product	out-of-stock	sold_individually	false
+product	out-of-stock	weight	""
+product	out-of-stock	length	""
+product	out-of-stock	width	""
+product	out-of-stock	height	""
+product	out-of-stock	virtual	false
+product	out-of-stock	downloadable	false
+product	out-of-stock	category_ids	[15]
+product	out-of-stock	tag_ids	[]
+product	out-of-stock	image_id	""
+product	out-of-stock	gallery_image_ids	[]
+product	out-of-stock	upsell_ids	[]
+product	out-of-stock	cross_sell_ids	[]
+product	out-of-stock	parent_id	0
+product	out-of-stock	children	[]
+product	out-of-stock	average_rating	"0"
+product	out-of-stock	rating_counts	[]
+product	out-of-stock	review_count	0
+product	out-of-stock	purchase_note	""
+product	out-of-stock	menu_order	0
+product	out-of-stock	reviews_allowed	true
+product	out-of-stock	shipping_class_id	0
+product	out-of-stock	default_attributes	[]
+product	out-of-stock	is_on_sale	false
+product	out-of-stock	is_in_stock	false
+product	out-of-stock	is_purchasable	true
+product	out-of-stock	is_visible	true
+product	out-of-stock	is_featured	false
+product	out-of-stock	is_virtual	false
+product	out-of-stock	is_downloadable	false
+product	out-of-stock	managing_stock	true
+product	out-of-stock	backorders_allowed	false
+product	out-of-stock	is_sold_individually	false
+product	out-of-stock	has_child	false
+product	out-of-stock	has_dimensions	false
+product	out-of-stock	has_weight	false
+product	out-of-stock	needs_shipping	true
+product	out-of-stock	is_taxable	false
+product	out-of-stock	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>12.00</bdi></span>"
+product	out-of-stock	permalink	"http://default-install.test/?product=out-of-stock"
+product	out-of-stock	add_to_cart_url	"http://default-install.test/?product=out-of-stock"
+product	out-of-stock	add_to_cart_text	"Read more"
+product	out-of-stock	add_to_cart_description	"Read more about &ldquo;Out of stock&rdquo;"
+product	out-of-stock	availability	{"availability":"Out of stock","class":"out-of-stock"}
+product	out-of-stock	stock_html	"<p class=\"stock out-of-stock\">Out of stock</p>\n"
+product	out-of-stock	formatted_name	"Out of stock (edge-out-of-stock)"
+product	out-of-stock	rating_html	""
+product	out-of-stock	dimensions	"N/A"
+product	out-of-stock	related	["55","59","56","64","62"]
+product	out-of-stock	category_list	"<a href=\"http://default-install.test/?product_cat=uncategorized\" rel=\"tag\">Uncategorized</a>"
+product	out-of-stock	attributes	[]
+product	out-of-stock	attributes_html	""
+product	out-of-stock	meta_lookup	{"product_id":"57","sku":"edge-out-of-stock","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"12.0000","max_price":"12.0000","onsale":"0","stock_quantity":"0","stock_status":"outofstock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	out-of-stock	attributes_lookup	[]
+product	on-backorder	type	"simple"
+product	on-backorder	name	"On backorder"
+product	on-backorder	status	"publish"
+product	on-backorder	catalog_visibility	"visible"
+product	on-backorder	featured	false
+product	on-backorder	sku	"edge-on-backorder"
+product	on-backorder	price	"14"
+product	on-backorder	regular_price	"14"
+product	on-backorder	sale_price	""
+product	on-backorder	date_on_sale_from	null
+product	on-backorder	date_on_sale_to	null
+product	on-backorder	total_sales	0
+product	on-backorder	tax_status	"taxable"
+product	on-backorder	tax_class	""
+product	on-backorder	manage_stock	true
+product	on-backorder	stock_quantity	0
+product	on-backorder	stock_status	"onbackorder"
+product	on-backorder	backorders	"notify"
+product	on-backorder	sold_individually	false
+product	on-backorder	weight	""
+product	on-backorder	length	""
+product	on-backorder	width	""
+product	on-backorder	height	""
+product	on-backorder	virtual	false
+product	on-backorder	downloadable	false
+product	on-backorder	category_ids	[15]
+product	on-backorder	tag_ids	[]
+product	on-backorder	image_id	""
+product	on-backorder	gallery_image_ids	[]
+product	on-backorder	upsell_ids	[]
+product	on-backorder	cross_sell_ids	[]
+product	on-backorder	parent_id	0
+product	on-backorder	children	[]
+product	on-backorder	average_rating	"0"
+product	on-backorder	rating_counts	[]
+product	on-backorder	review_count	0
+product	on-backorder	purchase_note	""
+product	on-backorder	menu_order	0
+product	on-backorder	reviews_allowed	true
+product	on-backorder	shipping_class_id	0
+product	on-backorder	default_attributes	[]
+product	on-backorder	is_on_sale	false
+product	on-backorder	is_in_stock	true
+product	on-backorder	is_purchasable	true
+product	on-backorder	is_visible	true
+product	on-backorder	is_featured	false
+product	on-backorder	is_virtual	false
+product	on-backorder	is_downloadable	false
+product	on-backorder	managing_stock	true
+product	on-backorder	backorders_allowed	true
+product	on-backorder	is_sold_individually	false
+product	on-backorder	has_child	false
+product	on-backorder	has_dimensions	false
+product	on-backorder	has_weight	false
+product	on-backorder	needs_shipping	true
+product	on-backorder	is_taxable	false
+product	on-backorder	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>14.00</bdi></span>"
+product	on-backorder	permalink	"http://default-install.test/?product=on-backorder"
+product	on-backorder	add_to_cart_url	"?add-to-cart=58"
+product	on-backorder	add_to_cart_text	"Add to cart"
+product	on-backorder	add_to_cart_description	"Add to cart: &ldquo;On backorder&rdquo;"
+product	on-backorder	availability	{"availability":"Available on backorder","class":"available-on-backorder"}
+product	on-backorder	stock_html	"<p class=\"stock available-on-backorder\">Available on backorder</p>\n"
+product	on-backorder	formatted_name	"On backorder (edge-on-backorder)"
+product	on-backorder	rating_html	""
+product	on-backorder	dimensions	"N/A"
+product	on-backorder	related	["55","62","56","64","57"]
+product	on-backorder	category_list	"<a href=\"http://default-install.test/?product_cat=uncategorized\" rel=\"tag\">Uncategorized</a>"
+product	on-backorder	attributes	[]
+product	on-backorder	attributes_html	""
+product	on-backorder	meta_lookup	{"product_id":"58","sku":"edge-on-backorder","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"14.0000","max_price":"14.0000","onsale":"0","stock_quantity":"0","stock_status":"onbackorder","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	on-backorder	attributes_lookup	[]
+product	sold-individually	type	"simple"
+product	sold-individually	name	"Sold individually"
+product	sold-individually	status	"publish"
+product	sold-individually	catalog_visibility	"visible"
+product	sold-individually	featured	false
+product	sold-individually	sku	"edge-sold-individually"
+product	sold-individually	price	"9"
+product	sold-individually	regular_price	"9"
+product	sold-individually	sale_price	""
+product	sold-individually	date_on_sale_from	null
+product	sold-individually	date_on_sale_to	null
+product	sold-individually	total_sales	0
+product	sold-individually	tax_status	"taxable"
+product	sold-individually	tax_class	""
+product	sold-individually	manage_stock	false
+product	sold-individually	stock_quantity	null
+product	sold-individually	stock_status	"instock"
+product	sold-individually	backorders	"no"
+product	sold-individually	sold_individually	true
+product	sold-individually	weight	""
+product	sold-individually	length	""
+product	sold-individually	width	""
+product	sold-individually	height	""
+product	sold-individually	virtual	false
+product	sold-individually	downloadable	false
+product	sold-individually	category_ids	[15]
+product	sold-individually	tag_ids	[]
+product	sold-individually	image_id	""
+product	sold-individually	gallery_image_ids	[]
+product	sold-individually	upsell_ids	[]
+product	sold-individually	cross_sell_ids	[]
+product	sold-individually	parent_id	0
+product	sold-individually	children	[]
+product	sold-individually	average_rating	"0"
+product	sold-individually	rating_counts	[]
+product	sold-individually	review_count	0
+product	sold-individually	purchase_note	""
+product	sold-individually	menu_order	0
+product	sold-individually	reviews_allowed	true
+product	sold-individually	shipping_class_id	0
+product	sold-individually	default_attributes	[]
+product	sold-individually	is_on_sale	false
+product	sold-individually	is_in_stock	true
+product	sold-individually	is_purchasable	true
+product	sold-individually	is_visible	true
+product	sold-individually	is_featured	false
+product	sold-individually	is_virtual	false
+product	sold-individually	is_downloadable	false
+product	sold-individually	managing_stock	false
+product	sold-individually	backorders_allowed	false
+product	sold-individually	is_sold_individually	true
+product	sold-individually	has_child	false
+product	sold-individually	has_dimensions	false
+product	sold-individually	has_weight	false
+product	sold-individually	needs_shipping	true
+product	sold-individually	is_taxable	false
+product	sold-individually	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>9.00</bdi></span>"
+product	sold-individually	permalink	"http://default-install.test/?product=sold-individually"
+product	sold-individually	add_to_cart_url	"?add-to-cart=59"
+product	sold-individually	add_to_cart_text	"Add to cart"
+product	sold-individually	add_to_cart_description	"Add to cart: &ldquo;Sold individually&rdquo;"
+product	sold-individually	availability	{"availability":"","class":"in-stock"}
+product	sold-individually	stock_html	""
+product	sold-individually	formatted_name	"Sold individually (edge-sold-individually)"
+product	sold-individually	rating_html	""
+product	sold-individually	dimensions	"N/A"
+product	sold-individually	related	["56","55","58","62","57"]
+product	sold-individually	category_list	"<a href=\"http://default-install.test/?product_cat=uncategorized\" rel=\"tag\">Uncategorized</a>"
+product	sold-individually	attributes	[]
+product	sold-individually	attributes_html	""
+product	sold-individually	meta_lookup	{"product_id":"59","sku":"edge-sold-individually","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"9.0000","max_price":"9.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	sold-individually	attributes_lookup	[]
+product	hidden-product	type	"simple"
+product	hidden-product	name	"Hidden product"
+product	hidden-product	status	"publish"
+product	hidden-product	catalog_visibility	"hidden"
+product	hidden-product	featured	false
+product	hidden-product	sku	"edge-hidden-product"
+product	hidden-product	price	"8"
+product	hidden-product	regular_price	"8"
+product	hidden-product	sale_price	""
+product	hidden-product	date_on_sale_from	null
+product	hidden-product	date_on_sale_to	null
+product	hidden-product	total_sales	0
+product	hidden-product	tax_status	"taxable"
+product	hidden-product	tax_class	""
+product	hidden-product	manage_stock	false
+product	hidden-product	stock_quantity	null
+product	hidden-product	stock_status	"instock"
+product	hidden-product	backorders	"no"
+product	hidden-product	sold_individually	false
+product	hidden-product	weight	""
+product	hidden-product	length	""
+product	hidden-product	width	""
+product	hidden-product	height	""
+product	hidden-product	virtual	false
+product	hidden-product	downloadable	false
+product	hidden-product	category_ids	[15]
+product	hidden-product	tag_ids	[]
+product	hidden-product	image_id	""
+product	hidden-product	gallery_image_ids	[]
+product	hidden-product	upsell_ids	[]
+product	hidden-product	cross_sell_ids	[]
+product	hidden-product	parent_id	0
+product	hidden-product	children	[]
+product	hidden-product	average_rating	"0"
+product	hidden-product	rating_counts	[]
+product	hidden-product	review_count	0
+product	hidden-product	purchase_note	""
+product	hidden-product	menu_order	0
+product	hidden-product	reviews_allowed	true
+product	hidden-product	shipping_class_id	0
+product	hidden-product	default_attributes	[]
+product	hidden-product	is_on_sale	false
+product	hidden-product	is_in_stock	true
+product	hidden-product	is_purchasable	true
+product	hidden-product	is_visible	false
+product	hidden-product	is_featured	false
+product	hidden-product	is_virtual	false
+product	hidden-product	is_downloadable	false
+product	hidden-product	managing_stock	false
+product	hidden-product	backorders_allowed	false
+product	hidden-product	is_sold_individually	false
+product	hidden-product	has_child	false
+product	hidden-product	has_dimensions	false
+product	hidden-product	has_weight	false
+product	hidden-product	needs_shipping	true
+product	hidden-product	is_taxable	false
+product	hidden-product	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>8.00</bdi></span>"
+product	hidden-product	permalink	"http://default-install.test/?product=hidden-product"
+product	hidden-product	add_to_cart_url	"?add-to-cart=60"
+product	hidden-product	add_to_cart_text	"Add to cart"
+product	hidden-product	add_to_cart_description	"Add to cart: &ldquo;Hidden product&rdquo;"
+product	hidden-product	availability	{"availability":"","class":"in-stock"}
+product	hidden-product	stock_html	""
+product	hidden-product	formatted_name	"Hidden product (edge-hidden-product)"
+product	hidden-product	rating_html	""
+product	hidden-product	dimensions	"N/A"
+product	hidden-product	related	["58","55","59","62","57"]
+product	hidden-product	category_list	"<a href=\"http://default-install.test/?product_cat=uncategorized\" rel=\"tag\">Uncategorized</a>"
+product	hidden-product	attributes	[]
+product	hidden-product	attributes_html	""
+product	hidden-product	meta_lookup	{"product_id":"60","sku":"edge-hidden-product","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"8.0000","max_price":"8.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	hidden-product	attributes_lookup	[]
+product	private-product	type	"simple"
+product	private-product	name	"Private product"
+product	private-product	status	"private"
+product	private-product	catalog_visibility	"visible"
+product	private-product	featured	false
+product	private-product	sku	"edge-private-product"
+product	private-product	price	"7"
+product	private-product	regular_price	"7"
+product	private-product	sale_price	""
+product	private-product	date_on_sale_from	null
+product	private-product	date_on_sale_to	null
+product	private-product	total_sales	0
+product	private-product	tax_status	"taxable"
+product	private-product	tax_class	""
+product	private-product	manage_stock	false
+product	private-product	stock_quantity	null
+product	private-product	stock_status	"instock"
+product	private-product	backorders	"no"
+product	private-product	sold_individually	false
+product	private-product	weight	""
+product	private-product	length	""
+product	private-product	width	""
+product	private-product	height	""
+product	private-product	virtual	false
+product	private-product	downloadable	false
+product	private-product	category_ids	[15]
+product	private-product	tag_ids	[]
+product	private-product	image_id	""
+product	private-product	gallery_image_ids	[]
+product	private-product	upsell_ids	[]
+product	private-product	cross_sell_ids	[]
+product	private-product	parent_id	0
+product	private-product	children	[]
+product	private-product	average_rating	"0"
+product	private-product	rating_counts	[]
+product	private-product	review_count	0
+product	private-product	purchase_note	""
+product	private-product	menu_order	0
+product	private-product	reviews_allowed	true
+product	private-product	shipping_class_id	0
+product	private-product	default_attributes	[]
+product	private-product	is_on_sale	false
+product	private-product	is_in_stock	true
+product	private-product	is_purchasable	false
+product	private-product	is_visible	false
+product	private-product	is_featured	false
+product	private-product	is_virtual	false
+product	private-product	is_downloadable	false
+product	private-product	managing_stock	false
+product	private-product	backorders_allowed	false
+product	private-product	is_sold_individually	false
+product	private-product	has_child	false
+product	private-product	has_dimensions	false
+product	private-product	has_weight	false
+product	private-product	needs_shipping	true
+product	private-product	is_taxable	false
+product	private-product	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>7.00</bdi></span>"
+product	private-product	permalink	"http://default-install.test/?post_type=product&p=61"
+product	private-product	add_to_cart_url	"http://default-install.test/?post_type=product&p=61"
+product	private-product	add_to_cart_text	"Read more"
+product	private-product	add_to_cart_description	"Read more about &ldquo;Private product&rdquo;"
+product	private-product	availability	{"availability":"","class":"in-stock"}
+product	private-product	stock_html	""
+product	private-product	formatted_name	"Private product (edge-private-product)"
+product	private-product	rating_html	""
+product	private-product	dimensions	"N/A"
+product	private-product	related	["57","62","55","59","56"]
+product	private-product	category_list	"<a href=\"http://default-install.test/?product_cat=uncategorized\" rel=\"tag\">Uncategorized</a>"
+product	private-product	attributes	[]
+product	private-product	attributes_html	""
+product	private-product	meta_lookup	{"product_id":"61","sku":"edge-private-product","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"7.0000","max_price":"7.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	private-product	attributes_lookup	[]
+product	password-product	type	"simple"
+product	password-product	name	"Password protected"
+product	password-product	status	"publish"
+product	password-product	catalog_visibility	"visible"
+product	password-product	featured	false
+product	password-product	sku	"edge-password-product"
+product	password-product	price	"6"
+product	password-product	regular_price	"6"
+product	password-product	sale_price	""
+product	password-product	date_on_sale_from	null
+product	password-product	date_on_sale_to	null
+product	password-product	total_sales	0
+product	password-product	tax_status	"taxable"
+product	password-product	tax_class	""
+product	password-product	manage_stock	false
+product	password-product	stock_quantity	null
+product	password-product	stock_status	"instock"
+product	password-product	backorders	"no"
+product	password-product	sold_individually	false
+product	password-product	weight	""
+product	password-product	length	""
+product	password-product	width	""
+product	password-product	height	""
+product	password-product	virtual	false
+product	password-product	downloadable	false
+product	password-product	category_ids	[15]
+product	password-product	tag_ids	[]
+product	password-product	image_id	""
+product	password-product	gallery_image_ids	[]
+product	password-product	upsell_ids	[]
+product	password-product	cross_sell_ids	[]
+product	password-product	parent_id	0
+product	password-product	children	[]
+product	password-product	average_rating	"0"
+product	password-product	rating_counts	[]
+product	password-product	review_count	0
+product	password-product	purchase_note	""
+product	password-product	menu_order	0
+product	password-product	reviews_allowed	true
+product	password-product	shipping_class_id	0
+product	password-product	default_attributes	[]
+product	password-product	is_on_sale	false
+product	password-product	is_in_stock	true
+product	password-product	is_purchasable	true
+product	password-product	is_visible	true
+product	password-product	is_featured	false
+product	password-product	is_virtual	false
+product	password-product	is_downloadable	false
+product	password-product	managing_stock	false
+product	password-product	backorders_allowed	false
+product	password-product	is_sold_individually	false
+product	password-product	has_child	false
+product	password-product	has_dimensions	false
+product	password-product	has_weight	false
+product	password-product	needs_shipping	true
+product	password-product	is_taxable	false
+product	password-product	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>6.00</bdi></span>"
+product	password-product	permalink	"http://default-install.test/?product=password-product"
+product	password-product	add_to_cart_url	"?add-to-cart=62"
+product	password-product	add_to_cart_text	"Add to cart"
+product	password-product	add_to_cart_description	"Add to cart: &ldquo;Password protected&rdquo;"
+product	password-product	availability	{"availability":"","class":"in-stock"}
+product	password-product	stock_html	""
+product	password-product	formatted_name	"Password protected (edge-password-product)"
+product	password-product	rating_html	""
+product	password-product	dimensions	"N/A"
+product	password-product	related	["64","59","58","57","55"]
+product	password-product	category_list	"<a href=\"http://default-install.test/?product_cat=uncategorized\" rel=\"tag\">Uncategorized</a>"
+product	password-product	attributes	[]
+product	password-product	attributes_html	""
+product	password-product	meta_lookup	{"product_id":"62","sku":"edge-password-product","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"6.0000","max_price":"6.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	password-product	attributes_lookup	[]
+product	draft-product	type	"simple"
+product	draft-product	name	"Draft product"
+product	draft-product	status	"draft"
+product	draft-product	catalog_visibility	"visible"
+product	draft-product	featured	false
+product	draft-product	sku	"edge-draft-product"
+product	draft-product	price	"5"
+product	draft-product	regular_price	"5"
+product	draft-product	sale_price	""
+product	draft-product	date_on_sale_from	null
+product	draft-product	date_on_sale_to	null
+product	draft-product	total_sales	0
+product	draft-product	tax_status	"taxable"
+product	draft-product	tax_class	""
+product	draft-product	manage_stock	false
+product	draft-product	stock_quantity	null
+product	draft-product	stock_status	"instock"
+product	draft-product	backorders	"no"
+product	draft-product	sold_individually	false
+product	draft-product	weight	""
+product	draft-product	length	""
+product	draft-product	width	""
+product	draft-product	height	""
+product	draft-product	virtual	false
+product	draft-product	downloadable	false
+product	draft-product	category_ids	[15]
+product	draft-product	tag_ids	[]
+product	draft-product	image_id	""
+product	draft-product	gallery_image_ids	[]
+product	draft-product	upsell_ids	[]
+product	draft-product	cross_sell_ids	[]
+product	draft-product	parent_id	0
+product	draft-product	children	[]
+product	draft-product	average_rating	"0"
+product	draft-product	rating_counts	[]
+product	draft-product	review_count	0
+product	draft-product	purchase_note	""
+product	draft-product	menu_order	0
+product	draft-product	reviews_allowed	true
+product	draft-product	shipping_class_id	0
+product	draft-product	default_attributes	[]
+product	draft-product	is_on_sale	false
+product	draft-product	is_in_stock	true
+product	draft-product	is_purchasable	false
+product	draft-product	is_visible	false
+product	draft-product	is_featured	false
+product	draft-product	is_virtual	false
+product	draft-product	is_downloadable	false
+product	draft-product	managing_stock	false
+product	draft-product	backorders_allowed	false
+product	draft-product	is_sold_individually	false
+product	draft-product	has_child	false
+product	draft-product	has_dimensions	false
+product	draft-product	has_weight	false
+product	draft-product	needs_shipping	true
+product	draft-product	is_taxable	false
+product	draft-product	price_html	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>5.00</bdi></span>"
+product	draft-product	permalink	"http://default-install.test/?post_type=product&p=63"
+product	draft-product	add_to_cart_url	"http://default-install.test/?post_type=product&p=63"
+product	draft-product	add_to_cart_text	"Read more"
+product	draft-product	add_to_cart_description	"Read more about &ldquo;Draft product&rdquo;"
+product	draft-product	availability	{"availability":"","class":"in-stock"}
+product	draft-product	stock_html	""
+product	draft-product	formatted_name	"Draft product (edge-draft-product)"
+product	draft-product	rating_html	""
+product	draft-product	dimensions	"N/A"
+product	draft-product	related	["57","58","55","56","59"]
+product	draft-product	category_list	"<a href=\"http://default-install.test/?product_cat=uncategorized\" rel=\"tag\">Uncategorized</a>"
+product	draft-product	attributes	[]
+product	draft-product	attributes_html	""
+product	draft-product	meta_lookup	{"product_id":"63","sku":"edge-draft-product","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"5.0000","max_price":"5.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	draft-product	attributes_lookup	[]
+product	any-style	type	"variable"
+product	any-style	name	"Any style"
+product	any-style	status	"publish"
+product	any-style	catalog_visibility	"visible"
+product	any-style	featured	false
+product	any-style	sku	"edge-any-style"
+product	any-style	price	"15"
+product	any-style	regular_price	""
+product	any-style	sale_price	""
+product	any-style	date_on_sale_from	null
+product	any-style	date_on_sale_to	null
+product	any-style	total_sales	0
+product	any-style	tax_status	"taxable"
+product	any-style	tax_class	""
+product	any-style	manage_stock	false
+product	any-style	stock_quantity	null
+product	any-style	stock_status	"instock"
+product	any-style	backorders	"no"
+product	any-style	sold_individually	false
+product	any-style	weight	""
+product	any-style	length	""
+product	any-style	width	""
+product	any-style	height	""
+product	any-style	virtual	false
+product	any-style	downloadable	false
+product	any-style	category_ids	[15]
+product	any-style	tag_ids	[]
+product	any-style	image_id	""
+product	any-style	gallery_image_ids	[]
+product	any-style	upsell_ids	[]
+product	any-style	cross_sell_ids	[]
+product	any-style	parent_id	0
+product	any-style	children	[65,66]
+product	any-style	average_rating	"0"
+product	any-style	rating_counts	[]
+product	any-style	review_count	0
+product	any-style	purchase_note	""
+product	any-style	menu_order	0
+product	any-style	reviews_allowed	true
+product	any-style	shipping_class_id	0
+product	any-style	default_attributes	[]
+product	any-style	is_on_sale	false
+product	any-style	is_in_stock	true
+product	any-style	is_purchasable	true
+product	any-style	is_visible	true
+product	any-style	is_featured	false
+product	any-style	is_virtual	false
+product	any-style	is_downloadable	false
+product	any-style	managing_stock	false
+product	any-style	backorders_allowed	false
+product	any-style	is_sold_individually	false
+product	any-style	has_child	true
+product	any-style	has_dimensions	false
+product	any-style	has_weight	false
+product	any-style	needs_shipping	true
+product	any-style	is_taxable	false
+product	any-style	price_html	"<span class=\"woocommerce-Price-amount amount\" aria-hidden=\"true\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>15.00</bdi></span> <span aria-hidden=\"true\">&ndash;</span> <span class=\"woocommerce-Price-amount amount\" aria-hidden=\"true\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>18.00</bdi></span><span class=\"screen-reader-text\">Price range: &#36;15.00 through &#36;18.00</span>"
+product	any-style	permalink	"http://default-install.test/?product=any-style"
+product	any-style	add_to_cart_url	"http://default-install.test/?product=any-style"
+product	any-style	add_to_cart_text	"Select options"
+product	any-style	add_to_cart_description	"Select options for &ldquo;Any style&rdquo;"
+product	any-style	availability	{"availability":"","class":"in-stock"}
+product	any-style	stock_html	""
+product	any-style	formatted_name	"Any style (edge-any-style)"
+product	any-style	rating_html	""
+product	any-style	dimensions	"N/A"
+product	any-style	related	["59","56","55","62","57"]
+product	any-style	category_list	"<a href=\"http://default-install.test/?product_cat=uncategorized\" rel=\"tag\">Uncategorized</a>"
+product	any-style	attributes	[["Style",["Plain","Fancy"],0,true,true,false,["Plain","Fancy"],"Style"]]
+product	any-style	attributes_html	"<table class=\"woocommerce-product-attributes shop_attributes\" aria-label=\"Product Details\">\n\t\t\t<tr class=\"woocommerce-product-attributes-item woocommerce-product-attributes-item--attribute_style\">\n\t\t\t<th class=\"woocommerce-product-attributes-item__label\" scope=\"row\">Style</th>\n\t\t\t<td class=\"woocommerce-product-attributes-item__value\"><p>Plain, Fancy</p>\n</td>\n\t\t</tr>\n\t</table>\n"
+product	any-style	meta_lookup	{"product_id":"64","sku":"edge-any-style","global_unique_id":null,"virtual":"0","downloadable":"0","min_price":"15.0000","max_price":"18.0000","onsale":"0","stock_quantity":null,"stock_status":"instock","rating_count":"0","average_rating":"0.00","total_sales":"0","tax_status":"taxable","tax_class":""}
+product	any-style	attributes_lookup	[]
+product	any-style	variation_prices	{"price":{"65":"15.00","66":"18.00"},"regular_price":{"65":"15.00","66":"18.00"},"sale_price":{"65":"15.00","66":"18.00"}}
+product	any-style	variation_prices_raw	{"price":{"65":"15.00","66":"18.00"},"regular_price":{"65":"15.00","66":"18.00"},"sale_price":{"65":"15.00","66":"18.00"}}
+product	any-style	available_variations	[{"attributes":{"attribute_style":""},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"","width":"","height":""},"dimensions_html":"N/A","display_price":15.0,"display_regular_price":15.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>15.00</bdi></span></span>","sku":"edge-any-style-0","variation_description":"","variation_id":65,"variation_is_active":true,"variation_is_visible":true,"weight":"","weight_html":"N/A"},{"attributes":{"attribute_style":"Plain"},"availability_html":"","backorders_allowed":false,"dimensions":{"length":"","width":"","height":""},"dimensions_html":"N/A","display_price":18.0,"display_regular_price":18.0,"gallery_image_ids":[],"gallery_images_html":"","image":{"title":"","caption":"","url":"","alt":"","src":"","srcset":false,"sizes":false},"image_id":0,"is_downloadable":false,"is_in_stock":true,"is_purchasable":true,"is_sold_individually":"no","is_virtual":false,"max_qty":"","min_qty":1,"price_html":"<span class=\"price\"><span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>18.00</bdi></span></span>","sku":"edge-any-style-1","variation_description":"","variation_id":66,"variation_is_active":true,"variation_is_visible":true,"weight":"","weight_html":"N/A"}]
+product	any-style	variation_attributes	{"Style":["Plain","Fancy"]}
+product	any-style	variation_default_attributes	[]
+variation	any-style	data	[65,64,"Any style",{"style":""},"15","15","","instock",null,"edge-any-style-0","","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>15.00</bdi></span>",""]
+variation	any-style-plain	data	[66,64,"Any style - Plain",{"style":"Plain"},"18","18","","instock",null,"edge-any-style-1","","<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>18.00</bdi></span>","Style: Plain"]
 category_lookup	22-22	row	{"category_tree_id":"22","category_id":"22"}
 category_lookup	23-23	row	{"category_tree_id":"23","category_id":"23"}
+category_lookup	23-32	row	{"category_tree_id":"23","category_id":"32"}
 category_lookup	25-25	row	{"category_tree_id":"25","category_id":"25"}
 category_lookup	27-27	row	{"category_tree_id":"27","category_id":"27"}
 category_lookup	28-28	row	{"category_tree_id":"28","category_id":"28"}
 category_lookup	29-29	row	{"category_tree_id":"29","category_id":"29"}
+category_lookup	32-32	row	{"category_tree_id":"32","category_id":"32"}
 price	default	wc_price(0)	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>0.00</bdi></span>"
 price	default	wc_price(0,trim)	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>0.00</bdi></span>"
 price	default	wc_price(0,ex_tax)	"<span class=\"woocommerce-Price-amount amount\"><bdi><span class=\"woocommerce-Price-currencySymbol\" translate=\"no\" dir=\"auto\">&#36;</span>0.0</bdi></span>"

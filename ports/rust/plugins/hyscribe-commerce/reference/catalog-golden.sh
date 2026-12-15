@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 # Records what PHP WordPress 7.2 with the pinned WooCommerce answers over the
-# fixture of reference/fixture.sh, with Ipsum and with Twenty Twenty-Five:
+# fixtures of reference/fixture/build.sh, F1 with Twenty Twenty-Five and with Ipsum,
+# and F1c with Twenty Twenty-One (pages only):
 #   crates/commerce-front/tests/golden/pages-<theme>-<plain|pretty>.tsv  whole pages of reference/pages.list as
 #       name<TAB>hex(path)<TAB>status<TAB>location<TAB>SHA-256 of the body
 #     (the bodies themselves go to target/pages/ for reading differences;
@@ -11,7 +12,7 @@
 #       product data, price HTML, block templates
 # Every run starts from the fixture's dump: page views write.
 #
-# Usage, on a build machine with its docker in memory, after fixture.sh:
+# Usage, on a build machine with its docker in memory, after fixture/build.sh:
 #   SLOT=62 HYSCRIBE_DIR=/path/to/HyScribe reference/catalog-golden.sh [pages] [parts]
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/oracle.sh"
@@ -25,9 +26,16 @@ if [ -n "${KEEP:-}" ]; then trap 'rm -rf "$TMP"' EXIT; else trap 'oracle_down; r
 fetch_woocommerce
 mkdir -p "$PAGES" "$PARTS" "$RAW"
 oracle_down
-oracle_up 7.2
+oracle_up 7.2-twentytwentyfive
 
-load() { sql wordpress < "$FIXTURE/$1.sql"; }
+# The fixture dump of a theme's goldens.
+load() {
+  case $1 in
+    twentytwentyfive) sql wordpress < "$FIXTURE/woo-catalog.sql" ;;
+    ipsum) sql wordpress < "$FIXTURE/woo-catalog-ipsum.sql" ;;
+    twentytwentyone) sql wordpress < "$FIXTURE/woo-catalog-classic.sql" ;;
+  esac
+}
 
 pages() {
   local theme=$1 mode=$2 file="$PAGES/pages-$1-$2.tsv"
@@ -84,3 +92,7 @@ for theme in ipsum twentytwentyfive; do
     parts "$theme"
   fi
 done
+if [[ $what == *" pages "* ]]; then
+  pages twentytwentyone plain
+  pages twentytwentyone pretty
+fi

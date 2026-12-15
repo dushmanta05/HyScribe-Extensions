@@ -304,10 +304,27 @@ fn variation(id: u64) -> Prices {
     }
 }
 
+/// A moment between the ended sale and the scheduled one of the fixture.
+const NOW: i64 = 1_797_000_000;
+
+/// A sale date of the golden, `2037-03-01T00:00:00+00:00`, as Unix time.
+fn sale_date(slug: &str, key: &str) -> Option<i64> {
+    let text = json("product", slug, key);
+    let date = text.as_str()?;
+    let number = |from: usize, to: usize| date.get(from..to).unwrap().parse::<i64>().unwrap();
+    let (year, month, day) = (number(0, 4), number(5, 7), number(8, 10));
+    let shifted = if month <= 2 { year - 1 } else { year };
+    let era_day =
+        shifted.rem_euclid(400) * 365 + shifted.rem_euclid(400) / 4 - shifted.rem_euclid(400) / 100;
+    let month_day = (153 * ((month + 9) % 12) + 2) / 5 + day - 1;
+    let days = shifted.div_euclid(400) * 146_097 + era_day + month_day - 719_468;
+    Some(days * 86_400 + number(11, 13) * 3600 + number(14, 16) * 60 + number(17, 19))
+}
+
 #[test]
 fn price_html_matches_woocommerce_for_every_sample_product() {
     let shop = shop();
-    assert_eq!(shop.kinds.len(), 18);
+    assert_eq!(shop.kinds.len(), 28);
     let format = Format::default();
     let mut kinds = [0; 4];
     for (slug, _, kind, prices) in &shop.kinds {
@@ -332,18 +349,18 @@ fn price_html_matches_woocommerce_for_every_sample_product() {
         let product = Product {
             kind: *kind,
             prices: prices.clone(),
-            sale_from: None,
-            sale_to: None,
+            sale_from: sale_date(slug, "date_on_sale_from"),
+            sale_to: sale_date(slug, "date_on_sale_to"),
             children,
         };
         let on_sale = json("product", slug, "is_on_sale").as_bool().unwrap();
         match kind {
             Kind::Variable => assert_eq!(product.variable_on_sale(2), on_sale, "{slug}"),
             Kind::Grouped => {}
-            _ => assert_eq!(product.on_sale_at(0), on_sale, "{slug}"),
+            _ => assert_eq!(product.on_sale_at(NOW), on_sale, "{slug}"),
         }
         assert_eq!(
-            product.price_html(&format, 0),
+            product.price_html(&format, NOW),
             text("product", slug, "price_html"),
             "{slug}"
         );
@@ -415,10 +432,10 @@ fn variable_and_grouped_products_without_prices_print_nothing() {
     assert_eq!(priced(Kind::Grouped, "", "", "").price_html(&format, 0), "");
     let mut product = priced(Kind::Variable, "", "", "");
     product.children = alloc::vec![(1, Prices::default())];
-    assert_eq!(product.price_html(&format, 0), "");
+    assert_eq!(product.price_html(&format, NOW), "");
     assert!(!product.variable_on_sale(2));
     product.kind = Kind::Grouped;
-    assert_eq!(product.price_html(&format, 0), "");
+    assert_eq!(product.price_html(&format, NOW), "");
 }
 
 #[test]
@@ -431,9 +448,12 @@ fn equal_variation_prices_print_one_price_or_a_sale() {
         sale: sale.into(),
     };
     product.children = alloc::vec![(1, child("5", "5", "")), (2, child("5", "5", ""))];
-    assert_eq!(product.price_html(&format, 0), format.plain(5.0));
+    assert_eq!(product.price_html(&format, NOW), format.plain(5.0));
     product.children = alloc::vec![(1, child("5", "9", "5")), (2, child("5", "9", "5"))];
-    assert_eq!(product.price_html(&format, 0), format.sale_price(9.0, 5.0));
+    assert_eq!(
+        product.price_html(&format, NOW),
+        format.sale_price(9.0, 5.0)
+    );
     product.children = alloc::vec![(1, child("5", "9", "7")), (2, child("5", "9", "5"))];
     assert_eq!(product.variation_prices(2).sale.len(), 2);
     let mut one = product.clone();
@@ -450,9 +470,12 @@ fn grouped_products_print_the_range_of_their_children() {
         ..Prices::default()
     };
     product.children = alloc::vec![(1, child("9")), (2, child("")), (3, child("4"))];
-    assert_eq!(product.price_html(&format, 0), format.price_range(4.0, 9.0));
+    assert_eq!(
+        product.price_html(&format, NOW),
+        format.price_range(4.0, 9.0)
+    );
     product.children = alloc::vec![(1, child("4")), (3, child("4"))];
-    assert_eq!(product.price_html(&format, 0), format.plain(4.0));
+    assert_eq!(product.price_html(&format, NOW), format.plain(4.0));
 }
 
 #[test]
@@ -640,6 +663,11 @@ fn the_settings_come_from_the_options_and_the_shop_page() {
             Value::from("yes"),
         );
         state.posts.push(Post {
+            id: 0,
+            name: "zero".into(),
+            ..Post::default()
+        });
+        state.posts.push(Post {
             id: 12,
             name: "boutique".into(),
             ..Post::default()
@@ -818,4 +846,47 @@ fn an_option_that_is_not_a_scalar_counts_as_missing() {
 fn the_decimals_are_capped() {
     let digits = number_format(1.0, usize::MAX, ".", ",");
     assert_eq!(digits.len(), "1.".len() + 100);
+}
+
+#[test]
+fn php_float_casts_read_the_numeric_prefix() {
+    for (text, want) in [
+        ("-5", -5.0),
+        ("+.5", 0.5),
+        ("-.5", -0.5),
+        ("5.", 5.0),
+        (".", 0.0),
+        ("+", 0.0),
+        (".e3", 0.0),
+        ("1.2.3", 1.2),
+        ("1.5e3", 1500.0),
+        ("5.e3", 5000.0),
+        ("1e+2", 100.0),
+        ("1e-2", 0.01),
+        ("1E2x", 100.0),
+        ("1e", 1.0),
+        ("1e+", 1.0),
+        ("1e-x", 1.0),
+        ("\t 7", 7.0),
+        ("12abc", 12.0),
+        ("abc", 0.0),
+    ] {
+        assert_eq!(to_float(text), want, "{text:?}");
+    }
+}
+
+#[test]
+fn decimals_keep_only_the_last_point() {
+    for (text, want) in [
+        ("1.5", "1.50"),
+        ("15.", "15.00"),
+        ("1.2.", "12.00"),
+        ("1.2.3", "12.30"),
+        (".", "0.00"),
+        ("-0.001", "0.00"),
+        ("-1.5", "-1.50"),
+        ("-", "0.00"),
+    ] {
+        assert_eq!(format_decimal(text, 2), want, "{text:?}");
+    }
 }

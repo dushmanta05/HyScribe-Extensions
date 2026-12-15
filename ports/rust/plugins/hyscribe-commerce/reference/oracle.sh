@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
-# Sourced by fixture.sh and golden.sh: a private oracle (database and PHP
+# Sourced by fixture/build.sh and catalog-golden.sh: a private oracle (database and PHP
 # WordPress 7.2 with WooCommerce) on its own names and ports, in memory.
 # Variables: SLOT (default 62), HYSCRIBE_DIR (a HyScribe checkout, for its
 # reference/default-install and fixtures), DOCKER_HOST as the host needs it.
@@ -46,14 +46,15 @@ fetch_woocommerce() {
   fi
 }
 
-# run_php <file in this folder> : a script of this folder through wp eval-file.
+# run_php <path under this folder> : a script through wp eval-file, copied under its base name.
 run_php() {
-  "$DOCKER" cp "$HERE/$1" "$PHP:/var/www/html/hs-$1"
-  cli eval-file "/var/www/html/hs-$1"
+  "$DOCKER" cp "$HERE/$1" "$PHP:/var/www/html/hs-$(basename "$1")"
+  cli eval-file "/var/www/html/hs-$(basename "$1")"
 }
 
 # oracle_up <fixture version of HyScribe> : the database and PHP, WooCommerce's files in place.
 oracle_up() {
+  "$HS/reference/themes/pin.sh" twentytwentyone
   "$HS/reference/default-install/db.sh" up "$1"
   "$HS/reference/default-install/php.sh" up
   "$DOCKER" cp "$WC_DIR/woocommerce" "$PHP:/var/www/html/wp-content/plugins/woocommerce"

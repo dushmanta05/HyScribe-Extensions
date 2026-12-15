@@ -243,34 +243,32 @@ pub fn to_float(text: &str) -> f64 {
     let text = text.trim_start_matches([' ', '\t', '\n', '\r', '\x0b', '\x0c']);
     let bytes = text.as_bytes();
     let at = |i: usize| bytes.get(i).copied();
-    let digit = |i: usize| at(i).is_some_and(|c| c.is_ascii_digit());
-    let mut end = usize::from(matches!(at(0), Some(b'+' | b'-')));
-    let start = end;
-    while digit(end) {
-        end += 1;
-    }
-    let mut digits = end - start;
-    if at(end) == Some(b'.') {
-        let mut fraction = end + 1;
-        while digit(fraction) {
-            fraction += 1;
-        }
-        if digits + fraction - end - 1 > 0 {
-            digits += fraction - end - 1;
-            end = fraction;
-        }
-    }
-    if digits == 0 {
+    let run = |from: usize| {
+        bytes
+            .iter()
+            .skip(from)
+            .take_while(|c| c.is_ascii_digit())
+            .count()
+    };
+    let sign = usize::from(matches!(at(0), Some(b'+' | b'-')));
+    let whole = run(sign);
+    let mut end = sign + whole;
+    let fraction = if at(end) == Some(b'.') {
+        run(end + 1)
+    } else {
+        0
+    };
+    if whole + fraction == 0 {
         return 0.0;
     }
+    if at(end) == Some(b'.') {
+        end += 1 + fraction;
+    }
     if matches!(at(end), Some(b'e' | b'E')) {
-        let mut exponent = end + 1 + usize::from(matches!(at(end + 1), Some(b'+' | b'-')));
-        let first = exponent;
-        while digit(exponent) {
-            exponent += 1;
-        }
-        if exponent > first {
-            end = exponent;
+        let exponent_sign = usize::from(matches!(at(end + 1), Some(b'+' | b'-')));
+        let exponent = run(end + 1 + exponent_sign);
+        if exponent > 0 {
+            end += 1 + exponent_sign + exponent;
         }
     }
     text.get(..end)
@@ -349,6 +347,6 @@ pub fn format_decimal(number: &str, decimals: usize) -> String {
     };
     let value = to_float(&cleaned);
     let digits = number_format(value, decimals, ".", "");
-    let sign = value < 0.0 && digits.bytes().any(|c| matches!(c, b'1'..=b'9'));
+    let sign = value.is_sign_negative() && digits.bytes().any(|c| matches!(c, b'1'..=b'9'));
     format!("{}{digits}", if sign { "-" } else { "" })
 }
