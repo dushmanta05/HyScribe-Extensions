@@ -77,6 +77,12 @@ pub struct VariationPrices {
     pub sale: Vec<(u64, String)>,
 }
 
+/// Whether variable prices read as a sale: the sale list moved off the
+/// regular list and settled on the price list.
+fn sold(prices: &VariationPrices) -> bool {
+    prices.regular != prices.sale && prices.sale == prices.price
+}
+
 impl Product {
     /// A product of `kind` whose prices and sale schedule are read from the
     /// post meta of `id`; the children are the caller's.
@@ -119,40 +125,43 @@ impl Product {
 
     /// `WC_Product_Variable::get_variation_prices( true )`, with no tax
     /// adjustment and the prices at the shop's decimals.
-    pub fn variation_prices(&self, decimals: usize) -> VariationPrices {
+    /// A price text the host must clean can refuse, which comes back here.
+    pub fn variation_prices(&self, decimals: usize) -> Result<VariationPrices, SdkError> {
         let mut prices = VariationPrices::default();
         for (id, child) in &self.children {
             if child.price.is_empty() {
                 continue;
             }
-            let sale = if child.sale == child.regular || child.sale != child.price {
-                &child.regular
-            } else {
-                &child.sale
-            };
             let at = |text: &str| format_decimal(text, decimals);
-            prices.price.push((*id, at(&child.price)));
-            prices.regular.push((*id, at(&child.regular)));
-            prices.sale.push((*id, at(sale)));
+            let price = at(&child.price)?;
+            let regular = at(&child.regular)?;
+            let sale = at(&child.sale)?;
+            let shown = if child.sale == child.regular || child.sale != child.price {
+                regular.clone()
+            } else {
+                sale
+            };
+            prices.price.push((*id, price));
+            prices.regular.push((*id, regular));
+            prices.sale.push((*id, shown));
         }
         for list in [&mut prices.price, &mut prices.regular, &mut prices.sale] {
             list.sort_by(|a, b| to_float(&a.1).total_cmp(&to_float(&b.1)));
         }
-        prices
+        Ok(prices)
     }
 
     /// `WC_Product_Variable::is_on_sale()`.
-    pub fn variable_on_sale(&self, decimals: usize) -> bool {
-        let prices = self.variation_prices(decimals);
-        prices.regular != prices.sale && prices.sale == prices.price
+    pub fn variable_on_sale(&self, decimals: usize) -> Result<bool, SdkError> {
+        Ok(sold(&self.variation_prices(decimals)?))
     }
 
     /// `get_price_html()` at `now`.
-    pub fn price_html(&self, format: &Format, now: i64) -> String {
+    pub fn price_html(&self, format: &Format, now: i64) -> Result<String, SdkError> {
         match self.kind {
-            Kind::Simple | Kind::External => self.simple_html(format, now),
+            Kind::Simple | Kind::External => Ok(self.simple_html(format, now)),
             Kind::Variable => self.variable_html(format),
-            Kind::Grouped => self.grouped_html(format),
+            Kind::Grouped => Ok(self.grouped_html(format)),
         }
     }
 
@@ -167,8 +176,8 @@ impl Product {
         }
     }
 
-    fn variable_html(&self, format: &Format) -> String {
-        let prices = self.variation_prices(format.decimals);
+    fn variable_html(&self, format: &Format) -> Result<String, SdkError> {
+        let prices = self.variation_prices(format.decimals)?;
         let end = |list: &[(u64, String)]| -> (String, String) {
             let text = |item: Option<&(u64, String)>| item.map(|item| item.1.clone());
             (
@@ -178,15 +187,15 @@ impl Product {
         };
         let (min, max) = end(&prices.price);
         let (min_regular, max_regular) = end(&prices.regular);
-        if prices.price.is_empty() {
+        Ok(if prices.price.is_empty() {
             String::new()
         } else if min != max {
             format.price_range(to_float(&min), to_float(&max))
-        } else if min_regular == max_regular && self.variable_on_sale(format.decimals) {
+        } else if min_regular == max_regular && sold(&prices) {
             format.sale_price(to_float(&max_regular), to_float(&min))
         } else {
             format.plain(to_float(&min))
-        }
+        })
     }
 
     fn grouped_html(&self, format: &Format) -> String {

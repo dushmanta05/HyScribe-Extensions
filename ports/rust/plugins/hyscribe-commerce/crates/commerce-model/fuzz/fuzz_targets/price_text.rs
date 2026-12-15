@@ -5,7 +5,7 @@
 
 #![no_main]
 
-use commerce_model::price::{Format, format_decimal, number_format, to_float};
+use commerce_model::price::{Format, number_format, to_float};
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {
@@ -14,7 +14,6 @@ fuzz_target!(|data: &[u8]| {
     };
     let value = to_float(text);
     for decimals in [0, 2, 9] {
-        let _ = format_decimal(text, decimals);
         let _ = number_format(value, decimals, text, text);
     }
     let format = Format {

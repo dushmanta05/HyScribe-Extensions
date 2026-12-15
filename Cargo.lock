@@ -148,6 +148,7 @@ dependencies = [
 name = "commerce-model"
 version = "11.3.2"
 dependencies = [
+ "commerce-money",
  "hyscribe-sdk",
  "serde_json",
 ]

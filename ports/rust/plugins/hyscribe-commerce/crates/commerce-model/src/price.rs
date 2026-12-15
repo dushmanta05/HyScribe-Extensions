@@ -7,7 +7,7 @@ use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use hyscribe_sdk::SdkError;
+use hyscribe_sdk::{SdkError, wp};
 
 use super::options;
 
@@ -327,22 +327,46 @@ pub fn number_format(value: f64, decimals: usize, point: &str, separator: &str) 
     }
 }
 
+/// The options `wc_format_decimal()` runs on here: a point for the decimal
+/// separator, the one price texts are stored with.
+fn money_settings() -> commerce_money::PriceSettings {
+    commerce_money::PriceSettings::from_options(None, None, None, None, None)
+}
+
+/// `wc_clean()` of a price text: `commerce-money`'s `sanitize_text_field()`
+/// of text that holds no `<`, and the host's `sanitize_text_field()` of the
+/// text itself where one does, the way `helpers.rs` cleans for `wc_clean()`.
+/// A refusal by the host is left in `refused` for the caller to take up.
+fn clean(text: &str, refused: &mut Option<SdkError>) -> Option<String> {
+    if let Some(cleaned) = commerce_money::clean_without_tags(text) {
+        return Some(cleaned);
+    }
+    match wp::sanitize_text_field(text) {
+        Ok(cleaned) => Some(cleaned),
+        Err(error) => {
+            *refused = Some(error);
+            None
+        }
+    }
+}
+
 /// `wc_format_decimal( $number, $decimals )` of a string, the decimal
 /// separator being a point: what a stored price becomes at `$decimals`.
-pub fn format_decimal(number: &str, decimals: usize) -> String {
-    if number.is_empty() {
-        return String::new();
+/// A text with a `<` in it is cleaned by the host's
+/// `sanitize_text_field()` first; a refusal by that host comes back as an
+/// error, never as an empty or wrong price.
+pub fn format_decimal(number: &str, decimals: usize) -> Result<String, SdkError> {
+    let places = i64::try_from(decimals.min(MAX_DECIMALS)).unwrap_or(i64::MAX);
+    let mut refused: Option<SdkError> = None;
+    let formatted = commerce_money::format_decimal(
+        &commerce_money::Scalar::Str(number),
+        commerce_money::Places::Fixed(places),
+        false,
+        &money_settings(),
+        &mut |text| clean(text, &mut refused),
+    );
+    match refused {
+        Some(error) => Err(error),
+        None => Ok(formatted.unwrap_or_default()),
     }
-    let kept: String = number
-        .chars()
-        .filter(|c| c.is_ascii_digit() || matches!(c, '.' | '-'))
-        .collect();
-    let cleaned = match kept.rsplit_once('.') {
-        Some((head, tail)) => format!("{}.{tail}", head.replace('.', "")),
-        None => kept,
-    };
-    let value = to_float(&cleaned);
-    let digits = number_format(value, decimals, ".", "");
-    let sign = value.is_sign_negative() && digits.bytes().any(|c| matches!(c, b'1'..=b'9'));
-    format!("{}{digits}", if sign { "-" } else { "" })
 }

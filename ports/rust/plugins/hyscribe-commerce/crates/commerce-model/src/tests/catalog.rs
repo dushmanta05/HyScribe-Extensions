@@ -6,7 +6,7 @@ use alloc::vec::Vec;
 use hyscribe_sdk::Plugin;
 use hyscribe_sdk::query::Post;
 use hyscribe_sdk::test::Host;
-use hyscribe_sdk::{ObjectKind, Value};
+use hyscribe_sdk::{ObjectKind, SdkError, Value};
 use serde_json::Value as Json;
 
 use crate::price::{self, Args, Format, format_decimal, number_format, to_float};
@@ -125,7 +125,7 @@ fn decimals_format_as_woocommerce_does() {
     let mut checked = 0;
     for row in rows(GOLDEN).filter(|row| row[1] == "wc_format_decimal_trim") {
         let expected: String = serde_json::from_str(row[3]).unwrap();
-        let got = format_decimal(row[2], 2);
+        let got = format_decimal(row[2], 2).unwrap();
         let trimmed = if got.contains('.') {
             got.trim_end_matches('0').trim_end_matches('.').to_string()
         } else {
@@ -175,13 +175,13 @@ fn strings_read_as_floats_like_php() {
 
 #[test]
 fn decimal_strings_clean_up() {
-    assert_eq!(format_decimal("", 2), "");
-    assert_eq!(format_decimal("1,234.5", 2), "1234.50");
-    assert_eq!(format_decimal("1.234.5", 2), "1234.50");
-    assert_eq!(format_decimal("5.", 1), "5.0");
-    assert_eq!(format_decimal("-3.2", 2), "-3.20");
-    assert_eq!(format_decimal("-0.001", 2), "0.00");
-    assert_eq!(format_decimal("abc", 0), "0");
+    assert_eq!(format_decimal("", 2).unwrap(), "");
+    assert_eq!(format_decimal("1,234.5", 2).unwrap(), "1234.50");
+    assert_eq!(format_decimal("1.234.5", 2).unwrap(), "1234.50");
+    assert_eq!(format_decimal("5.", 1).unwrap(), "5.0");
+    assert_eq!(format_decimal("-3.2", 2).unwrap(), "-3.20");
+    assert_eq!(format_decimal("-0.001", 2).unwrap(), "0.00");
+    assert_eq!(format_decimal("abc", 0).unwrap(), "0");
 }
 
 #[test]
@@ -355,12 +355,12 @@ fn price_html_matches_woocommerce_for_every_sample_product() {
         };
         let on_sale = json("product", slug, "is_on_sale").as_bool().unwrap();
         match kind {
-            Kind::Variable => assert_eq!(product.variable_on_sale(2), on_sale, "{slug}"),
+            Kind::Variable => assert_eq!(product.variable_on_sale(2).unwrap(), on_sale, "{slug}"),
             Kind::Grouped => {}
             _ => assert_eq!(product.on_sale_at(NOW), on_sale, "{slug}"),
         }
         assert_eq!(
-            product.price_html(&format, NOW),
+            product.price_html(&format, NOW).unwrap(),
             text("product", slug, "price_html"),
             "{slug}"
         );
@@ -373,7 +373,7 @@ fn price_html_matches_woocommerce_for_every_sample_product() {
                     .collect();
                 alloc::format!("{{{}}}", items.join(","))
             };
-            let prices = product.variation_prices(2);
+            let prices = product.variation_prices(2).unwrap();
             let mine = alloc::format!(
                 "{{\"price\":{},\"regular_price\":{},\"sale_price\":{}}}",
                 list(&prices.price),
@@ -412,12 +412,14 @@ fn a_sale_runs_inside_its_schedule() {
     product.sale_to = Some(200);
     assert!(product.on_sale_at(200));
     assert!(!product.on_sale_at(201));
-    assert!(product.price_html(&format, 150).contains("<ins"));
-    assert!(!product.price_html(&format, 300).contains("<ins"));
+    assert!(product.price_html(&format, 150).unwrap().contains("<ins"));
+    assert!(!product.price_html(&format, 300).unwrap().contains("<ins"));
     assert!(!priced(Kind::Simple, "10", "10", "10").on_sale_at(0));
     assert!(!priced(Kind::Simple, "10", "10", "").on_sale_at(0));
     assert_eq!(
-        priced(Kind::External, "", "", "").price_html(&format, 0),
+        priced(Kind::External, "", "", "")
+            .price_html(&format, 0)
+            .unwrap(),
         ""
     );
 }
@@ -426,16 +428,23 @@ fn a_sale_runs_inside_its_schedule() {
 fn variable_and_grouped_products_without_prices_print_nothing() {
     let format = Format::default();
     assert_eq!(
-        priced(Kind::Variable, "", "", "").price_html(&format, 0),
+        priced(Kind::Variable, "", "", "")
+            .price_html(&format, 0)
+            .unwrap(),
         ""
     );
-    assert_eq!(priced(Kind::Grouped, "", "", "").price_html(&format, 0), "");
+    assert_eq!(
+        priced(Kind::Grouped, "", "", "")
+            .price_html(&format, 0)
+            .unwrap(),
+        ""
+    );
     let mut product = priced(Kind::Variable, "", "", "");
     product.children = alloc::vec![(1, Prices::default())];
-    assert_eq!(product.price_html(&format, NOW), "");
-    assert!(!product.variable_on_sale(2));
+    assert_eq!(product.price_html(&format, NOW).unwrap(), "");
+    assert!(!product.variable_on_sale(2).unwrap());
     product.kind = Kind::Grouped;
-    assert_eq!(product.price_html(&format, NOW), "");
+    assert_eq!(product.price_html(&format, NOW).unwrap(), "");
 }
 
 #[test]
@@ -448,17 +457,17 @@ fn equal_variation_prices_print_one_price_or_a_sale() {
         sale: sale.into(),
     };
     product.children = alloc::vec![(1, child("5", "5", "")), (2, child("5", "5", ""))];
-    assert_eq!(product.price_html(&format, NOW), format.plain(5.0));
+    assert_eq!(product.price_html(&format, NOW).unwrap(), format.plain(5.0));
     product.children = alloc::vec![(1, child("5", "9", "5")), (2, child("5", "9", "5"))];
     assert_eq!(
-        product.price_html(&format, NOW),
+        product.price_html(&format, NOW).unwrap(),
         format.sale_price(9.0, 5.0)
     );
     product.children = alloc::vec![(1, child("5", "9", "7")), (2, child("5", "9", "5"))];
-    assert_eq!(product.variation_prices(2).sale.len(), 2);
+    assert_eq!(product.variation_prices(2).unwrap().sale.len(), 2);
     let mut one = product.clone();
     one.children.truncate(1);
-    assert_eq!(one.price_html(&format, 0), format.plain(5.0));
+    assert_eq!(one.price_html(&format, 0).unwrap(), format.plain(5.0));
 }
 
 #[test]
@@ -471,11 +480,11 @@ fn grouped_products_print_the_range_of_their_children() {
     };
     product.children = alloc::vec![(1, child("9")), (2, child("")), (3, child("4"))];
     assert_eq!(
-        product.price_html(&format, NOW),
+        product.price_html(&format, NOW).unwrap(),
         format.price_range(4.0, 9.0)
     );
     product.children = alloc::vec![(1, child("4")), (3, child("4"))];
-    assert_eq!(product.price_html(&format, NOW), format.plain(4.0));
+    assert_eq!(product.price_html(&format, NOW).unwrap(), format.plain(4.0));
 }
 
 #[test]
@@ -887,6 +896,54 @@ fn decimals_keep_only_the_last_point() {
         ("-1.5", "-1.50"),
         ("-", "0.00"),
     ] {
-        assert_eq!(format_decimal(text, 2), want, "{text:?}");
+        assert_eq!(format_decimal(text, 2).unwrap(), want, "{text:?}");
+    }
+}
+
+#[test]
+fn a_tag_in_the_text_is_cleaned_by_the_host() {
+    let host = Host::<Commerce>::new();
+    host.state(|state| {
+        state.values.insert(
+            "sanitize_text_field[Text(\"1<b>2\")]".into(),
+            Value::Text("12".into()),
+        );
+        state
+            .values
+            .insert("sanitize_text_field".into(), Value::Text("99".into()));
+    });
+    // The keyed answer proves the text reached the host as it stands.
+    assert_eq!(format_decimal("1<b>2", 2).unwrap(), "12.00");
+    // Any other text with a `<` goes to the host too, which here says 99.
+    assert_eq!(format_decimal("1<2", 2).unwrap(), "99.00");
+    // A text without a `<` never reaches the host, so it keeps its digits.
+    assert_eq!(format_decimal("1.5", 2).unwrap(), "1.50");
+}
+
+#[test]
+fn a_host_refusal_reaches_the_price_html_caller() {
+    let host = Host::<Commerce>::new();
+    host.state(|state| state.fails.insert("context.get"));
+    let format = Format::default();
+    // The `<` sits in the price, the regular and the sale text in turn,
+    // so each list the variation prices build fails on the host.
+    for (price, regular, sale) in [("1<b>2", "3", ""), ("3", "1<b>2", ""), ("3", "9", "1<b>2")] {
+        let mut product = priced(Kind::Variable, "", "", "");
+        product.children = alloc::vec![(
+            1,
+            Prices {
+                price: price.into(),
+                regular: regular.into(),
+                sale: sale.into(),
+            },
+        )];
+        let case = alloc::format!("{price} {regular} {sale}");
+        assert_eq!(
+            product.price_html(&format, NOW).unwrap_err(),
+            SdkError::Failed("context.get failed in the test host".into()),
+            "{case}"
+        );
+        assert!(product.variable_on_sale(2).is_err(), "{case}");
+        assert!(product.variation_prices(2).is_err(), "{case}");
     }
 }
