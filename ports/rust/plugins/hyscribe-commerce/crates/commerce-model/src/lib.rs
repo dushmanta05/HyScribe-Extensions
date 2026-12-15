@@ -7,11 +7,11 @@
 
 extern crate alloc;
 
-pub mod shapes;
 mod options;
 pub mod price;
 pub mod product;
 pub mod registration;
+pub mod shapes;
 mod symbols;
 
 use hyscribe_sdk::SdkError;

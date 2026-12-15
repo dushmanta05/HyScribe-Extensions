@@ -337,13 +337,9 @@ pub fn format_decimal(number: &str, decimals: usize) -> String {
         .chars()
         .filter(|c| c.is_ascii_digit() || matches!(c, '.' | '-'))
         .collect();
-    let cleaned = match kept.rfind('.') {
-        Some(at) if at + 1 < kept.len() => format!(
-            "{}.{}",
-            kept.get(..at).unwrap_or("").replace('.', ""),
-            kept.get(at + 1..).unwrap_or("")
-        ),
-        _ => kept.replace('.', ""),
+    let cleaned = match kept.rsplit_once('.') {
+        Some((head, tail)) => format!("{}.{tail}", head.replace('.', "")),
+        None => kept,
     };
     let value = to_float(&cleaned);
     let digits = number_format(value, decimals, ".", "");
