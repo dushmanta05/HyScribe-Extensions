@@ -3,13 +3,14 @@
 //! A property of a data object: the PHP values `WC_Data` holds, with arrays
 //! kept in order as PHP keeps them.
 
+use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
-use core::fmt::Write;
 
 use hyscribe_sdk::Value;
 
 use crate::date::WcDateTime;
+use crate::shapes::Json;
 
 /// An array key: PHP turns a decimal integer string into an integer.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -138,43 +139,32 @@ impl Prop {
         reader.rest.is_empty().then_some(prop)
     }
 
-    /// The JSON of a property; a list when its keys run from 0.
+    /// The JSON of a property, written by `shapes::Json`: a list when its
+    /// keys run from 0, a date as its ISO 8601 text.
     pub fn to_json(&self) -> String {
-        let mut out = String::new();
-        self.write_json(&mut out);
-        out
+        self.to_shape().encode()
     }
 
-    fn write_json(&self, out: &mut String) {
+    fn to_shape(&self) -> Json {
         match self {
-            Prop::Null => out.push_str("null"),
-            Prop::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
-            Prop::Int(n) => drop(write!(out, "{n}")),
-            Prop::Float(f) if f.is_finite() => drop(write!(out, "{f:?}")),
-            Prop::Float(_) => out.push('0'),
-            Prop::Text(text) => out.push_str(&hyscribe_sdk::json::string(text)),
-            Prop::Date(date) => out.push_str(&hyscribe_sdk::json::string(&date.to_atom())),
-            Prop::Array(items) => {
-                let list = items
+            Prop::Null => Json::Null,
+            Prop::Bool(b) => Json::Bool(*b),
+            Prop::Int(n) => Json::Int(*n),
+            Prop::Float(f) => Json::Float(*f),
+            Prop::Text(text) => Json::Text(text.clone()),
+            Prop::Date(date) => Json::Text(date.to_atom()),
+            Prop::Array(items) => Json::Map(
+                items
                     .iter()
-                    .enumerate()
-                    .all(|(i, (k, _))| *k == Key::Int(i as i64));
-                out.push(if list { '[' } else { '{' });
-                for (i, (key, value)) in items.iter().enumerate() {
-                    if i > 0 {
-                        out.push(',');
-                    }
-                    if !list {
-                        match key {
-                            Key::Int(n) => drop(write!(out, "\"{n}\"")),
-                            Key::Str(s) => out.push_str(&hyscribe_sdk::json::string(s)),
-                        }
-                        out.push(':');
-                    }
-                    value.write_json(out);
-                }
-                out.push(if list { ']' } else { '}' });
-            }
+                    .map(|(key, value)| {
+                        let key = match key {
+                            Key::Int(n) => format!("{n}"),
+                            Key::Str(s) => s.clone(),
+                        };
+                        (key, value.to_shape())
+                    })
+                    .collect(),
+            ),
         }
     }
 }

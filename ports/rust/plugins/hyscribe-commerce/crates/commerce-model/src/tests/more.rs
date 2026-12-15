@@ -550,3 +550,102 @@ fn props_without_a_refusal_are_accepted() {
     assert_eq!(done, Ok(()));
     assert_eq!(data.get_prop::<Dummy>("name", false), text("n"));
 }
+
+#[test]
+fn meta_rows_are_deleted_by_key_value_and_id() {
+    let mut data = test_data();
+    data.set_object_read(true);
+    data.init_meta_data(vec![
+        (1, "a".into(), text("x")),
+        (2, "a".into(), text("y")),
+        (3, "b".into(), text("x")),
+    ]);
+    data.delete_meta_data_value("a", &text("x"));
+    assert_eq!(data.get_meta_data().len(), 2);
+    data.delete_meta_data_by_mid(3);
+    assert_eq!(data.get_meta_data().len(), 1);
+    assert_eq!(data.get_meta_data()[0].id(), Some(2));
+}
+
+#[test]
+fn at_seconds_wants_digits() {
+    for bad in ["", "x", "-", "-x", " 1"] {
+        assert_eq!(crate::date::at_seconds(bad), None, "{bad:?}");
+    }
+    assert_eq!(crate::date::at_seconds("-5"), Some(-5));
+}
+
+#[test]
+fn infinity_is_signed() {
+    assert_eq!(float_text(f64::INFINITY), "INF");
+    assert_eq!(float_text(f64::NEG_INFINITY), "-INF");
+}
+
+#[test]
+fn an_exponent_needs_digits() {
+    for bad in ["1e", "1e+", "1e-", "1ex", "e5", ".", ""] {
+        assert!(!crate::date::is_numeric(bad), "{bad:?}");
+    }
+    assert!(crate::date::is_numeric("1e5"));
+    assert!(crate::date::is_numeric("-1.5E+3"));
+}
+
+#[test]
+fn json_whitespace_and_siblings() {
+    assert_eq!(
+        Prop::from_json(" [ 1 , 2 ] "),
+        Some(Prop::Array(vec![
+            (Key::Int(0), Prop::Int(1)),
+            (Key::Int(1), Prop::Int(2))
+        ]))
+    );
+    assert!(Prop::from_json(&format!("[{}]", vec!["[]"; 700].join(","))).is_some());
+    assert_eq!(Prop::from_json("\"a b\""), Some(text("a b")));
+    assert_eq!(Prop::from_json("\"\\udc00\""), None);
+}
+
+#[test]
+fn dates_in_arrays_are_never_identical() {
+    let date = WcDateTime {
+        timestamp: 0,
+        offset: 0,
+        fixed: false,
+    };
+    let array = Prop::Array(vec![(Key::Int(0), Prop::Date(date))]);
+    assert!(!array.identical(&array.clone()));
+    let plain = Prop::Array(vec![(Key::Int(0), Prop::Int(1))]);
+    assert!(plain.identical(&plain.clone()));
+}
+
+#[test]
+fn the_user_trailingslashit_filter_decides_the_slash() {
+    let host = Host::<Dummy>::new();
+    host.add("user_trailingslashit", 10, |_| {
+        Value::Text("http://h/changed".into())
+    });
+    host.state(|state| {
+        state.options.insert(
+            "permalink_structure".into(),
+            Value::Text("/%postname%/".into()),
+        )
+    });
+    let url = wc_get_endpoint_url::<Dummy>("a", "b", "http://h/p/", &[], "").unwrap();
+    assert!(url.ends_with("http://h/changed"), "{url}");
+}
+
+#[test]
+fn an_endpoint_is_mapped_only_to_a_real_name() {
+    let host = Host::<Dummy>::new();
+    host.state(|state| {
+        state.options.insert(
+            "permalink_structure".into(),
+            Value::Text("/%postname%/".into()),
+        )
+    });
+    let base = |vars: &[(&str, &str)]| {
+        wc_get_endpoint_url::<Dummy>("a", "b", "http://h/p/", vars, "").unwrap()
+    };
+    assert!(base(&[("a", "z")]).contains("/z/"));
+    assert!(base(&[("a", "")]).contains("/a/"));
+    assert!(base(&[("a", "0")]).contains("/a/"));
+}

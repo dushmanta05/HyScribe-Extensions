@@ -212,7 +212,7 @@ fn zone(text: &str) -> Option<i64> {
 
 /// `new DateTime( "@$text" )`'s seconds: an optional minus, digits and a
 /// fraction of at most six digits.
-fn at_seconds(text: &str) -> Option<i64> {
+pub(crate) fn at_seconds(text: &str) -> Option<i64> {
     let text = text.trim_end_matches([' ', '\t', '\n', '\r', '\x0b', '\x0c']);
     let (negative, digits) = text
         .strip_prefix('-')
@@ -312,7 +312,7 @@ fn float_seconds(f: f64) -> Option<i64> {
 
 /// PHP's `is_numeric()` of a string: white space, a sign, digits with a
 /// fraction or exponent, white space.
-fn is_numeric(text: &str) -> bool {
+pub(crate) fn is_numeric(text: &str) -> bool {
     let text = text.trim_start_matches([' ', '\t', '\n', '\r', '\x0b', '\x0c']);
     let text = text.trim_end_matches([' ', '\t', '\n', '\r', '\x0b', '\x0c']);
     let text = text.strip_prefix(['+', '-']).unwrap_or(text);
