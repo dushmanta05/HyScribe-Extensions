@@ -196,17 +196,20 @@ fn template(site: &str) -> String {
     encoded(&Json::Map(vec![(LANGUAGE.to_string(), entry)]))
 }
 
-/// The option `name` as text, empty when it is not text.
-fn text_option(name: &str) -> Result<String, SdkError> {
-    Ok(options::get(name)?
+/// The option as text, empty when the site does not hold it or it is not text.
+fn as_text(option: Option<Value>) -> String {
+    option
         .and_then(|value| value.text().map(String::from))
-        .unwrap_or_default())
+        .unwrap_or_default()
 }
 
 /// The first run after the activation.
 pub(crate) fn activate() -> Result<(), SdkError> {
-    let site = text_option("siteurl")?;
-    if options::get("cky_settings")?.is_none() {
+    // The second read is not asked for when the first fails.
+    let (site, stored) = options::get("siteurl")
+        .and_then(|site| options::get("cky_settings").map(|stored| (site, stored)))?;
+    let site = as_text(site);
+    if stored.is_none() {
         let defaults = encoded(&settings(&site, clock::time()?));
         options::add("cky_settings", &Value::Json(defaults), None)?;
     }

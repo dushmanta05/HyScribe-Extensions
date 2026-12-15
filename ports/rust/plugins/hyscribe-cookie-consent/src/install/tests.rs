@@ -334,6 +334,19 @@ fn a_statement_the_database_refuses_fails_the_install() {
 }
 
 #[test]
+fn a_site_with_its_banners_still_needs_the_clock_for_the_categories() {
+    let host = Host::<CookieConsent>::new();
+    site(&host, "2", "0");
+    host.state(|state| {
+        state.fails.insert("clock.current-time");
+    });
+    assert!(host.activate().is_err());
+    host.state(|state| {
+        assert!(arguments(state, "INSERT").is_empty());
+    });
+}
+
+#[test]
 fn numbers_become_the_strings_the_plugin_stores() {
     let list = Json::List(vec![Json::Num("1".into()), Json::Bool(true)]);
     let map = Json::Map(vec![

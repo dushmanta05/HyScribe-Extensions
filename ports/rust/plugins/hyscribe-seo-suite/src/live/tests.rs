@@ -1078,6 +1078,23 @@ fn an_author_needs_what_the_head_prints() {
     assert!(err(failed).contains("get_author_posts_url"));
 }
 
+#[test]
+fn an_author_field_the_host_cannot_answer_fails_the_head() {
+    for field in [
+        "rank_math_description",
+        "rank_math_facebook_author",
+        "rank_math_twitter_author",
+        "facebook",
+        "twitter",
+        "additional_profile_urls",
+    ] {
+        let failed = author_in(|state| {
+            forget(state, "get_the_author_meta", &[text(field), int(1)]);
+        });
+        assert!(err(failed).contains("get_the_author_meta"), "{field}");
+    }
+}
+
 fn term_in(page: (&str, &str), tweak: impl FnOnce(&mut State)) -> Result<Term, String> {
     on(page, tweak, term)
 }
