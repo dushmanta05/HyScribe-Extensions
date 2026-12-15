@@ -17,6 +17,7 @@ publish.workspace = true
 [dependencies]
 # Until the SDK is published, a checkout of HyScribe beside this repository.
 hyscribe-sdk = { path = "../../../../../../../HyScribe/crates/hyscribe-sdk" }
+serde_json = { version = "=1.0.154", default-features = false, features = ["alloc"] }
 
 [lints.rust]
 unsafe_code = "forbid"

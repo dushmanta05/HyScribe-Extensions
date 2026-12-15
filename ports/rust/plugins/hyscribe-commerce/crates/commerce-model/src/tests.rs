@@ -12,6 +12,7 @@
     clippy::field_reassign_with_default
 )]
 
+mod catalog;
 mod data;
 mod dates;
 mod more;

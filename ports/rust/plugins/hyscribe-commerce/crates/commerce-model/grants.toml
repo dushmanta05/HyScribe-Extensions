@@ -1,2 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # commerce-model's part of hyscribe.ext.toml, merged by build.sh.
+
+[capabilities]
+options = ["current_theme_supports_woocommerce"]
+post_types = ["product", "product_variation"]
+
+[meta]
+read = ["_price", "_regular_price", "_sale_price", "_sale_price_dates_from", "_sale_price_dates_to"]
+
+[taxonomies]
+write = ["product_cat", "product_tag", "product_type", "product_visibility", "product_shipping_class"]
+
+[database]
+read = ["posts"]

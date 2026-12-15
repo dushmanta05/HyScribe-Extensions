@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The crate's fuzz targets. Need nightly:
+#   cargo +nightly fuzz run postcode
+[package]
+name = "commerce-geo-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# Its own workspace root, outside the repository's workspace.
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+commerce-geo = { path = ".." }
+
+[[bin]]
+name = "postcode"
+path = "fuzz_targets/postcode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "phone"
+path = "fuzz_targets/phone.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "address"
+path = "fuzz_targets/address.rs"
+test = false
+doc = false
+bench = false
