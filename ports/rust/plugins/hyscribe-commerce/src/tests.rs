@@ -15,6 +15,14 @@ fn hands_the_life_cycle_to_install() {
     assert_eq!(host.init(), Ok(()));
     assert_eq!(host.deactivate(), Ok(()));
     assert_eq!(host.uninstall(), Ok(()));
+    let activated = host.activate();
+    let queued = host.state(|state| {
+        state
+            .events
+            .iter()
+            .any(|event| event.hook == action_scheduler::RUN_QUEUE)
+    });
+    assert!(queued, "{activated:?}");
     host.state(|state| {
         state.fails.insert("clock.time");
         state.fails.insert("cron.unschedule");

@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The calls sequences.php makes in PHP and the replay test makes in Rust, a
+# line each: sequence, call and its arguments as a JSON array. `callback`
+# adds a callback to a hook, `run` runs a batch of 25 as WP-Cron does (in
+# the context given, if any),
+# `row` writes a row of the actions table as it is, unrecorded (`{*:name}`
+# and `{Class:name}` in its schedule stand for a protected and a private
+# property's serialized name), and `fetch` reads an action back.
+single	as_schedule_single_action	[1900000000,"hs_single",[1,"a"],"hs-group"]
+single	as_schedule_single_action	[1900000060,"hs_single",[],"",false,3]
+single	as_schedule_single_action	[1900000120,"hs_other",["x"],"hs-group"]
+single	as_next_scheduled_action	["hs_single"]
+single	as_next_scheduled_action	["hs_single",[1,"a"]]
+single	as_has_scheduled_action	["hs_single",[9]]
+single	as_has_scheduled_action	["hs_other"]
+single	as_next_scheduled_action	["hs_none"]
+unique	as_schedule_single_action	[1900000000,"hs_unique",["u"],"hs-u",true]
+unique	as_schedule_single_action	[1900000000,"hs_unique",["u"],"hs-u",true]
+unique	as_enqueue_async_action	["hs_unique_async",[],"",true]
+unique	as_enqueue_async_action	["hs_unique_async",[],"",true]
+unique	as_enqueue_async_action	["hs_unique_async",[],"",false,300]
+recurring	as_schedule_recurring_action	[1900000000,3600,"hs_rec",["r"],"hs-rec",false,5]
+recurring	as_schedule_recurring_action	[1900000000,0,"hs_rec0"]
+recurring	as_schedule_recurring_action	[1900000000,86400,"hs_rec",["r"],"hs-rec",true]
+recurring	as_next_scheduled_action	["hs_rec"]
+cron	as_schedule_cron_action	[1900000000,"0 3 * * *","hs_cron",[],"hs-cron"]
+cron	as_schedule_cron_action	[1900000000,"@daily","hs_cron_daily"]
+cron	as_schedule_cron_action	[1900000030,"*/15 9-17 * * 1-5","hs_cron_work",[7]]
+cron	as_schedule_cron_action	[1900000000,"0 0 1 JAN,JUL * 2031","hs_cron_year"]
+cron	as_schedule_cron_action	[1900000000,"","hs_cron_empty"]
+cron	as_next_scheduled_action	["hs_cron_work"]
+async	as_enqueue_async_action	["hs_async",["é\/\"quoted\"",2.5,true,null,{"k":"v"},[1,[2]]],"hs-async"]
+async	as_enqueue_async_action	["hs_async_long",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]]
+async	as_next_scheduled_action	["hs_async"]
+async	as_has_scheduled_action	["hs_async_long",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]]
+unschedule	as_schedule_single_action	[1900000000,"hs_u",[1],"hs-u"]
+unschedule	as_schedule_single_action	[1900000060,"hs_u",[2],"hs-u"]
+unschedule	as_schedule_single_action	[1900000120,"hs_u",[1],"hs-u"]
+unschedule	as_schedule_single_action	[1900000180,"hs_v",[],"hs-u"]
+unschedule	as_schedule_single_action	[1900000240,"hs_w",[],"hs-w"]
+unschedule	as_schedule_single_action	[1900000300,"hs_w",[],"hs-w"]
+unschedule	as_unschedule_action	["hs_u",[1]]
+unschedule	as_unschedule_all_actions	["hs_u",[1]]
+unschedule	as_unschedule_all_actions	["hs_w"]
+unschedule	as_unschedule_all_actions	["",[],"hs-u"]
+unschedule	as_unschedule_action	["hs_none"]
+query	as_schedule_single_action	[1900000000,"hs_q",[1],"hs-q"]
+query	as_schedule_single_action	[1900000100,"hs_q",[2],"hs-q2"]
+query	as_schedule_single_action	[1900000200,"hs_q2",[],""]
+query	as_get_scheduled_actions	[{"hook":"hs_q","status":"pending"},"ids"]
+query	as_get_scheduled_actions	[{"group":"hs-q2"},"ids"]
+query	as_get_scheduled_actions	[{"date":1900000050,"date_compare":">","orderby":"hook","order":"DESC","per_page":2,"offset":1},"ids"]
+query	as_get_scheduled_actions	[{"claimed":false,"status":["pending","complete"],"per_page":-1,"orderby":"action_id"},"ids"]
+query	as_get_scheduled_actions	[{"search":"hs_q2","orderby":"none"},"ids"]
+query	as_get_scheduled_actions	[{"search":"2"},"ids"]
+query	as_get_scheduled_actions	[{"args":[1],"orderby":"group"},"ids"]
+query	as_get_scheduled_actions	[{"modified":1900000000,"modified_compare":"bad","order":"asc"},"ids"]
+query	as_get_scheduled_actions	[{"claimed":5,"orderby":"modified"},"ids"]
+query	as_get_scheduled_actions	[{"claimed":true},"ids"]
+query	as_get_scheduled_actions	[{"per_page":0,"orderby":"none"},"ids"]
+run	callback	["hs_run"]
+run	callback	["hs_run_rec"]
+run	callback	["hs_run_cron"]
+run	as_schedule_single_action	[1000000000,"hs_run",[1]]
+run	as_schedule_recurring_action	[1000000000,3600,"hs_run_rec",[],"hs-run"]
+run	as_schedule_cron_action	[1000000000,"0 * * * *","hs_run_cron"]
+run	as_enqueue_async_action	["hs_run",[2],"",false,5]
+run	as_schedule_single_action	[1900000000,"hs_run",[3]]
+run	run	[]
+run	as_next_scheduled_action	["hs_run_rec"]
+run	run	[]
+runmore	callback	["hs_bad_cron"]
+runmore	callback	["hs_corrupt"]
+runmore	as_schedule_single_action	[1000000000,"hs_bad_cron",[]]
+runmore	row	{"hook":"hs_bad_cron","status":"pending","scheduled_date_gmt":"2001-09-09 01:46:40","args":"[]","schedule":"O:28:\"ActionScheduler_CronSchedule\":2:{{ActionScheduler_CronSchedule:start_timestamp}i:1000000000;{ActionScheduler_CronSchedule:cron}O:14:\"CronExpression\":2:{{CronExpression:cronParts}a:5:{i:0;s:1:\"0\";i:1;s:1:\"0\";i:2;s:2:\"30\";i:3;s:1:\"2\";i:4;s:1:\"*\";}{CronExpression:fieldFactory}O:27:\"CronExpression_FieldFactory\":0:{}}}"}
+runmore	row	{"hook":"hs_corrupt","status":"pending","scheduled_date_gmt":"2001-09-09 01:46:40","args":"[]","schedule":"not serialized"}
+runmore	as_schedule_single_action	[1000000000,"action_scheduler_clear_deleted_action_logs_hook",[1,100,1,1]]
+runmore	run	[""]
+fetch	row	{"hook":"hs_legacy","status":"pending","scheduled_date_gmt":"2030-03-17 17:46:40","args":"[1]","schedule":"O:30:\"ActionScheduler_SimpleSchedule\":1:{{ActionScheduler_SimpleSchedule:timestamp}i:1900000000;}"}
+fetch	row	{"hook":"hs_legacy_interval","status":"pending","scheduled_date_gmt":"2030-03-17 17:46:40","args":"[]","schedule":"O:32:\"ActionScheduler_IntervalSchedule\":2:{{ActionScheduler_IntervalSchedule:start_timestamp}i:1900000000;{ActionScheduler_IntervalSchedule:interval_in_seconds}s:3:\"600\";}"}
+fetch	row	{"hook":"hs_legacy_cron","status":"pending","scheduled_date_gmt":"2030-03-17 17:46:40","args":"[]","schedule":"O:28:\"ActionScheduler_CronSchedule\":2:{{ActionScheduler_CronSchedule:start_timestamp}i:1900000000;{ActionScheduler_CronSchedule:cron}O:14:\"CronExpression\":2:{{CronExpression:cronParts}a:5:{i:0;s:1:\"0\";i:1;s:1:\"3\";i:2;s:1:\"*\";i:3;s:1:\"*\";i:4;s:1:\"*\";}{CronExpression:fieldFactory}O:27:\"CronExpression_FieldFactory\":0:{}}}"}
+fetch	row	{"hook":"hs_canceled","status":"canceled","scheduled_date_gmt":"2030-03-17 17:46:40","args":"[]","schedule":"O:32:\"ActionScheduler_CanceledSchedule\":2:{{*:scheduled_timestamp}i:1900000000;{ActionScheduler_SimpleSchedule:timestamp}i:1900000000;}"}
+fetch	row	{"hook":"hs_garbage","status":"pending","args":"[]","schedule":"not serialized"}
+fetch	row	{"hook":"hs_garbage_canceled","status":"canceled","args":"[]","schedule":"not serialized"}
+fetch	row	{"hook":"hs_stdclass","status":"pending","args":"[]","schedule":"O:8:\"stdClass\":0:{}"}
+fetch	row	{"hook":"hs_bad_json","status":"pending","args":"nope","schedule":"O:28:\"ActionScheduler_NullSchedule\":0:{}"}
+fetch	row	{"hook":"hs_text_args","status":"pending","args":"\"it's\\\\\"","schedule":"O:28:\"ActionScheduler_NullSchedule\":0:{}"}
+fetch	row	{"hook":"hs_bad_canceled","status":"canceled","args":"5","schedule":"O:28:\"ActionScheduler_NullSchedule\":0:{}"}
+fetch	row	{"hook":"hs_done","status":"complete","args":"0123456789abcdef0123456789abcdef","extended_args":"[\"long\",{\"a\":[1.5,false]}]","priority":200,"schedule":"O:28:\"ActionScheduler_NullSchedule\":0:{}"}
+fetch	row	{"hook":"hs_nested","status":"pending","args":"[]","schedule":"O:28:\"ActionScheduler_CronSchedule\":2:{{ActionScheduler_CronSchedule:start_timestamp}i:1900000000;{ActionScheduler_CronSchedule:cron}O:8:\"stdClass\":0:{}}"}
+fetch	row	{"hook":"hs_text_time","status":"failed","args":"[]","schedule":"O:30:\"ActionScheduler_SimpleSchedule\":1:{{*:scheduled_timestamp}s:10:\"1900000000\";}"}
+fetch	row	{"hook":"hs_interval_float","status":"pending","args":"{\"a\":1}","schedule":"O:32:\"ActionScheduler_IntervalSchedule\":3:{{*:scheduled_timestamp}i:1900000000;{*:first_timestamp}i:0;{*:recurrence}d:90.5;}"}
+fetch	fetch	[1]
+fetch	fetch	[2]
+fetch	fetch	[3]
+fetch	fetch	[4]
+fetch	fetch	[5]
+fetch	fetch	[6]
+fetch	fetch	[7]
+fetch	fetch	[8]
+fetch	fetch	[9]
+fetch	fetch	[10]
+fetch	fetch	[11]
+fetch	fetch	[12]
+fetch	fetch	[13]
+fetch	fetch	[14]
+fetch	row	{"hook":"hs_array","status":"pending","scheduled_date_gmt":"2030-03-17 17:46:40","args":"[]","schedule":"a:0:{}"}
+fetch	row	{"hook":"hs_canceled_only","status":"canceled","scheduled_date_gmt":"2030-03-17 17:46:40","args":"[]","schedule":"O:32:\"ActionScheduler_CanceledSchedule\":1:{{*:scheduled_timestamp}i:1900000000;}"}
+fetch	row	{"hook":"hs_cron_keyed","status":"pending","scheduled_date_gmt":"2030-03-17 17:46:40","args":"[]","schedule":"O:28:\"ActionScheduler_CronSchedule\":3:{{*:scheduled_timestamp}i:1900000000;{*:first_timestamp}i:1000000000;{*:recurrence}O:14:\"CronExpression\":2:{{CronExpression:cronParts}a:1:{s:1:\"x\";s:1:\"5\";}{CronExpression:fieldFactory}O:27:\"CronExpression_FieldFactory\":0:{}}}"}
+fetch	row	{"hook":"hs_ref","status":"pending","scheduled_date_gmt":"2030-03-17 17:46:40","args":"[]","schedule":"O:32:\"ActionScheduler_IntervalSchedule\":3:{{*:scheduled_timestamp}i:1900000000;{*:first_timestamp}i:1000000000;{*:recurrence}r:2;}"}
+fetch	fetch	[15]
+fetch	fetch	[16]
+fetch	fetch	[17]
+fetch	fetch	[18]
+fetch	fetch	[99]
+fetch	row	{"hook":"hs_running","status":"in-progress","scheduled_date_gmt":"2030-03-17 17:46:40","args":"[]","schedule":"O:30:\"ActionScheduler_SimpleSchedule\":1:{{*:scheduled_timestamp}i:1900000000;}"}
+fetch	as_next_scheduled_action	["hs_running"]
+fetch	as_has_scheduled_action	["hs_running"]
+legacy	callback	["hs_l"]
+legacy	row	{"hook":"hs_l","status":"pending","scheduled_date_gmt":"2001-09-09 01:46:40","args":"[1]","schedule":"O:32:\"ActionScheduler_IntervalSchedule\":3:{{*:scheduled_timestamp}i:1000000000;{*:first_timestamp}i:1000000000;{*:recurrence}d:90.5;}"}
+legacy	row	{"hook":"hs_l","status":"pending","scheduled_date_gmt":"2001-09-09 01:46:40","args":"[2]","schedule":"O:32:\"ActionScheduler_IntervalSchedule\":3:{{*:scheduled_timestamp}i:1000000000;{*:first_timestamp}i:1000000000;{*:recurrence}s:3:\"600\";}"}
+legacy	row	{"hook":"hs_l","status":"pending","scheduled_date_gmt":"2001-09-09 01:46:40","args":"[3]","schedule":"O:32:\"ActionScheduler_IntervalSchedule\":3:{{*:scheduled_timestamp}i:1000000000;{*:first_timestamp}i:1000000000;{*:recurrence}N;}"}
+legacy	row	{"hook":"hs_l","status":"pending","scheduled_date_gmt":"2001-09-09 01:46:40","args":"[4]","schedule":"O:32:\"ActionScheduler_IntervalSchedule\":3:{{*:scheduled_timestamp}i:1000000000;{*:first_timestamp}i:1000000000;{*:recurrence}b:1;}"}
+legacy	row	{"hook":"hs_l","status":"pending","scheduled_date_gmt":"2001-09-09 01:46:40","args":"[5]","schedule":"O:32:\"ActionScheduler_IntervalSchedule\":3:{{*:scheduled_timestamp}i:1900000000;{*:first_timestamp}i:1000000000;{*:recurrence}i:3600;}"}
+legacy	row	{"hook":"hs_l","status":"pending","scheduled_date_gmt":"2001-09-09 01:46:40","args":"[6]","schedule":"O:28:\"ActionScheduler_CronSchedule\":3:{{*:scheduled_timestamp}i:1900000000;{*:first_timestamp}i:1000000000;{*:recurrence}O:14:\"CronExpression\":2:{{CronExpression:cronParts}a:5:{i:0;s:1:\"0\";i:1;s:1:\"3\";i:2;s:1:\"*\";i:3;s:1:\"*\";i:4;s:1:\"*\";}{CronExpression:fieldFactory}O:27:\"CronExpression_FieldFactory\":0:{}}}"}
+legacy	run	[]
+legacy	fetch	[7]
+legacy	fetch	[8]
+legacy	fetch	[9]
+legacy	fetch	[10]
+legacy	fetch	[11]
+legacy	fetch	[12]

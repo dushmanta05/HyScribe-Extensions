@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# action-scheduler's callbacks: a name and the function that runs it.
+action_scheduler_run_queue action_scheduler::run_queue::<crate::Commerce>

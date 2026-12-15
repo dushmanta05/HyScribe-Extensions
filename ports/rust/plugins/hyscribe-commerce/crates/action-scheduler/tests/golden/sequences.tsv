@@ -1,0 +1,1073 @@
+sequence	single
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20'hs-group'\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('hs-group')
+answer	1	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_single',\x20'pending',\x20'2030-03-17\x2017:46:40',\x20'2030-03-17\x2017:46:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000000;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000000;}',\x201,\x2010,\x20'[1,\x5c"a\x5c"]'\x20)
+answer	1	1
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	1
+call	as_schedule_single_action	1
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20''\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('')
+answer	1	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_single',\x20'pending',\x20'2030-03-17\x2017:47:40',\x20'2030-03-17\x2017:47:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000060;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000060;}',\x202,\x203,\x20'[]'\x20)
+answer	1	2
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	2
+call	as_schedule_single_action	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_other',\x20'pending',\x20'2030-03-17\x2017:48:40',\x20'2030-03-17\x2017:48:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000120;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000120;}',\x201,\x2010,\x20'[\x5c"x\x5c"]'\x20)
+answer	1	3
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	3
+call	as_schedule_single_action	3
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_single'\x20AND\x20a.status\x20IN\x20('in-progress')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_single'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+row	1
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d1
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	1	hs_single	pending	2030-03-17\x2017:46:40	2030-03-17\x2017:46:40	10	[1,"a"]	O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	1	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	hs-group
+call	as_next_scheduled_action	1900000000
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_single'\x20AND\x20a.args\x3d'[1,\x5c"a\x5c"]'\x20AND\x20a.status\x20IN\x20('in-progress')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_single'\x20AND\x20a.args\x3d'[1,\x5c"a\x5c"]'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+row	1
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d1
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	1	hs_single	pending	2030-03-17\x2017:46:40	2030-03-17\x2017:46:40	10	[1,"a"]	O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	1	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	hs-group
+call	as_next_scheduled_action	1900000000
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_single'\x20AND\x20a.args\x3d'[9]'\x20AND\x20a.status\x20IN\x20('in-progress',\x20'pending')\x20LIMIT\x200,\x201
+columns	action_id
+call	as_has_scheduled_action	false
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_other'\x20AND\x20a.status\x20IN\x20('in-progress',\x20'pending')\x20LIMIT\x200,\x201
+columns	action_id
+row	3
+call	as_has_scheduled_action	true
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_none'\x20AND\x20a.status\x20IN\x20('in-progress')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_none'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+call	as_next_scheduled_action	false
+table	actionscheduler_actions	action_id=1	hook=hs_single	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=2030-03-17\x2017:46:40	priority=10	args=[1,"a"]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=2	hook=hs_single	status=pending	scheduled_date_gmt=2030-03-17\x2017:47:40	scheduled_date_local=2030-03-17\x2017:47:40	priority=3	args=[]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000060;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000060;}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=3	hook=hs_other	status=pending	scheduled_date_gmt=2030-03-17\x2017:48:40	scheduled_date_local=2030-03-17\x2017:48:40	priority=10	args=["x"]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000120;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000120;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_groups	group_id=1	slug=hs-group
+table	actionscheduler_groups	group_id=2	slug=
+table	actionscheduler_logs	log_id=1	action_id=1	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=2	action_id=2	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=3	action_id=3	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+sequence	unique
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20'hs-u'\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('hs-u')
+answer	1	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aSELECT\x20'hs_unique',\x20'pending',\x20'2030-03-17\x2017:46:40',\x20'2030-03-17\x2017:46:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000000;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000000;}',\x201,\x2010,\x20'[\x5c"u\x5c"]'\x20FROM\x20(\x20SELECT\x201\x20)\x20AS\x20one\x0aWHERE\x20(\x20\x0aSELECT\x20action_id\x20FROM\x20wp_actionscheduler_actions\x0aWHERE\x20status\x20IN\x20(\x20'pending',\x20'in-progress'\x20)\x0aAND\x20hook\x20\x3d\x20'hs_unique'\x0aAND\x20`group_id`\x20\x3d\x201\x0aAND\x20args\x20\x3d\x20'[\x5c"u\x5c"]'\x0a\x20LIMIT\x201\x20)\x20IS\x20NULL
+answer	1	1
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	1
+call	as_schedule_single_action	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aSELECT\x20'hs_unique',\x20'pending',\x20'2030-03-17\x2017:46:40',\x20'2030-03-17\x2017:46:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000000;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000000;}',\x201,\x2010,\x20'[\x5c"u\x5c"]'\x20FROM\x20(\x20SELECT\x201\x20)\x20AS\x20one\x0aWHERE\x20(\x20\x0aSELECT\x20action_id\x20FROM\x20wp_actionscheduler_actions\x0aWHERE\x20status\x20IN\x20(\x20'pending',\x20'in-progress'\x20)\x0aAND\x20hook\x20\x3d\x20'hs_unique'\x0aAND\x20`group_id`\x20\x3d\x201\x0aAND\x20args\x20\x3d\x20'[\x5c"u\x5c"]'\x0a\x20LIMIT\x201\x20)\x20IS\x20NULL
+answer	0	0
+call	as_schedule_single_action	0
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20''\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('')
+answer	1	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aSELECT\x20'hs_unique_async',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:28:\x5c"ActionScheduler_NullSchedule\x5c":0:{}',\x202,\x2010,\x20'[]'\x20FROM\x20(\x20SELECT\x201\x20)\x20AS\x20one\x0aWHERE\x20(\x20\x0aSELECT\x20action_id\x20FROM\x20wp_actionscheduler_actions\x0aWHERE\x20status\x20IN\x20(\x20'pending',\x20'in-progress'\x20)\x0aAND\x20hook\x20\x3d\x20'hs_unique_async'\x0aAND\x20`group_id`\x20\x3d\x202\x0aAND\x20args\x20\x3d\x20'[]'\x0a\x20LIMIT\x201\x20)\x20IS\x20NULL
+answer	1	2
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	2
+call	as_enqueue_async_action	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aSELECT\x20'hs_unique_async',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:28:\x5c"ActionScheduler_NullSchedule\x5c":0:{}',\x202,\x2010,\x20'[]'\x20FROM\x20(\x20SELECT\x201\x20)\x20AS\x20one\x0aWHERE\x20(\x20\x0aSELECT\x20action_id\x20FROM\x20wp_actionscheduler_actions\x0aWHERE\x20status\x20IN\x20(\x20'pending',\x20'in-progress'\x20)\x0aAND\x20hook\x20\x3d\x20'hs_unique_async'\x0aAND\x20`group_id`\x20\x3d\x202\x0aAND\x20args\x20\x3d\x20'[]'\x0a\x20LIMIT\x201\x20)\x20IS\x20NULL
+answer	0	0
+call	as_enqueue_async_action	0
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_unique_async',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:28:\x5c"ActionScheduler_NullSchedule\x5c":0:{}',\x202,\x20255,\x20'[]'\x20)
+answer	1	3
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	3
+call	as_enqueue_async_action	3
+table	actionscheduler_actions	action_id=1	hook=hs_unique	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=2030-03-17\x2017:46:40	priority=10	args=["u"]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=2	hook=hs_unique_async	status=pending	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=10	args=[]	schedule=O:28:"ActionScheduler_NullSchedule":0:{}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=3	hook=hs_unique_async	status=pending	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=255	args=[]	schedule=O:28:"ActionScheduler_NullSchedule":0:{}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_groups	group_id=1	slug=hs-u
+table	actionscheduler_groups	group_id=2	slug=
+table	actionscheduler_logs	log_id=1	action_id=1	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=2	action_id=2	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=3	action_id=3	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+sequence	recurring
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20'hs-rec'\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('hs-rec')
+answer	1	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_rec',\x20'pending',\x20'2030-03-17\x2017:46:40',\x20'2030-03-17\x2017:46:40',\x20'O:32:\x5c"ActionScheduler_IntervalSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000000;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1900000000;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";i:3600;s:49:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0start_timestamp\x5c";i:1900000000;s:53:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0interval_in_seconds\x5c";i:3600;}',\x201,\x205,\x20'[\x5c"r\x5c"]'\x20)
+answer	1	1
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	1
+call	as_schedule_recurring_action	1
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20''\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('')
+answer	1	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_rec0',\x20'pending',\x20'2030-03-17\x2017:46:40',\x20'2030-03-17\x2017:46:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000000;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000000;}',\x202,\x2010,\x20'[]'\x20)
+answer	1	2
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	2
+call	as_schedule_recurring_action	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aSELECT\x20'hs_rec',\x20'pending',\x20'2030-03-17\x2017:46:40',\x20'2030-03-17\x2017:46:40',\x20'O:32:\x5c"ActionScheduler_IntervalSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000000;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1900000000;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";i:86400;s:49:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0start_timestamp\x5c";i:1900000000;s:53:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0interval_in_seconds\x5c";i:86400;}',\x201,\x2010,\x20'[\x5c"r\x5c"]'\x20FROM\x20(\x20SELECT\x201\x20)\x20AS\x20one\x0aWHERE\x20(\x20\x0aSELECT\x20action_id\x20FROM\x20wp_actionscheduler_actions\x0aWHERE\x20status\x20IN\x20(\x20'pending',\x20'in-progress'\x20)\x0aAND\x20hook\x20\x3d\x20'hs_rec'\x0aAND\x20`group_id`\x20\x3d\x201\x0aAND\x20args\x20\x3d\x20'[\x5c"r\x5c"]'\x0a\x20LIMIT\x201\x20)\x20IS\x20NULL
+answer	0	0
+call	as_schedule_recurring_action	0
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_rec'\x20AND\x20a.status\x20IN\x20('in-progress')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_rec'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+row	1
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d1
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	1	hs_rec	pending	2030-03-17\x2017:46:40	2030-03-17\x2017:46:40	5	["r"]	O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1900000000;s:13:"\x00*\x00recurrence";i:3600;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:1900000000;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";i:3600;}	1	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	hs-rec
+call	as_next_scheduled_action	1900000000
+table	actionscheduler_actions	action_id=1	hook=hs_rec	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=2030-03-17\x2017:46:40	priority=5	args=["r"]	schedule=O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1900000000;s:13:"\x00*\x00recurrence";i:3600;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:1900000000;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";i:3600;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=2	hook=hs_rec0	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=2030-03-17\x2017:46:40	priority=10	args=[]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_groups	group_id=1	slug=hs-rec
+table	actionscheduler_groups	group_id=2	slug=
+table	actionscheduler_logs	log_id=1	action_id=1	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=2	action_id=2	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+sequence	cron
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20'hs-cron'\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('hs-cron')
+answer	1	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_cron',\x20'pending',\x20'2030-03-18\x2003:00:00',\x20'2030-03-18\x2003:00:00',\x20'O:28:\x5c"ActionScheduler_CronSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900033200;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1899999960;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";O:14:\x5c"CronExpression\x5c":2:{s:25:\x5c"\x5c0CronExpression\x5c0cronParts\x5c";a:5:{i:0;s:1:\x5c"0\x5c";i:1;s:1:\x5c"3\x5c";i:2;s:1:\x5c"*\x5c";i:3;s:1:\x5c"*\x5c";i:4;s:1:\x5c"*\x5c";}s:28:\x5c"\x5c0CronExpression\x5c0fieldFactory\x5c";O:27:\x5c"CronExpression_FieldFactory\x5c":1:{s:35:\x5c"\x5c0CronExpression_FieldFactory\x5c0fields\x5c";a:5:{i:0;O:27:\x5c"CronExpression_MinutesField\x5c":0:{}i:1;O:25:\x5c"CronExpression_HoursField\x5c":0:{}i:2;O:30:\x5c"CronExpression_DayOfMonthField\x5c":0:{}i:3;O:25:\x5c"CronExpression_MonthField\x5c":0:{}i:4;O:29:\x5c"CronExpression_DayOfWeekField\x5c":0:{}}}}s:45:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0start_timestamp\x5c";i:1900033200;s:34:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0cron\x5c";r:4;}',\x201,\x2010,\x20'[]'\x20)
+answer	1	1
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	1
+call	as_schedule_cron_action	1
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20''\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('')
+answer	1	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_cron_daily',\x20'pending',\x20'2030-03-18\x2000:00:00',\x20'2030-03-18\x2000:00:00',\x20'O:28:\x5c"ActionScheduler_CronSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900022400;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1899999960;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";O:14:\x5c"CronExpression\x5c":2:{s:25:\x5c"\x5c0CronExpression\x5c0cronParts\x5c";a:5:{i:0;s:1:\x5c"0\x5c";i:1;s:1:\x5c"0\x5c";i:2;s:1:\x5c"*\x5c";i:3;s:1:\x5c"*\x5c";i:4;s:1:\x5c"*\x5c";}s:28:\x5c"\x5c0CronExpression\x5c0fieldFactory\x5c";O:27:\x5c"CronExpression_FieldFactory\x5c":1:{s:35:\x5c"\x5c0CronExpression_FieldFactory\x5c0fields\x5c";a:5:{i:0;O:27:\x5c"CronExpression_MinutesField\x5c":0:{}i:1;O:25:\x5c"CronExpression_HoursField\x5c":0:{}i:2;O:30:\x5c"CronExpression_DayOfMonthField\x5c":0:{}i:3;O:25:\x5c"CronExpression_MonthField\x5c":0:{}i:4;O:29:\x5c"CronExpression_DayOfWeekField\x5c":0:{}}}}s:45:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0start_timestamp\x5c";i:1900022400;s:34:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0cron\x5c";r:4;}',\x202,\x2010,\x20'[]'\x20)
+answer	1	2
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	2
+call	as_schedule_cron_action	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_cron_work',\x20'pending',\x20'2030-03-18\x2009:00:00',\x20'2030-03-18\x2009:00:00',\x20'O:28:\x5c"ActionScheduler_CronSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900054800;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1900000020;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";O:14:\x5c"CronExpression\x5c":2:{s:25:\x5c"\x5c0CronExpression\x5c0cronParts\x5c";a:5:{i:0;s:4:\x5c"*/15\x5c";i:1;s:4:\x5c"9-17\x5c";i:2;s:1:\x5c"*\x5c";i:3;s:1:\x5c"*\x5c";i:4;s:3:\x5c"1-5\x5c";}s:28:\x5c"\x5c0CronExpression\x5c0fieldFactory\x5c";O:27:\x5c"CronExpression_FieldFactory\x5c":1:{s:35:\x5c"\x5c0CronExpression_FieldFactory\x5c0fields\x5c";a:5:{i:0;O:27:\x5c"CronExpression_MinutesField\x5c":0:{}i:1;O:25:\x5c"CronExpression_HoursField\x5c":0:{}i:2;O:30:\x5c"CronExpression_DayOfMonthField\x5c":0:{}i:3;O:25:\x5c"CronExpression_MonthField\x5c":0:{}i:4;O:29:\x5c"CronExpression_DayOfWeekField\x5c":0:{}}}}s:45:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0start_timestamp\x5c";i:1900054800;s:34:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0cron\x5c";r:4;}',\x202,\x2010,\x20'[7]'\x20)
+answer	1	3
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	3
+call	as_schedule_cron_action	3
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_cron_year',\x20'pending',\x20'2031-01-01\x2000:00:00',\x20'2031-01-01\x2000:00:00',\x20'O:28:\x5c"ActionScheduler_CronSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1924992000;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1899999960;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";O:14:\x5c"CronExpression\x5c":2:{s:25:\x5c"\x5c0CronExpression\x5c0cronParts\x5c";a:6:{i:0;s:1:\x5c"0\x5c";i:1;s:1:\x5c"0\x5c";i:2;s:1:\x5c"1\x5c";i:3;s:7:\x5c"JAN,JUL\x5c";i:4;s:1:\x5c"*\x5c";i:5;s:4:\x5c"2031\x5c";}s:28:\x5c"\x5c0CronExpression\x5c0fieldFactory\x5c";O:27:\x5c"CronExpression_FieldFactory\x5c":1:{s:35:\x5c"\x5c0CronExpression_FieldFactory\x5c0fields\x5c";a:6:{i:0;O:27:\x5c"CronExpression_MinutesField\x5c":0:{}i:1;O:25:\x5c"CronExpression_HoursField\x5c":0:{}i:2;O:30:\x5c"CronExpression_DayOfMonthField\x5c":0:{}i:3;O:25:\x5c"CronExpression_MonthField\x5c":0:{}i:4;O:29:\x5c"CronExpression_DayOfWeekField\x5c":0:{}i:5;O:24:\x5c"CronExpression_YearField\x5c":0:{}}}}s:45:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0start_timestamp\x5c";i:1924992000;s:34:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0cron\x5c";r:4;}',\x202,\x2010,\x20'[]'\x20)
+answer	1	4
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(4,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	4
+call	as_schedule_cron_action	4
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_cron_empty',\x20'pending',\x20'2030-03-17\x2017:46:40',\x20'2030-03-17\x2017:46:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000000;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000000;}',\x202,\x2010,\x20'[]'\x20)
+answer	1	5
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(5,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	5
+call	as_schedule_cron_action	5
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_cron_work'\x20AND\x20a.status\x20IN\x20('in-progress')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_cron_work'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+row	3
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d3
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	3	hs_cron_work	pending	2030-03-18\x2009:00:00	2030-03-18\x2009:00:00	10	[7]	O:28:"ActionScheduler_CronSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1900054800;s:18:"\x00*\x00first_timestamp";i:1900000020;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:4:"*/15";i:1;s:4:"9-17";i:2;s:1:"*";i:3;s:1:"*";i:4;s:3:"1-5";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":1:{s:35:"\x00CronExpression_FieldFactory\x00fields";a:5:{i:0;O:27:"CronExpression_MinutesField":0:{}i:1;O:25:"CronExpression_HoursField":0:{}i:2;O:30:"CronExpression_DayOfMonthField":0:{}i:3;O:25:"CronExpression_MonthField":0:{}i:4;O:29:"CronExpression_DayOfWeekField":0:{}}}}s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1900054800;s:34:"\x00ActionScheduler_CronSchedule\x00cron";r:4;}	2	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	
+call	as_next_scheduled_action	1900054800
+table	actionscheduler_actions	action_id=1	hook=hs_cron	status=pending	scheduled_date_gmt=2030-03-18\x2003:00:00	scheduled_date_local=2030-03-18\x2003:00:00	priority=10	args=[]	schedule=O:28:"ActionScheduler_CronSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1900033200;s:18:"\x00*\x00first_timestamp";i:1899999960;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"3";i:2;s:1:"*";i:3;s:1:"*";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":1:{s:35:"\x00CronExpression_FieldFactory\x00fields";a:5:{i:0;O:27:"CronExpression_MinutesField":0:{}i:1;O:25:"CronExpression_HoursField":0:{}i:2;O:30:"CronExpression_DayOfMonthField":0:{}i:3;O:25:"CronExpression_MonthField":0:{}i:4;O:29:"CronExpression_DayOfWeekField":0:{}}}}s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1900033200;s:34:"\x00ActionScheduler_CronSchedule\x00cron";r:4;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=2	hook=hs_cron_daily	status=pending	scheduled_date_gmt=2030-03-18\x2000:00:00	scheduled_date_local=2030-03-18\x2000:00:00	priority=10	args=[]	schedule=O:28:"ActionScheduler_CronSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1900022400;s:18:"\x00*\x00first_timestamp";i:1899999960;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"0";i:2;s:1:"*";i:3;s:1:"*";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":1:{s:35:"\x00CronExpression_FieldFactory\x00fields";a:5:{i:0;O:27:"CronExpression_MinutesField":0:{}i:1;O:25:"CronExpression_HoursField":0:{}i:2;O:30:"CronExpression_DayOfMonthField":0:{}i:3;O:25:"CronExpression_MonthField":0:{}i:4;O:29:"CronExpression_DayOfWeekField":0:{}}}}s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1900022400;s:34:"\x00ActionScheduler_CronSchedule\x00cron";r:4;}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=3	hook=hs_cron_work	status=pending	scheduled_date_gmt=2030-03-18\x2009:00:00	scheduled_date_local=2030-03-18\x2009:00:00	priority=10	args=[7]	schedule=O:28:"ActionScheduler_CronSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1900054800;s:18:"\x00*\x00first_timestamp";i:1900000020;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:4:"*/15";i:1;s:4:"9-17";i:2;s:1:"*";i:3;s:1:"*";i:4;s:3:"1-5";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":1:{s:35:"\x00CronExpression_FieldFactory\x00fields";a:5:{i:0;O:27:"CronExpression_MinutesField":0:{}i:1;O:25:"CronExpression_HoursField":0:{}i:2;O:30:"CronExpression_DayOfMonthField":0:{}i:3;O:25:"CronExpression_MonthField":0:{}i:4;O:29:"CronExpression_DayOfWeekField":0:{}}}}s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1900054800;s:34:"\x00ActionScheduler_CronSchedule\x00cron";r:4;}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=4	hook=hs_cron_year	status=pending	scheduled_date_gmt=2031-01-01\x2000:00:00	scheduled_date_local=2031-01-01\x2000:00:00	priority=10	args=[]	schedule=O:28:"ActionScheduler_CronSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1924992000;s:18:"\x00*\x00first_timestamp";i:1899999960;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:6:{i:0;s:1:"0";i:1;s:1:"0";i:2;s:1:"1";i:3;s:7:"JAN,JUL";i:4;s:1:"*";i:5;s:4:"2031";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":1:{s:35:"\x00CronExpression_FieldFactory\x00fields";a:6:{i:0;O:27:"CronExpression_MinutesField":0:{}i:1;O:25:"CronExpression_HoursField":0:{}i:2;O:30:"CronExpression_DayOfMonthField":0:{}i:3;O:25:"CronExpression_MonthField":0:{}i:4;O:29:"CronExpression_DayOfWeekField":0:{}i:5;O:24:"CronExpression_YearField":0:{}}}}s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1924992000;s:34:"\x00ActionScheduler_CronSchedule\x00cron";r:4;}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=5	hook=hs_cron_empty	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=2030-03-17\x2017:46:40	priority=10	args=[]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_groups	group_id=1	slug=hs-cron
+table	actionscheduler_groups	group_id=2	slug=
+table	actionscheduler_logs	log_id=1	action_id=1	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=2	action_id=2	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=3	action_id=3	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=4	action_id=4	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=5	action_id=5	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+sequence	async
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20'hs-async'\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('hs-async')
+answer	1	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_async',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:28:\x5c"ActionScheduler_NullSchedule\x5c":0:{}',\x201,\x2010,\x20'[\x5c"\x5c\x5cu00e9\x5c\x5c/\x5c\x5c\x5c"quoted\x5c\x5c\x5c"\x5c",2.5,true,null,{\x5c"k\x5c":\x5c"v\x5c"},[1,[2]]]'\x20)
+answer	1	1
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	1
+call	as_enqueue_async_action	1
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20''\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('')
+answer	1	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`,\x20`extended_args`\x20)\x0aVALUES\x20(\x20'hs_async_long',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:28:\x5c"ActionScheduler_NullSchedule\x5c":0:{}',\x202,\x2010,\x20'8c831efa39400e307e1e2ba0b0e10a33',\x20'[\x5c"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\x5c"]'\x20)
+answer	1	2
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	2
+call	as_enqueue_async_action	2
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_async'\x20AND\x20a.status\x20IN\x20('in-progress')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_async'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+row	1
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d1
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	1	hs_async	pending	%now%	%now%	10	["\x5cu00e9\x5c/\x5c"quoted\x5c"",2.5,true,null,{"k":"v"},[1,[2]]]	O:28:"ActionScheduler_NullSchedule":0:{}	1	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	hs-async
+call	as_next_scheduled_action	true
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_async_long'\x20AND\x20a.args\x3d'8c831efa39400e307e1e2ba0b0e10a33'\x20AND\x20a.status\x20IN\x20('in-progress',\x20'pending')\x20LIMIT\x200,\x201
+columns	action_id
+row	2
+call	as_has_scheduled_action	true
+table	actionscheduler_actions	action_id=1	hook=hs_async	status=pending	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=10	args=["\x5cu00e9\x5c/\x5c"quoted\x5c"",2.5,true,null,{"k":"v"},[1,[2]]]	schedule=O:28:"ActionScheduler_NullSchedule":0:{}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=2	hook=hs_async_long	status=pending	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=10	args=8c831efa39400e307e1e2ba0b0e10a33	schedule=O:28:"ActionScheduler_NullSchedule":0:{}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+table	actionscheduler_groups	group_id=1	slug=hs-async
+table	actionscheduler_groups	group_id=2	slug=
+table	actionscheduler_logs	log_id=1	action_id=1	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=2	action_id=2	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+sequence	unschedule
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20'hs-u'\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('hs-u')
+answer	1	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_u',\x20'pending',\x20'2030-03-17\x2017:46:40',\x20'2030-03-17\x2017:46:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000000;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000000;}',\x201,\x2010,\x20'[1]'\x20)
+answer	1	1
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	1
+call	as_schedule_single_action	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_u',\x20'pending',\x20'2030-03-17\x2017:47:40',\x20'2030-03-17\x2017:47:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000060;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000060;}',\x201,\x2010,\x20'[2]'\x20)
+answer	1	2
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	2
+call	as_schedule_single_action	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_u',\x20'pending',\x20'2030-03-17\x2017:48:40',\x20'2030-03-17\x2017:48:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000120;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000120;}',\x201,\x2010,\x20'[1]'\x20)
+answer	1	3
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	3
+call	as_schedule_single_action	3
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_v',\x20'pending',\x20'2030-03-17\x2017:49:40',\x20'2030-03-17\x2017:49:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000180;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000180;}',\x201,\x2010,\x20'[]'\x20)
+answer	1	4
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(4,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	4
+call	as_schedule_single_action	4
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20'hs-w'\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('hs-w')
+answer	1	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_w',\x20'pending',\x20'2030-03-17\x2017:50:40',\x20'2030-03-17\x2017:50:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000240;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000240;}',\x202,\x2010,\x20'[]'\x20)
+answer	1	5
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(5,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	5
+call	as_schedule_single_action	5
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_w',\x20'pending',\x20'2030-03-17\x2017:51:40',\x20'2030-03-17\x2017:51:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000300;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000300;}',\x202,\x2010,\x20'[]'\x20)
+answer	1	6
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(6,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	6
+call	as_schedule_single_action	6
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_u'\x20AND\x20a.args\x3d'[1]'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+row	1
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'canceled'\x20WHERE\x20`action_id`\x20\x3d\x201
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20canceled',\x20'%now%',\x20'%now%')
+answer	1	7
+call	as_unschedule_action	1
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_u'\x20AND\x20a.args\x3d'[1]'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+row	3
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'canceled'\x20WHERE\x20`action_id`\x20\x3d\x203
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20canceled',\x20'%now%',\x20'%now%')
+answer	1	8
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_u'\x20AND\x20a.args\x3d'[1]'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+call	as_unschedule_all_actions	null
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_w'\x20AND\x20a.status\x20IN\x20('pending')\x20LIMIT\x200,\x201000
+columns	action_id
+row	5
+row	6
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20status\x20\x3d\x20'canceled'\x20WHERE\x20action_id\x20IN\x20(5,6)
+answer	2	0
+sql	INSERT\x20wp_actionscheduler_logs\x20(action_id,\x20message,\x20log_date_gmt,\x20log_date_local)\x20VALUES\x20(5,\x20'action\x20canceled',\x20'%now%',\x20'%now%'),(6,\x20'action\x20canceled',\x20'%now%',\x20'%now%')
+answer	2	9
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_w'\x20AND\x20a.status\x20IN\x20('pending')\x20LIMIT\x200,\x201000
+columns	action_id
+call	as_unschedule_all_actions	null
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20g.group_id\x3da.group_id\x20WHERE\x201\x3d1\x20AND\x20g.slug\x3d'hs-u'\x20AND\x20a.status\x20IN\x20('pending')\x20LIMIT\x200,\x201000
+columns	action_id
+row	2
+row	4
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20status\x20\x3d\x20'canceled'\x20WHERE\x20action_id\x20IN\x20(2,4)
+answer	2	0
+sql	INSERT\x20wp_actionscheduler_logs\x20(action_id,\x20message,\x20log_date_gmt,\x20log_date_local)\x20VALUES\x20(2,\x20'action\x20canceled',\x20'%now%',\x20'%now%'),(4,\x20'action\x20canceled',\x20'%now%',\x20'%now%')
+answer	2	11
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20g.group_id\x3da.group_id\x20WHERE\x201\x3d1\x20AND\x20g.slug\x3d'hs-u'\x20AND\x20a.status\x20IN\x20('pending')\x20LIMIT\x200,\x201000
+columns	action_id
+call	as_unschedule_all_actions	null
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_none'\x20AND\x20a.args\x3d'[]'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+call	as_unschedule_action	null
+table	actionscheduler_actions	action_id=1	hook=hs_u	status=canceled	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=2030-03-17\x2017:46:40	priority=10	args=[1]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=2	hook=hs_u	status=canceled	scheduled_date_gmt=2030-03-17\x2017:47:40	scheduled_date_local=2030-03-17\x2017:47:40	priority=10	args=[2]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000060;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000060;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=3	hook=hs_u	status=canceled	scheduled_date_gmt=2030-03-17\x2017:48:40	scheduled_date_local=2030-03-17\x2017:48:40	priority=10	args=[1]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000120;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000120;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=4	hook=hs_v	status=canceled	scheduled_date_gmt=2030-03-17\x2017:49:40	scheduled_date_local=2030-03-17\x2017:49:40	priority=10	args=[]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000180;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000180;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=5	hook=hs_w	status=canceled	scheduled_date_gmt=2030-03-17\x2017:50:40	scheduled_date_local=2030-03-17\x2017:50:40	priority=10	args=[]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000240;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000240;}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=6	hook=hs_w	status=canceled	scheduled_date_gmt=2030-03-17\x2017:51:40	scheduled_date_local=2030-03-17\x2017:51:40	priority=10	args=[]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000300;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000300;}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_groups	group_id=1	slug=hs-u
+table	actionscheduler_groups	group_id=2	slug=hs-w
+table	actionscheduler_logs	log_id=1	action_id=1	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=2	action_id=2	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=3	action_id=3	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=4	action_id=4	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=5	action_id=5	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=6	action_id=6	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=7	action_id=1	message=action\x20canceled	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=8	action_id=3	message=action\x20canceled	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=9	action_id=5	message=action\x20canceled	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=10	action_id=6	message=action\x20canceled	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=11	action_id=2	message=action\x20canceled	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=12	action_id=4	message=action\x20canceled	log_date_gmt=%now%	log_date_local=%now%
+sequence	query
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20'hs-q'\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('hs-q')
+answer	1	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_q',\x20'pending',\x20'2030-03-17\x2017:46:40',\x20'2030-03-17\x2017:46:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000000;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000000;}',\x201,\x2010,\x20'[1]'\x20)
+answer	1	1
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	1
+call	as_schedule_single_action	1
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20'hs-q2'\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('hs-q2')
+answer	1	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_q',\x20'pending',\x20'2030-03-17\x2017:48:20',\x20'2030-03-17\x2017:48:20',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000100;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000100;}',\x202,\x2010,\x20'[2]'\x20)
+answer	1	2
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	2
+call	as_schedule_single_action	2
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20''\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('')
+answer	1	3
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_q2',\x20'pending',\x20'2030-03-17\x2017:50:00',\x20'2030-03-17\x2017:50:00',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000200;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000200;}',\x203,\x2010,\x20'[]'\x20)
+answer	1	3
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	3
+call	as_schedule_single_action	3
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_q'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x205
+columns	action_id
+row	1
+row	2
+call	as_get_scheduled_actions	["1","2"]
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20g.group_id\x3da.group_id\x20WHERE\x201\x3d1\x20AND\x20g.slug\x3d'hs-q2'\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x205
+columns	action_id
+row	2
+call	as_get_scheduled_actions	["2"]
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.scheduled_date_gmt\x20>\x20'2030-03-17\x2017:47:30'\x20ORDER\x20BY\x20a.hook\x20DESC\x20LIMIT\x201,\x202
+columns	action_id
+row	2
+call	as_get_scheduled_actions	["2"]
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.status\x20IN\x20('pending',\x20'complete')\x20AND\x20a.claim_id\x20\x3d\x200\x20ORDER\x20BY\x20a.action_id\x20ASC
+columns	action_id
+row	1
+row	2
+row	3
+call	as_get_scheduled_actions	["1","2","3"]
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20(a.hook\x20LIKE\x20'%hs_q2%'\x20OR\x20(a.extended_args\x20IS\x20NULL\x20AND\x20a.args\x20LIKE\x20'%hs_q2%')\x20OR\x20a.extended_args\x20LIKE\x20'%hs_q2%')\x20LIMIT\x200,\x205
+columns	action_id
+row	3
+call	as_get_scheduled_actions	["3"]
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20(a.hook\x20LIKE\x20'%2%'\x20OR\x20(a.extended_args\x20IS\x20NULL\x20AND\x20a.args\x20LIKE\x20'%2%')\x20OR\x20a.extended_args\x20LIKE\x20'%2%'\x20OR\x20a.action_id\x20\x3d\x202\x20OR\x20a.claim_id\x20\x3d\x202)\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x205
+columns	action_id
+row	2
+row	3
+call	as_get_scheduled_actions	["2","3"]
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20g.group_id\x3da.group_id\x20WHERE\x201\x3d1\x20AND\x20a.args\x3d'[1]'\x20ORDER\x20BY\x20g.slug\x20ASC\x20LIMIT\x200,\x205
+columns	action_id
+row	1
+call	as_get_scheduled_actions	["1"]
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.last_attempt_gmt\x20\x3d\x20'2030-03-17\x2017:46:40'\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x205
+columns	action_id
+call	as_get_scheduled_actions	[]
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.claim_id\x20\x3d\x205\x20ORDER\x20BY\x20a.last_attempt_gmt\x20ASC\x20LIMIT\x200,\x205
+columns	action_id
+call	as_get_scheduled_actions	[]
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.claim_id\x20!\x3d\x200\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x205
+columns	action_id
+call	as_get_scheduled_actions	[]
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1
+columns	action_id
+row	1
+row	2
+row	3
+call	as_get_scheduled_actions	["1","2","3"]
+table	actionscheduler_actions	action_id=1	hook=hs_q	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=2030-03-17\x2017:46:40	priority=10	args=[1]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=2	hook=hs_q	status=pending	scheduled_date_gmt=2030-03-17\x2017:48:20	scheduled_date_local=2030-03-17\x2017:48:20	priority=10	args=[2]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000100;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000100;}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=3	hook=hs_q2	status=pending	scheduled_date_gmt=2030-03-17\x2017:50:00	scheduled_date_local=2030-03-17\x2017:50:00	priority=10	args=[]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000200;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000200;}	group_id=3	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_groups	group_id=1	slug=hs-q
+table	actionscheduler_groups	group_id=2	slug=hs-q2
+table	actionscheduler_groups	group_id=3	slug=
+table	actionscheduler_logs	log_id=1	action_id=1	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=2	action_id=2	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=3	action_id=3	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+sequence	run
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20''\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('')
+answer	1	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_run',\x20'pending',\x20'2001-09-09\x2001:46:40',\x20'2001-09-09\x2001:46:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1000000000;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1000000000;}',\x201,\x2010,\x20'[1]'\x20)
+answer	1	1
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	1
+call	as_schedule_single_action	1
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20'hs-run'\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('hs-run')
+answer	1	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_run_rec',\x20'pending',\x20'2001-09-09\x2001:46:40',\x20'2001-09-09\x2001:46:40',\x20'O:32:\x5c"ActionScheduler_IntervalSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1000000000;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1000000000;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";i:3600;s:49:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0start_timestamp\x5c";i:1000000000;s:53:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0interval_in_seconds\x5c";i:3600;}',\x202,\x2010,\x20'[]'\x20)
+answer	1	2
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	2
+call	as_schedule_recurring_action	2
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_run_cron',\x20'pending',\x20'2001-09-09\x2002:00:00',\x20'2001-09-09\x2002:00:00',\x20'O:28:\x5c"ActionScheduler_CronSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1000000800;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:999999960;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";O:14:\x5c"CronExpression\x5c":2:{s:25:\x5c"\x5c0CronExpression\x5c0cronParts\x5c";a:5:{i:0;s:1:\x5c"0\x5c";i:1;s:1:\x5c"*\x5c";i:2;s:1:\x5c"*\x5c";i:3;s:1:\x5c"*\x5c";i:4;s:1:\x5c"*\x5c";}s:28:\x5c"\x5c0CronExpression\x5c0fieldFactory\x5c";O:27:\x5c"CronExpression_FieldFactory\x5c":1:{s:35:\x5c"\x5c0CronExpression_FieldFactory\x5c0fields\x5c";a:5:{i:0;O:27:\x5c"CronExpression_MinutesField\x5c":0:{}i:1;O:25:\x5c"CronExpression_HoursField\x5c":0:{}i:2;O:30:\x5c"CronExpression_DayOfMonthField\x5c":0:{}i:3;O:25:\x5c"CronExpression_MonthField\x5c":0:{}i:4;O:29:\x5c"CronExpression_DayOfWeekField\x5c":0:{}}}}s:45:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0start_timestamp\x5c";i:1000000800;s:34:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0cron\x5c";r:4;}',\x201,\x2010,\x20'[]'\x20)
+answer	1	3
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	3
+call	as_schedule_cron_action	3
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_run',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:28:\x5c"ActionScheduler_NullSchedule\x5c":0:{}',\x201,\x205,\x20'[2]'\x20)
+answer	1	4
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(4,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	4
+call	as_enqueue_async_action	4
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_run',\x20'pending',\x20'2030-03-17\x2017:46:40',\x20'2030-03-17\x2017:46:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000000;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1900000000;}',\x201,\x2010,\x20'[3]'\x20)
+answer	1	5
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(5,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	5
+call	as_schedule_single_action	5
+sql	INSERT\x20INTO\x20`wp_actionscheduler_claims`\x20(`date_created_gmt`)\x20VALUES\x20('%now%')
+answer	1	1
+sql	UPDATE\x20wp_actionscheduler_actions\x20t1\x20JOIN\x20(\x20SELECT\x20action_id\x20from\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x200\x20AND\x20scheduled_date_gmt\x20<\x3d\x20'%now%'\x20AND\x20status\x3d'pending'\x20ORDER\x20BY\x20priority\x20ASC,\x20attempts\x20ASC,\x20scheduled_date_gmt\x20ASC,\x20action_id\x20ASC\x20LIMIT\x2025\x20)\x20t2\x20ON\x20t1.action_id\x20\x3d\x20t2.action_id\x20SET\x20t1.claim_id\x3d1,\x20t1.last_attempt_gmt\x3d'%now%',\x20t1.last_attempt_local\x3d'%now%'
+answer	4	0
+sql	SELECT\x20action_id,\x20scheduled_date_gmt\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x201\x20ORDER\x20BY\x20priority\x20ASC,\x20attempts\x20ASC,\x20scheduled_date_gmt\x20ASC,\x20action_id\x20ASC
+columns	action_id	scheduled_date_gmt
+row	4	%now%
+row	1	2001-09-09\x2001:46:40
+row	2	2001-09-09\x2001:46:40
+row	3	2001-09-09\x2002:00:00
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d4
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d4
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(4,\x20'action\x20started\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	6
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d4
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	4	hs_run	pending	%now%	%now%	5	[2]	O:28:"ActionScheduler_NullSchedule":0:{}	1	0	%now%	%now%	1	%null%	
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x204
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(4,\x20'action\x20complete\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	7
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x204
+answer	1	0
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d1
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d1
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20started\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	8
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d1
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	1	hs_run	pending	2001-09-09\x2001:46:40	2001-09-09\x2001:46:40	10	[1]	O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1000000000;}	1	0	%now%	%now%	1	%null%	
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x201
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20complete\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	9
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x201
+answer	1	0
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d2
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d2
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20started\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	10
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d2
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	2	hs_run_rec	pending	2001-09-09\x2001:46:40	2001-09-09\x2001:46:40	10	[]	O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";i:3600;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:1000000000;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";i:3600;}	2	0	%now%	%now%	1	%null%	hs-run
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x202
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20complete\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	11
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x202
+answer	1	0
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d2
+columns	status
+row	complete
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_run_rec',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:32:\x5c"ActionScheduler_IntervalSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:%now%;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1000000000;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";i:3600;s:49:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0start_timestamp\x5c";i:%now%;s:53:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0interval_in_seconds\x5c";i:3600;}',\x202,\x2010,\x20'[]'\x20)
+answer	1	6
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(6,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	12
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d3
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d3
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20started\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	13
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d3
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	3	hs_run_cron	pending	2001-09-09\x2002:00:00	2001-09-09\x2002:00:00	10	[]	O:28:"ActionScheduler_CronSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1000000800;s:18:"\x00*\x00first_timestamp";i:999999960;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"*";i:2;s:1:"*";i:3;s:1:"*";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":1:{s:35:"\x00CronExpression_FieldFactory\x00fields";a:5:{i:0;O:27:"CronExpression_MinutesField":0:{}i:1;O:25:"CronExpression_HoursField":0:{}i:2;O:30:"CronExpression_DayOfMonthField":0:{}i:3;O:25:"CronExpression_MonthField":0:{}i:4;O:29:"CronExpression_DayOfWeekField":0:{}}}}s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1000000800;s:34:"\x00ActionScheduler_CronSchedule\x00cron";r:4;}	1	0	%now%	%now%	1	%null%	
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x203
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20complete\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	14
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x203
+answer	1	0
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d3
+columns	status
+row	complete
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_run_cron',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:28:\x5c"ActionScheduler_CronSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:%now%;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:999999960;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";O:14:\x5c"CronExpression\x5c":2:{s:25:\x5c"\x5c0CronExpression\x5c0cronParts\x5c";a:5:{i:0;s:1:\x5c"0\x5c";i:1;s:1:\x5c"*\x5c";i:2;s:1:\x5c"*\x5c";i:3;s:1:\x5c"*\x5c";i:4;s:1:\x5c"*\x5c";}s:28:\x5c"\x5c0CronExpression\x5c0fieldFactory\x5c";O:27:\x5c"CronExpression_FieldFactory\x5c":1:{s:35:\x5c"\x5c0CronExpression_FieldFactory\x5c0fields\x5c";a:5:{i:0;O:27:\x5c"CronExpression_MinutesField\x5c":0:{}i:1;O:25:\x5c"CronExpression_HoursField\x5c":0:{}i:2;O:30:\x5c"CronExpression_DayOfMonthField\x5c":0:{}i:3;O:25:\x5c"CronExpression_MonthField\x5c":0:{}i:4;O:29:\x5c"CronExpression_DayOfWeekField\x5c":0:{}}}}s:45:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0start_timestamp\x5c";i:%now%;s:34:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0cron\x5c";r:4;}',\x201,\x2010,\x20'[]'\x20)
+answer	1	7
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(7,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	15
+sql	SELECT\x20action_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x201\x20AND\x20status\x20\x3d\x20'pending'
+columns	action_id
+sql	DELETE\x20FROM\x20`wp_actionscheduler_claims`\x20WHERE\x20`claim_id`\x20\x3d\x201
+answer	1	0
+call	run	4
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_run_rec'\x20AND\x20a.status\x20IN\x20('in-progress')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_run_rec'\x20AND\x20a.status\x20IN\x20('pending')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+row	6
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d6
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	6	hs_run_rec	pending	%now%	%now%	10	[]	O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";i:3600;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:%now%;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";i:3600;}	2	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	hs-run
+call	as_next_scheduled_action	%now%
+sql	INSERT\x20INTO\x20`wp_actionscheduler_claims`\x20(`date_created_gmt`)\x20VALUES\x20('%now%')
+answer	1	2
+sql	UPDATE\x20wp_actionscheduler_actions\x20t1\x20JOIN\x20(\x20SELECT\x20action_id\x20from\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x200\x20AND\x20scheduled_date_gmt\x20<\x3d\x20'%now%'\x20AND\x20status\x3d'pending'\x20ORDER\x20BY\x20priority\x20ASC,\x20attempts\x20ASC,\x20scheduled_date_gmt\x20ASC,\x20action_id\x20ASC\x20LIMIT\x2025\x20)\x20t2\x20ON\x20t1.action_id\x20\x3d\x20t2.action_id\x20SET\x20t1.claim_id\x3d2,\x20t1.last_attempt_gmt\x3d'%now%',\x20t1.last_attempt_local\x3d'%now%'
+answer	0	0
+sql	SELECT\x20action_id,\x20scheduled_date_gmt\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x202\x20ORDER\x20BY\x20priority\x20ASC,\x20attempts\x20ASC,\x20scheduled_date_gmt\x20ASC,\x20action_id\x20ASC
+columns	action_id	scheduled_date_gmt
+sql	SELECT\x20action_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x202\x20AND\x20status\x20\x3d\x20'pending'
+columns	action_id
+sql	DELETE\x20FROM\x20`wp_actionscheduler_claims`\x20WHERE\x20`claim_id`\x20\x3d\x202
+answer	1	0
+call	run	0
+table	actionscheduler_actions	action_id=1	hook=hs_run	status=complete	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=2001-09-09\x2001:46:40	priority=10	args=[1]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1000000000;}	group_id=1	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=2	hook=hs_run_rec	status=complete	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=2001-09-09\x2001:46:40	priority=10	args=[]	schedule=O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";i:3600;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:1000000000;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";i:3600;}	group_id=2	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=3	hook=hs_run_cron	status=complete	scheduled_date_gmt=2001-09-09\x2002:00:00	scheduled_date_local=2001-09-09\x2002:00:00	priority=10	args=[]	schedule=O:28:"ActionScheduler_CronSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1000000800;s:18:"\x00*\x00first_timestamp";i:999999960;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"*";i:2;s:1:"*";i:3;s:1:"*";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":1:{s:35:"\x00CronExpression_FieldFactory\x00fields";a:5:{i:0;O:27:"CronExpression_MinutesField":0:{}i:1;O:25:"CronExpression_HoursField":0:{}i:2;O:30:"CronExpression_DayOfMonthField":0:{}i:3;O:25:"CronExpression_MonthField":0:{}i:4;O:29:"CronExpression_DayOfWeekField":0:{}}}}s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1000000800;s:34:"\x00ActionScheduler_CronSchedule\x00cron";r:4;}	group_id=1	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=4	hook=hs_run	status=complete	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=5	args=[2]	schedule=O:28:"ActionScheduler_NullSchedule":0:{}	group_id=1	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=5	hook=hs_run	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=2030-03-17\x2017:46:40	priority=10	args=[3]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=6	hook=hs_run_rec	status=pending	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=10	args=[]	schedule=O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";i:3600;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:%now%;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";i:3600;}	group_id=2	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=7	hook=hs_run_cron	status=pending	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=10	args=[]	schedule=O:28:"ActionScheduler_CronSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:18:"\x00*\x00first_timestamp";i:999999960;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"*";i:2;s:1:"*";i:3;s:1:"*";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":1:{s:35:"\x00CronExpression_FieldFactory\x00fields";a:5:{i:0;O:27:"CronExpression_MinutesField":0:{}i:1;O:25:"CronExpression_HoursField":0:{}i:2;O:30:"CronExpression_DayOfMonthField":0:{}i:3;O:25:"CronExpression_MonthField":0:{}i:4;O:29:"CronExpression_DayOfWeekField":0:{}}}}s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:%now%;s:34:"\x00ActionScheduler_CronSchedule\x00cron";r:4;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_groups	group_id=1	slug=
+table	actionscheduler_groups	group_id=2	slug=hs-run
+table	actionscheduler_logs	log_id=1	action_id=1	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=2	action_id=2	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=3	action_id=3	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=4	action_id=4	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=5	action_id=5	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=6	action_id=4	message=action\x20started\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=7	action_id=4	message=action\x20complete\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=8	action_id=1	message=action\x20started\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=9	action_id=1	message=action\x20complete\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=10	action_id=2	message=action\x20started\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=11	action_id=2	message=action\x20complete\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=12	action_id=6	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=13	action_id=3	message=action\x20started\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=14	action_id=3	message=action\x20complete\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=15	action_id=7	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+sequence	runmore
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20''\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('')
+answer	1	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_bad_cron',\x20'pending',\x20'2001-09-09\x2001:46:40',\x20'2001-09-09\x2001:46:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1000000000;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1000000000;}',\x201,\x2010,\x20'[]'\x20)
+answer	1	1
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	1
+call	as_schedule_single_action	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'action_scheduler_clear_deleted_action_logs_hook',\x20'pending',\x20'2001-09-09\x2001:46:40',\x20'2001-09-09\x2001:46:40',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1000000000;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:1000000000;}',\x201,\x2010,\x20'[1,100,1,1]'\x20)
+answer	1	4
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(4,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	2
+call	as_schedule_single_action	4
+sql	INSERT\x20INTO\x20`wp_actionscheduler_claims`\x20(`date_created_gmt`)\x20VALUES\x20('%now%')
+answer	1	1
+sql	UPDATE\x20wp_actionscheduler_actions\x20t1\x20JOIN\x20(\x20SELECT\x20action_id\x20from\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x200\x20AND\x20scheduled_date_gmt\x20<\x3d\x20'%now%'\x20AND\x20status\x3d'pending'\x20ORDER\x20BY\x20priority\x20ASC,\x20attempts\x20ASC,\x20scheduled_date_gmt\x20ASC,\x20action_id\x20ASC\x20LIMIT\x2025\x20)\x20t2\x20ON\x20t1.action_id\x20\x3d\x20t2.action_id\x20SET\x20t1.claim_id\x3d1,\x20t1.last_attempt_gmt\x3d'%now%',\x20t1.last_attempt_local\x3d'%now%'
+answer	4	0
+sql	SELECT\x20action_id,\x20scheduled_date_gmt\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x201\x20ORDER\x20BY\x20priority\x20ASC,\x20attempts\x20ASC,\x20scheduled_date_gmt\x20ASC,\x20action_id\x20ASC
+columns	action_id	scheduled_date_gmt
+row	1	2001-09-09\x2001:46:40
+row	2	2001-09-09\x2001:46:40
+row	3	2001-09-09\x2001:46:40
+row	4	2001-09-09\x2001:46:40
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d1
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d1
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20started',\x20'%now%',\x20'%now%')
+answer	1	3
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d1
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	1	hs_bad_cron	pending	2001-09-09\x2001:46:40	2001-09-09\x2001:46:40	10	[]	O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1000000000;}	1	0	%now%	%now%	1	%null%	
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x201
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20complete',\x20'%now%',\x20'%now%')
+answer	1	4
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x201
+answer	1	0
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d2
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d2
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20started',\x20'%now%',\x20'%now%')
+answer	1	5
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d2
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	2	hs_bad_cron	pending	2001-09-09\x2001:46:40	0000-00-00\x2000:00:00	10	[]	O:28:"ActionScheduler_CronSchedule":2:{s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1000000000;s:34:"\x00ActionScheduler_CronSchedule\x00cron";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"0";i:2;s:2:"30";i:3;s:1:"2";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":0:{}}}	0	0	%now%	%now%	1	%null%	%null%
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x202
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20complete',\x20'%now%',\x20'%now%')
+answer	1	6
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x202
+answer	1	0
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d2
+columns	status
+row	complete
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'There\x20was\x20a\x20failure\x20scheduling\x20the\x20next\x20instance\x20of\x20this\x20action:\x20Impossible\x20CRON\x20expression',\x20'%now%',\x20'%now%')
+answer	1	7
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d3
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d3
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20started',\x20'%now%',\x20'%now%')
+answer	1	8
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d3
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	3	hs_corrupt	pending	2001-09-09\x2001:46:40	0000-00-00\x2000:00:00	10	[]	not\x20serialized	0	0	%now%	%now%	1	%null%	%null%
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[3]\x20has\x20an\x20invalid\x20schedule:\x20false',\x20'%now%',\x20'%now%')
+answer	1	9
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d3
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	3	hs_corrupt	pending	2001-09-09\x2001:46:40	0000-00-00\x2000:00:00	10	[]	not\x20serialized	0	0	%now%	%now%	1	%null%	%null%
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[3]\x20has\x20an\x20invalid\x20schedule:\x20false',\x20'%now%',\x20'%now%')
+answer	1	10
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'canceled'\x20WHERE\x20`action_id`\x20\x3d\x203
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20canceled',\x20'%now%',\x20'%now%')
+answer	1	11
+sql	SELECT\x20MAX(log_id)\x20FROM\x20wp_actionscheduler_logs\x20WHERE\x20action_id\x20\x3d\x203
+columns	MAX(log_id)
+row	11
+sql	DELETE\x20FROM\x20wp_actionscheduler_logs\x20WHERE\x20action_id\x20\x3d\x203\x20AND\x20log_id\x20<\x2012\x20LIMIT\x204000
+answer	4	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'This\x20action\x20data\x20appears\x20to\x20be\x20corrupt.\x20We\x20are\x20cancelling\x20it\x20to\x20allow\x20recurring\x20actions\x20to\x20be\x20re-created\x20by\x20extensions.',\x20'%now%',\x20'%now%')
+answer	1	12
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d4
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d4
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(4,\x20'action\x20started',\x20'%now%',\x20'%now%')
+answer	1	13
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d4
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	4	action_scheduler_clear_deleted_action_logs_hook	pending	2001-09-09\x2001:46:40	2001-09-09\x2001:46:40	10	[1,100,1,1]	O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1000000000;}	1	0	%now%	%now%	1	%null%	
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x204
+answer	1	0
+sql	DELETE\x20FROM\x20wp_actionscheduler_logs\x20WHERE\x20action_id\x20\x3d\x201\x20AND\x20log_id\x20<\x20100\x20LIMIT\x201
+answer	1	0
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'action_scheduler_clear_deleted_action_logs_hook',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:30:\x5c"ActionScheduler_SimpleSchedule\x5c":2:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:%now%;s:41:\x5c"\x5c0ActionScheduler_SimpleSchedule\x5c0timestamp\x5c";i:%now%;}',\x201,\x2020,\x20'[1,100,2,1]'\x20)
+answer	1	5
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(5,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	14
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(4,\x20'action\x20complete',\x20'%now%',\x20'%now%')
+answer	1	15
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x204
+answer	1	0
+sql	SELECT\x20action_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x201\x20AND\x20status\x20\x3d\x20'pending'
+columns	action_id
+sql	DELETE\x20FROM\x20`wp_actionscheduler_claims`\x20WHERE\x20`claim_id`\x20\x3d\x201
+answer	1	0
+call	run	4
+table	actionscheduler_actions	action_id=1	hook=hs_bad_cron	status=complete	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=2001-09-09\x2001:46:40	priority=10	args=[]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1000000000;}	group_id=1	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=2	hook=hs_bad_cron	status=complete	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=O:28:"ActionScheduler_CronSchedule":2:{s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1000000000;s:34:"\x00ActionScheduler_CronSchedule\x00cron";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"0";i:2;s:2:"30";i:3;s:1:"2";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":0:{}}}	group_id=0	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=3	hook=hs_corrupt	status=canceled	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=not\x20serialized	group_id=0	attempts=0	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=4	hook=action_scheduler_clear_deleted_action_logs_hook	status=complete	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=2001-09-09\x2001:46:40	priority=10	args=[1,100,1,1]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1000000000;}	group_id=1	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=5	hook=action_scheduler_clear_deleted_action_logs_hook	status=pending	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=20	args=[1,100,2,1]	schedule=O:30:"ActionScheduler_SimpleSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:%now%;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_groups	group_id=1	slug=
+table	actionscheduler_logs	log_id=2	action_id=4	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=3	action_id=1	message=action\x20started	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=4	action_id=1	message=action\x20complete	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=5	action_id=2	message=action\x20started	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=6	action_id=2	message=action\x20complete	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=7	action_id=2	message=There\x20was\x20a\x20failure\x20scheduling\x20the\x20next\x20instance\x20of\x20this\x20action:\x20Impossible\x20CRON\x20expression	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=12	action_id=3	message=This\x20action\x20data\x20appears\x20to\x20be\x20corrupt.\x20We\x20are\x20cancelling\x20it\x20to\x20allow\x20recurring\x20actions\x20to\x20be\x20re-created\x20by\x20extensions.	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=13	action_id=4	message=action\x20started	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=14	action_id=5	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=15	action_id=4	message=action\x20complete	log_date_gmt=%now%	log_date_local=%now%
+sequence	fetch
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d1
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	1	hs_legacy	pending	2030-03-17\x2017:46:40	0000-00-00\x2000:00:00	10	[1]	O:30:"ActionScheduler_SimpleSchedule":1:{s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+call	fetch	["ActionScheduler_Action","hs_legacy",[1],"",10,"ActionScheduler_SimpleSchedule",1900000000,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d2
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	2	hs_legacy_interval	pending	2030-03-17\x2017:46:40	0000-00-00\x2000:00:00	10	[]	O:32:"ActionScheduler_IntervalSchedule":2:{s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:1900000000;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";s:3:"600";}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+call	fetch	["ActionScheduler_Action","hs_legacy_interval",[],"",10,"ActionScheduler_IntervalSchedule",1900000000,"600",1900000000]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d3
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	3	hs_legacy_cron	pending	2030-03-17\x2017:46:40	0000-00-00\x2000:00:00	10	[]	O:28:"ActionScheduler_CronSchedule":2:{s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1900000000;s:34:"\x00ActionScheduler_CronSchedule\x00cron";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"3";i:2;s:1:"*";i:3;s:1:"*";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":0:{}}}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+call	fetch	["ActionScheduler_Action","hs_legacy_cron",[],"",10,"ActionScheduler_CronSchedule",1900000000,"0\x203\x20*\x20*\x20*",1900000000]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d4
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	4	hs_canceled	canceled	2030-03-17\x2017:46:40	0000-00-00\x2000:00:00	10	[]	O:32:"ActionScheduler_CanceledSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+call	fetch	["ActionScheduler_CanceledAction","hs_canceled",[],"",10,"ActionScheduler_CanceledSchedule",1900000000,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d5
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	5	hs_garbage	pending	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	10	[]	not\x20serialized	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(5,\x20'There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[5]\x20has\x20an\x20invalid\x20schedule:\x20false',\x20'%now%',\x20'%now%')
+answer	1	1
+call	fetch	["ActionScheduler_NullAction","",[],"",10,"ActionScheduler_NullSchedule",null,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d6
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	6	hs_garbage_canceled	canceled	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	10	[]	not\x20serialized	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+call	fetch	["ActionScheduler_CanceledAction","hs_garbage_canceled",[],"",10,"ActionScheduler_NullSchedule",null,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d7
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	7	hs_stdclass	pending	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	10	[]	O:8:"stdClass":0:{}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(7,\x20'There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[7]\x20has\x20an\x20invalid\x20schedule:\x20false',\x20'%now%',\x20'%now%')
+answer	1	2
+call	fetch	["ActionScheduler_NullAction","",[],"",10,"ActionScheduler_NullSchedule",null,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d8
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	8	hs_bad_json	pending	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	10	nope	O:28:"ActionScheduler_NullSchedule":0:{}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(8,\x20'There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[8]\x20has\x20invalid\x20arguments.\x20It\x20cannot\x20be\x20JSON\x20decoded\x20to\x20an\x20array.\x20$args\x20\x3d\x20array\x20(\x5cn)',\x20'%now%',\x20'%now%')
+answer	1	3
+call	fetch	["ActionScheduler_NullAction","",[],"",10,"ActionScheduler_NullSchedule",null,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d9
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	9	hs_text_args	pending	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	10	"it's\x5c\x5c"	O:28:"ActionScheduler_NullSchedule":0:{}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(9,\x20'There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[9]\x20has\x20invalid\x20arguments.\x20It\x20cannot\x20be\x20JSON\x20decoded\x20to\x20an\x20array.\x20$args\x20\x3d\x20array\x20(\x5cn)',\x20'%now%',\x20'%now%')
+answer	1	4
+call	fetch	["ActionScheduler_NullAction","",[],"",10,"ActionScheduler_NullSchedule",null,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d10
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	10	hs_bad_canceled	canceled	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	10	5	O:28:"ActionScheduler_NullSchedule":0:{}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+call	fetch	["ActionScheduler_CanceledAction","hs_bad_canceled",[],"",10,"ActionScheduler_NullSchedule",null,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d11
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	11	hs_done	complete	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	200	["long",{"a":[1.5,false]}]	O:28:"ActionScheduler_NullSchedule":0:{}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%
+call	fetch	["ActionScheduler_FinishedAction","hs_done",["long",{"a":[1.5,false]}],"",200,"ActionScheduler_NullSchedule",null,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d12
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	12	hs_nested	pending	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	10	[]	O:28:"ActionScheduler_CronSchedule":2:{s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1900000000;s:34:"\x00ActionScheduler_CronSchedule\x00cron";O:8:"stdClass":0:{}}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(12,\x20'There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[12]\x20has\x20an\x20invalid\x20schedule:\x20false',\x20'%now%',\x20'%now%')
+answer	1	5
+call	fetch	["ActionScheduler_NullAction","",[],"",10,"ActionScheduler_NullSchedule",null,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d13
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	13	hs_text_time	failed	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	10	[]	O:30:"ActionScheduler_SimpleSchedule":1:{s:22:"\x00*\x00scheduled_timestamp";s:10:"1900000000";}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+call	fetch	["ActionScheduler_FinishedAction","hs_text_time",[],"",10,"ActionScheduler_SimpleSchedule",1900000000,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d14
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	14	hs_interval_float	pending	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	10	{"a":1}	O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:0;s:13:"\x00*\x00recurrence";d:90.5;}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+call	fetch	["ActionScheduler_Action","hs_interval_float",{"a":1},"",10,"ActionScheduler_IntervalSchedule",1900000000,90.5,1900000000]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d15
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	15	hs_array	pending	2030-03-17\x2017:46:40	0000-00-00\x2000:00:00	10	[]	a:0:{}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(15,\x20'There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[15]\x20has\x20an\x20invalid\x20schedule:\x20false',\x20'%now%',\x20'%now%')
+answer	1	6
+call	fetch	["ActionScheduler_NullAction","",[],"",10,"ActionScheduler_NullSchedule",null,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d16
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	16	hs_canceled_only	canceled	2030-03-17\x2017:46:40	0000-00-00\x2000:00:00	10	[]	O:32:"ActionScheduler_CanceledSchedule":1:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+call	fetch	["ActionScheduler_CanceledAction","hs_canceled_only",[],"",10,"ActionScheduler_CanceledSchedule",1900000000,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d17
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	17	hs_cron_keyed	pending	2030-03-17\x2017:46:40	0000-00-00\x2000:00:00	10	[]	O:28:"ActionScheduler_CronSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:1:{s:1:"x";s:1:"5";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":0:{}}}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+call	fetch	["ActionScheduler_Action","hs_cron_keyed",[],"",10,"ActionScheduler_CronSchedule",1900000000,"5",1000000000]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d18
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	18	hs_ref	pending	2030-03-17\x2017:46:40	0000-00-00\x2000:00:00	10	[]	O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";r:2;}	0	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	%null%
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(18,\x20'There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[18]\x20has\x20an\x20invalid\x20schedule:\x20false',\x20'%now%',\x20'%now%')
+answer	1	7
+call	fetch	["ActionScheduler_NullAction","",[],"",10,"ActionScheduler_NullSchedule",null,null,null]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d99
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+call	fetch	["ActionScheduler_NullAction","",[],"",10,"ActionScheduler_NullSchedule",null,null,null]
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_running'\x20AND\x20a.status\x20IN\x20('in-progress')\x20ORDER\x20BY\x20a.scheduled_date_gmt\x20ASC\x20LIMIT\x200,\x201
+columns	action_id
+row	19
+call	as_next_scheduled_action	true
+sql	SELECT\x20a.action_id\x20FROM\x20wp_actionscheduler_actions\x20a\x20WHERE\x201\x3d1\x20AND\x20a.hook\x3d'hs_running'\x20AND\x20a.status\x20IN\x20('in-progress',\x20'pending')\x20LIMIT\x200,\x201
+columns	action_id
+row	19
+call	as_has_scheduled_action	true
+table	actionscheduler_actions	action_id=1	hook=hs_legacy	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[1]	schedule=O:30:"ActionScheduler_SimpleSchedule":1:{s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=2	hook=hs_legacy_interval	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=O:32:"ActionScheduler_IntervalSchedule":2:{s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:1900000000;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";s:3:"600";}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=3	hook=hs_legacy_cron	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=O:28:"ActionScheduler_CronSchedule":2:{s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1900000000;s:34:"\x00ActionScheduler_CronSchedule\x00cron";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"3";i:2;s:1:"*";i:3;s:1:"*";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":0:{}}}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=4	hook=hs_canceled	status=canceled	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=O:32:"ActionScheduler_CanceledSchedule":2:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:41:"\x00ActionScheduler_SimpleSchedule\x00timestamp";i:1900000000;}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=5	hook=hs_garbage	status=pending	scheduled_date_gmt=0000-00-00\x2000:00:00	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=not\x20serialized	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=6	hook=hs_garbage_canceled	status=canceled	scheduled_date_gmt=0000-00-00\x2000:00:00	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=not\x20serialized	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=7	hook=hs_stdclass	status=pending	scheduled_date_gmt=0000-00-00\x2000:00:00	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=O:8:"stdClass":0:{}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=8	hook=hs_bad_json	status=pending	scheduled_date_gmt=0000-00-00\x2000:00:00	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=nope	schedule=O:28:"ActionScheduler_NullSchedule":0:{}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=9	hook=hs_text_args	status=pending	scheduled_date_gmt=0000-00-00\x2000:00:00	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args="it's\x5c\x5c"	schedule=O:28:"ActionScheduler_NullSchedule":0:{}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=10	hook=hs_bad_canceled	status=canceled	scheduled_date_gmt=0000-00-00\x2000:00:00	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=5	schedule=O:28:"ActionScheduler_NullSchedule":0:{}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=11	hook=hs_done	status=complete	scheduled_date_gmt=0000-00-00\x2000:00:00	scheduled_date_local=0000-00-00\x2000:00:00	priority=200	args=0123456789abcdef0123456789abcdef	schedule=O:28:"ActionScheduler_NullSchedule":0:{}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=["long",{"a":[1.5,false]}]
+table	actionscheduler_actions	action_id=12	hook=hs_nested	status=pending	scheduled_date_gmt=0000-00-00\x2000:00:00	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=O:28:"ActionScheduler_CronSchedule":2:{s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1900000000;s:34:"\x00ActionScheduler_CronSchedule\x00cron";O:8:"stdClass":0:{}}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=13	hook=hs_text_time	status=failed	scheduled_date_gmt=0000-00-00\x2000:00:00	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=O:30:"ActionScheduler_SimpleSchedule":1:{s:22:"\x00*\x00scheduled_timestamp";s:10:"1900000000";}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=14	hook=hs_interval_float	status=pending	scheduled_date_gmt=0000-00-00\x2000:00:00	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args={"a":1}	schedule=O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:0;s:13:"\x00*\x00recurrence";d:90.5;}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=15	hook=hs_array	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=a:0:{}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=16	hook=hs_canceled_only	status=canceled	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=O:32:"ActionScheduler_CanceledSchedule":1:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=17	hook=hs_cron_keyed	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=O:28:"ActionScheduler_CronSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:1:{s:1:"x";s:1:"5";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":0:{}}}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=18	hook=hs_ref	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";r:2;}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=19	hook=hs_running	status=in-progress	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[]	schedule=O:30:"ActionScheduler_SimpleSchedule":1:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;}	group_id=0	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_logs	log_id=1	action_id=5	message=There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[5]\x20has\x20an\x20invalid\x20schedule:\x20false	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=2	action_id=7	message=There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[7]\x20has\x20an\x20invalid\x20schedule:\x20false	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=3	action_id=8	message=There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[8]\x20has\x20invalid\x20arguments.\x20It\x20cannot\x20be\x20JSON\x20decoded\x20to\x20an\x20array.\x20$args\x20\x3d\x20array\x20(\x0a)	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=4	action_id=9	message=There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[9]\x20has\x20invalid\x20arguments.\x20It\x20cannot\x20be\x20JSON\x20decoded\x20to\x20an\x20array.\x20$args\x20\x3d\x20array\x20(\x0a)	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=5	action_id=12	message=There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[12]\x20has\x20an\x20invalid\x20schedule:\x20false	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=6	action_id=15	message=There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[15]\x20has\x20an\x20invalid\x20schedule:\x20false	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=7	action_id=18	message=There\x20was\x20a\x20failure\x20fetching\x20this\x20action:\x20Action\x20[18]\x20has\x20an\x20invalid\x20schedule:\x20false	log_date_gmt=%now%	log_date_local=%now%
+sequence	legacy
+sql	INSERT\x20INTO\x20`wp_actionscheduler_claims`\x20(`date_created_gmt`)\x20VALUES\x20('%now%')
+answer	1	1
+sql	UPDATE\x20wp_actionscheduler_actions\x20t1\x20JOIN\x20(\x20SELECT\x20action_id\x20from\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x200\x20AND\x20scheduled_date_gmt\x20<\x3d\x20'%now%'\x20AND\x20status\x3d'pending'\x20ORDER\x20BY\x20priority\x20ASC,\x20attempts\x20ASC,\x20scheduled_date_gmt\x20ASC,\x20action_id\x20ASC\x20LIMIT\x2025\x20)\x20t2\x20ON\x20t1.action_id\x20\x3d\x20t2.action_id\x20SET\x20t1.claim_id\x3d1,\x20t1.last_attempt_gmt\x3d'%now%',\x20t1.last_attempt_local\x3d'%now%'
+answer	6	0
+sql	SELECT\x20action_id,\x20scheduled_date_gmt\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x201\x20ORDER\x20BY\x20priority\x20ASC,\x20attempts\x20ASC,\x20scheduled_date_gmt\x20ASC,\x20action_id\x20ASC
+columns	action_id	scheduled_date_gmt
+row	1	2001-09-09\x2001:46:40
+row	2	2001-09-09\x2001:46:40
+row	3	2001-09-09\x2001:46:40
+row	4	2001-09-09\x2001:46:40
+row	5	2001-09-09\x2001:46:40
+row	6	2001-09-09\x2001:46:40
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d1
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d1
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20started\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	1
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d1
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	1	hs_l	pending	2001-09-09\x2001:46:40	0000-00-00\x2000:00:00	10	[1]	O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";d:90.5;}	0	0	%now%	%now%	1	%null%	%null%
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x201
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(1,\x20'action\x20complete\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	2
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x201
+answer	1	0
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d1
+columns	status
+row	complete
+sql	SELECT\x20group_id,\x20slug\x20FROM\x20wp_actionscheduler_groups\x20WHERE\x20slug\x20IN\x20(\x20''\x20)
+columns	group_id	slug
+sql	INSERT\x20INTO\x20`wp_actionscheduler_groups`\x20(`slug`)\x20VALUES\x20('')
+answer	1	1
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_l',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:32:\x5c"ActionScheduler_IntervalSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:%now%;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1000000000;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";d:90.5;s:49:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0start_timestamp\x5c";i:%now%;s:53:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0interval_in_seconds\x5c";d:90.5;}',\x201,\x2010,\x20'[1]'\x20)
+answer	1	7
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(7,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	3
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d2
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d2
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20started\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	4
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d2
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	2	hs_l	pending	2001-09-09\x2001:46:40	0000-00-00\x2000:00:00	10	[2]	O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";s:3:"600";}	0	0	%now%	%now%	1	%null%	%null%
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x202
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(2,\x20'action\x20complete\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	5
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x202
+answer	1	0
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d2
+columns	status
+row	complete
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_l',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:32:\x5c"ActionScheduler_IntervalSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:%now%;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1000000000;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";s:3:\x5c"600\x5c";s:49:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0start_timestamp\x5c";i:%now%;s:53:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0interval_in_seconds\x5c";s:3:\x5c"600\x5c";}',\x201,\x2010,\x20'[2]'\x20)
+answer	1	8
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(8,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	6
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d3
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d3
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20started\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	7
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d3
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	3	hs_l	pending	2001-09-09\x2001:46:40	0000-00-00\x2000:00:00	10	[3]	O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";N;}	0	0	%now%	%now%	1	%null%	%null%
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x203
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(3,\x20'action\x20complete\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	8
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x203
+answer	1	0
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d3
+columns	status
+row	complete
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_l',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:32:\x5c"ActionScheduler_IntervalSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:%now%;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1000000000;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";N;s:49:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0start_timestamp\x5c";i:%now%;s:53:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0interval_in_seconds\x5c";N;}',\x201,\x2010,\x20'[3]'\x20)
+answer	1	9
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(9,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	9
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d4
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d4
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(4,\x20'action\x20started\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	10
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d4
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	4	hs_l	pending	2001-09-09\x2001:46:40	0000-00-00\x2000:00:00	10	[4]	O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";b:1;}	0	0	%now%	%now%	1	%null%	%null%
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x204
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(4,\x20'action\x20complete\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	11
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x204
+answer	1	0
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d4
+columns	status
+row	complete
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_l',\x20'pending',\x20'%now%',\x20'%now%',\x20'O:32:\x5c"ActionScheduler_IntervalSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:%now%;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1000000000;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";b:1;s:49:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0start_timestamp\x5c";i:%now%;s:53:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0interval_in_seconds\x5c";b:1;}',\x201,\x2010,\x20'[4]'\x20)
+answer	1	10
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(10,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	12
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d5
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d5
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(5,\x20'action\x20started\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	13
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d5
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	5	hs_l	pending	2001-09-09\x2001:46:40	0000-00-00\x2000:00:00	10	[5]	O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";i:3600;}	0	0	%now%	%now%	1	%null%	%null%
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x205
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(5,\x20'action\x20complete\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	14
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x205
+answer	1	0
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d5
+columns	status
+row	complete
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_l',\x20'pending',\x20'2030-03-17\x2017:46:40',\x20'2030-03-17\x2017:46:40',\x20'O:32:\x5c"ActionScheduler_IntervalSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900000000;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1000000000;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";i:3600;s:49:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0start_timestamp\x5c";i:1900000000;s:53:\x5c"\x5c0ActionScheduler_IntervalSchedule\x5c0interval_in_seconds\x5c";i:3600;}',\x201,\x2010,\x20'[5]'\x20)
+answer	1	11
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(11,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	15
+sql	SELECT\x20claim_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d6
+columns	claim_id
+row	1
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d6
+columns	status
+row	pending
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(6,\x20'action\x20started\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	16
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d6
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	6	hs_l	pending	2001-09-09\x2001:46:40	0000-00-00\x2000:00:00	10	[6]	O:28:"ActionScheduler_CronSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"3";i:2;s:1:"*";i:3;s:1:"*";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":0:{}}}	0	0	%now%	%now%	1	%null%	%null%
+sql	UPDATE\x20wp_actionscheduler_actions\x20SET\x20attempts\x20\x3d\x20attempts+1,\x20status\x3d'in-progress',\x20last_attempt_gmt\x20\x3d\x20'%now%',\x20last_attempt_local\x20\x3d\x20'%now%'\x20WHERE\x20action_id\x20\x3d\x206
+answer	1	0
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(6,\x20'action\x20complete\x20via\x20WP\x20Cron',\x20'%now%',\x20'%now%')
+answer	1	17
+sql	UPDATE\x20`wp_actionscheduler_actions`\x20SET\x20`status`\x20\x3d\x20'complete',\x20`last_attempt_gmt`\x20\x3d\x20'%now%',\x20`last_attempt_local`\x20\x3d\x20'%now%'\x20WHERE\x20`action_id`\x20\x3d\x206
+answer	1	0
+sql	SELECT\x20status\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20action_id\x3d6
+columns	status
+row	complete
+sql	\x0aINSERT\x20INTO\x20wp_actionscheduler_actions\x20(\x20`hook`,\x20`status`,\x20`scheduled_date_gmt`,\x20`scheduled_date_local`,\x20`schedule`,\x20`group_id`,\x20`priority`,\x20`args`\x20)\x0aVALUES\x20(\x20'hs_l',\x20'pending',\x20'2030-03-18\x2003:00:00',\x20'2030-03-18\x2003:00:00',\x20'O:28:\x5c"ActionScheduler_CronSchedule\x5c":5:{s:22:\x5c"\x5c0*\x5c0scheduled_timestamp\x5c";i:1900033200;s:18:\x5c"\x5c0*\x5c0first_timestamp\x5c";i:1000000000;s:13:\x5c"\x5c0*\x5c0recurrence\x5c";O:14:\x5c"CronExpression\x5c":2:{s:25:\x5c"\x5c0CronExpression\x5c0cronParts\x5c";a:5:{i:0;s:1:\x5c"0\x5c";i:1;s:1:\x5c"3\x5c";i:2;s:1:\x5c"*\x5c";i:3;s:1:\x5c"*\x5c";i:4;s:1:\x5c"*\x5c";}s:28:\x5c"\x5c0CronExpression\x5c0fieldFactory\x5c";O:27:\x5c"CronExpression_FieldFactory\x5c":1:{s:35:\x5c"\x5c0CronExpression_FieldFactory\x5c0fields\x5c";a:5:{i:0;O:27:\x5c"CronExpression_MinutesField\x5c":0:{}i:1;O:25:\x5c"CronExpression_HoursField\x5c":0:{}i:2;O:30:\x5c"CronExpression_DayOfMonthField\x5c":0:{}i:3;O:25:\x5c"CronExpression_MonthField\x5c":0:{}i:4;O:29:\x5c"CronExpression_DayOfWeekField\x5c":0:{}}}}s:45:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0start_timestamp\x5c";i:1900033200;s:34:\x5c"\x5c0ActionScheduler_CronSchedule\x5c0cron\x5c";r:4;}',\x201,\x2010,\x20'[6]'\x20)
+answer	1	12
+sql	INSERT\x20INTO\x20`wp_actionscheduler_logs`\x20(`action_id`,\x20`message`,\x20`log_date_gmt`,\x20`log_date_local`)\x20VALUES\x20(12,\x20'action\x20created',\x20'%now%',\x20'%now%')
+answer	1	18
+sql	SELECT\x20action_id\x20FROM\x20wp_actionscheduler_actions\x20WHERE\x20claim_id\x20\x3d\x201\x20AND\x20status\x20\x3d\x20'pending'
+columns	action_id
+sql	DELETE\x20FROM\x20`wp_actionscheduler_claims`\x20WHERE\x20`claim_id`\x20\x3d\x201
+answer	1	0
+call	run	6
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d7
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	7	hs_l	pending	%now%	%now%	10	[1]	O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";d:90.5;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:%now%;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";d:90.5;}	1	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	
+call	fetch	["ActionScheduler_Action","hs_l",[1],"",10,"ActionScheduler_IntervalSchedule",%now%,90.5,1000000000]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d8
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	8	hs_l	pending	%now%	%now%	10	[2]	O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";s:3:"600";s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:%now%;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";s:3:"600";}	1	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	
+call	fetch	["ActionScheduler_Action","hs_l",[2],"",10,"ActionScheduler_IntervalSchedule",%now%,"600",1000000000]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d9
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	9	hs_l	pending	%now%	%now%	10	[3]	O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";N;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:%now%;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";N;}	1	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	
+call	fetch	["ActionScheduler_Action","hs_l",[3],"",10,"ActionScheduler_IntervalSchedule",%now%,null,1000000000]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d10
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	10	hs_l	pending	%now%	%now%	10	[4]	O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";b:1;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:%now%;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";b:1;}	1	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	
+call	fetch	["ActionScheduler_Action","hs_l",[4],"",10,"ActionScheduler_IntervalSchedule",%now%,true,1000000000]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d11
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	11	hs_l	pending	2030-03-17\x2017:46:40	2030-03-17\x2017:46:40	10	[5]	O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";i:3600;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:1900000000;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";i:3600;}	1	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	
+call	fetch	["ActionScheduler_Action","hs_l",[5],"",10,"ActionScheduler_IntervalSchedule",1900000000,3600,1000000000]
+sql	SELECT\x20a.*,\x20g.slug\x20AS\x20`group`\x20FROM\x20wp_actionscheduler_actions\x20a\x20LEFT\x20JOIN\x20wp_actionscheduler_groups\x20g\x20ON\x20a.group_id\x3dg.group_id\x20WHERE\x20a.action_id\x3d12
+columns	action_id	hook	status	scheduled_date_gmt	scheduled_date_local	priority	args	schedule	group_id	attempts	last_attempt_gmt	last_attempt_local	claim_id	extended_args	group
+row	12	hs_l	pending	2030-03-18\x2003:00:00	2030-03-18\x2003:00:00	10	[6]	O:28:"ActionScheduler_CronSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1900033200;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"3";i:2;s:1:"*";i:3;s:1:"*";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":1:{s:35:"\x00CronExpression_FieldFactory\x00fields";a:5:{i:0;O:27:"CronExpression_MinutesField":0:{}i:1;O:25:"CronExpression_HoursField":0:{}i:2;O:30:"CronExpression_DayOfMonthField":0:{}i:3;O:25:"CronExpression_MonthField":0:{}i:4;O:29:"CronExpression_DayOfWeekField":0:{}}}}s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1900033200;s:34:"\x00ActionScheduler_CronSchedule\x00cron";r:4;}	1	0	0000-00-00\x2000:00:00	0000-00-00\x2000:00:00	0	%null%	
+call	fetch	["ActionScheduler_Action","hs_l",[6],"",10,"ActionScheduler_CronSchedule",1900033200,"0\x203\x20*\x20*\x20*",1000000000]
+table	actionscheduler_actions	action_id=1	hook=hs_l	status=complete	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[1]	schedule=O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";d:90.5;}	group_id=0	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=2	hook=hs_l	status=complete	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[2]	schedule=O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";s:3:"600";}	group_id=0	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=3	hook=hs_l	status=complete	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[3]	schedule=O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";N;}	group_id=0	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=4	hook=hs_l	status=complete	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[4]	schedule=O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1000000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";b:1;}	group_id=0	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=5	hook=hs_l	status=complete	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[5]	schedule=O:32:"ActionScheduler_IntervalSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";i:3600;}	group_id=0	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=6	hook=hs_l	status=complete	scheduled_date_gmt=2001-09-09\x2001:46:40	scheduled_date_local=0000-00-00\x2000:00:00	priority=10	args=[6]	schedule=O:28:"ActionScheduler_CronSchedule":3:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"3";i:2;s:1:"*";i:3;s:1:"*";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":0:{}}}	group_id=0	attempts=1	last_attempt_gmt=%now%	last_attempt_local=%now%	claim_id=1	extended_args=%null%
+table	actionscheduler_actions	action_id=7	hook=hs_l	status=pending	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=10	args=[1]	schedule=O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";d:90.5;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:%now%;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";d:90.5;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=8	hook=hs_l	status=pending	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=10	args=[2]	schedule=O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";s:3:"600";s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:%now%;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";s:3:"600";}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=9	hook=hs_l	status=pending	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=10	args=[3]	schedule=O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";N;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:%now%;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";N;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=10	hook=hs_l	status=pending	scheduled_date_gmt=%now%	scheduled_date_local=%now%	priority=10	args=[4]	schedule=O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:%now%;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";b:1;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:%now%;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";b:1;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=11	hook=hs_l	status=pending	scheduled_date_gmt=2030-03-17\x2017:46:40	scheduled_date_local=2030-03-17\x2017:46:40	priority=10	args=[5]	schedule=O:32:"ActionScheduler_IntervalSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1900000000;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";i:3600;s:49:"\x00ActionScheduler_IntervalSchedule\x00start_timestamp";i:1900000000;s:53:"\x00ActionScheduler_IntervalSchedule\x00interval_in_seconds";i:3600;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_actions	action_id=12	hook=hs_l	status=pending	scheduled_date_gmt=2030-03-18\x2003:00:00	scheduled_date_local=2030-03-18\x2003:00:00	priority=10	args=[6]	schedule=O:28:"ActionScheduler_CronSchedule":5:{s:22:"\x00*\x00scheduled_timestamp";i:1900033200;s:18:"\x00*\x00first_timestamp";i:1000000000;s:13:"\x00*\x00recurrence";O:14:"CronExpression":2:{s:25:"\x00CronExpression\x00cronParts";a:5:{i:0;s:1:"0";i:1;s:1:"3";i:2;s:1:"*";i:3;s:1:"*";i:4;s:1:"*";}s:28:"\x00CronExpression\x00fieldFactory";O:27:"CronExpression_FieldFactory":1:{s:35:"\x00CronExpression_FieldFactory\x00fields";a:5:{i:0;O:27:"CronExpression_MinutesField":0:{}i:1;O:25:"CronExpression_HoursField":0:{}i:2;O:30:"CronExpression_DayOfMonthField":0:{}i:3;O:25:"CronExpression_MonthField":0:{}i:4;O:29:"CronExpression_DayOfWeekField":0:{}}}}s:45:"\x00ActionScheduler_CronSchedule\x00start_timestamp";i:1900033200;s:34:"\x00ActionScheduler_CronSchedule\x00cron";r:4;}	group_id=1	attempts=0	last_attempt_gmt=0000-00-00\x2000:00:00	last_attempt_local=0000-00-00\x2000:00:00	claim_id=0	extended_args=%null%
+table	actionscheduler_groups	group_id=1	slug=
+table	actionscheduler_logs	log_id=1	action_id=1	message=action\x20started\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=2	action_id=1	message=action\x20complete\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=3	action_id=7	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=4	action_id=2	message=action\x20started\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=5	action_id=2	message=action\x20complete\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=6	action_id=8	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=7	action_id=3	message=action\x20started\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=8	action_id=3	message=action\x20complete\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=9	action_id=9	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=10	action_id=4	message=action\x20started\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=11	action_id=4	message=action\x20complete\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=12	action_id=10	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=13	action_id=5	message=action\x20started\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=14	action_id=5	message=action\x20complete\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=15	action_id=11	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=16	action_id=6	message=action\x20started\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=17	action_id=6	message=action\x20complete\x20via\x20WP\x20Cron	log_date_gmt=%now%	log_date_local=%now%
+table	actionscheduler_logs	log_id=18	action_id=12	message=action\x20created	log_date_gmt=%now%	log_date_local=%now%

@@ -12,18 +12,22 @@ use hyscribe_sdk::Value;
 pub const LOADED: u32 = 0;
 /// `crate::boot::init`.
 pub const INIT: u32 = 1;
+/// `action_scheduler::run_queue::<crate::Commerce>`.
+pub const ACTION_SCHEDULER_RUN_QUEUE: u32 = 2;
 
 /// The callbacks' names, by number.
-pub const NAMES: [&str; 2] = [
+pub const NAMES: [&str; 3] = [
     "loaded",
     "init",
+    "action_scheduler_run_queue",
 ];
 
 type Callback = fn(Vec<Value>) -> Result<Value, String>;
 
-const TABLE: [Callback; 2] = [
+const TABLE: [Callback; 3] = [
     crate::boot::loaded,
     crate::boot::init,
+    action_scheduler::run_queue::<crate::Commerce>,
 ];
 
 /// Runs callback `number` with its arguments.

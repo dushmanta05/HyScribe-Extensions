@@ -257,6 +257,7 @@ dependencies = [
 name = "hyscribe-plugin-commerce"
 version = "11.3.2"
 dependencies = [
+ "action-scheduler",
  "commerce-install",
  "hyscribe-sdk",
 ]

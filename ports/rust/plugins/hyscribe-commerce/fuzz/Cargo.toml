@@ -15,12 +15,34 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4"
+action-scheduler = { path = "../crates/action-scheduler" }
 commerce-install = { path = "../crates/commerce-install" }
 hyscribe-sdk = { path = "../../../../../../HyScribe/crates/hyscribe-sdk" }
 
 [[bin]]
 name = "options"
 path = "fuzz_targets/options.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "args"
+path = "fuzz_targets/args.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cron"
+path = "fuzz_targets/cron.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "schedule"
+path = "fuzz_targets/schedule.rs"
 test = false
 doc = false
 bench = false

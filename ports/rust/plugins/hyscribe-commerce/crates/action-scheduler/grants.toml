@@ -1,2 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # action-scheduler's part of hyscribe.ext.toml, merged by build.sh.
+
+[database]
+own = ["actionscheduler_actions", "actionscheduler_claims", "actionscheduler_groups", "actionscheduler_logs"]
+
+[hooks]
+actions = ["action_scheduler_run_queue"]
