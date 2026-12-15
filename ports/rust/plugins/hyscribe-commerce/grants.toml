@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The component's part of hyscribe.ext.toml, merged by build.sh.
+
+[hooks]
+actions = ["after_setup_theme", "widgets_init"]

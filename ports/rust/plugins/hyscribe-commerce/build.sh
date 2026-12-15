@@ -9,8 +9,9 @@
 #   rustup target add wasm32-wasip2
 #   ports/rust/plugins/hyscribe-commerce/build.sh [out folder]   (target/packages by default)
 # WC_ZIP=<file> reads the archive from there instead of downloading it.
-# First it writes hyscribe.ext.toml from extension.toml and each crate's
-# grants.toml, and src/callbacks.rs from each crate's callbacks.list:
+# First it writes hyscribe.ext.toml from extension.toml and the grants.toml
+# of this crate and each under crates/, and src/callbacks.rs from their
+# callbacks.list files:
 #   build.sh manifest | callbacks   prints one of them, writing nothing
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
@@ -20,7 +21,7 @@ id=hyscribe-commerce
 version=11.3.2
 sha=fc14c4f29b37ce23074bddd243784dcffdd4f991cfe87c24c2a5ff3278881455
 
-# The crates' grants.toml merged: each table's arrays joined in crate order
+# The grants.toml files merged: each table's arrays joined in crate order
 # without repeats, a value that is not an array taken from the last crate.
 manifest() {
   echo '# SPDX-License-Identifier: AGPL-3.0-or-later'
@@ -49,18 +50,18 @@ manifest() {
           if (id in value) print key " = " value[id]; else print key " = [" items[id] "]"
         }
       }
-    }' "$here"/crates/*/grants.toml
+    }' "$here"/grants.toml "$here"/crates/*/grants.toml
 }
 
-# Every crate's callbacks, numbered in crate order: a callbacks.list line is
-# a callback's name and the function that runs it.
+# Every crate's callbacks, numbered in crate order, this one's first: a
+# callbacks.list line is a callback's name and the function that runs it.
 callbacks() {
   echo '// SPDX-License-Identifier: AGPL-3.0-or-later'
-  echo '// Written by build.sh from crates/*/callbacks.list: edit those.'
+  echo '// Written by build.sh from the callbacks.list files: edit those.'
   echo
   echo '//! The plugin'"'"'s callbacks, numbered.'
   echo
-  lines=$(cat "$here"/crates/*/callbacks.list 2>/dev/null | grep -v '^[[:space:]]*\(#\|$\)' || true)
+  lines=$(cat "$here"/callbacks.list "$here"/crates/*/callbacks.list 2>/dev/null | grep -v '^[[:space:]]*\(#\|$\)' || true)
   echo 'use alloc::string::String;'
   echo 'use alloc::vec::Vec;'
   echo
@@ -74,6 +75,8 @@ callbacks() {
     return
   fi
   n=$(printf '%s\n' "$lines" | wc -l | tr -d ' ')
+  printf '%s\n' "$lines" | awk '{ print "/// `" $2 "`."; print "pub const " toupper($1) ": u32 = " NR - 1 ";" }'
+  echo
   echo '/// The callbacks'"'"' names, by number.'
   echo "pub const NAMES: [&str; $n] = ["
   printf '%s\n' "$lines" | awk '{ print "    \"" $1 "\"," }'
