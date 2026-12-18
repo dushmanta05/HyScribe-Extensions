@@ -374,6 +374,13 @@ name = "hyscribe-plugin-svg-uploads"
 version = "2.5.2"
 
 [[package]]
+name = "hyscribe-plugin-widget-screen"
+version = "0.3.0"
+dependencies = [
+ "hyscribe-sdk",
+]
+
+[[package]]
 name = "hyscribe-plugin-wxr-importer"
 version = "0.9.7"
 dependencies = [
@@ -390,7 +397,7 @@ dependencies = [
 
 [[package]]
 name = "hyscribe-sdk"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "askama",
  "dlmalloc",

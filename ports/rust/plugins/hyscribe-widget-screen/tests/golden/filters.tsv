@@ -1,0 +1,15 @@
+answer	gutenberg_use_widgets_block_editor	true	false
+answer	gutenberg_use_widgets_block_editor	false	false
+answer	gutenberg_use_widgets_block_editor	null	false
+answer	gutenberg_use_widgets_block_editor	1	false
+answer	gutenberg_use_widgets_block_editor	"0"	false
+answer	gutenberg_use_widgets_block_editor	[]	false
+answer	use_widgets_block_editor	true	false
+answer	use_widgets_block_editor	false	false
+answer	use_widgets_block_editor	null	false
+answer	use_widgets_block_editor	1	false
+answer	use_widgets_block_editor	"0"	false
+answer	use_widgets_block_editor	[]	false
+priority	gutenberg_use_widgets_block_editor	10
+priority	use_widgets_block_editor	10
+wp_use_widgets_block_editor	false

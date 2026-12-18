@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# HyScribe Widget Screen, a drop-in port for Classic Widgets 0.3
+# (`classic-widgets`). The original: https://downloads.wordpress.org/plugin/classic-widgets.0.3.zip,
+# SHA-256 1729916d7794fbe9db38a43490e151cbf80d7c4b9dc7b0ccdee674b02b33aafb.
+# Licence: its plugin header, readme.txt and LICENSE.md say "GPLv2 or later",
+# while the notice in classic-widgets.php says version 2 and "You may NOT assume
+# that you can use any other version of the GPL". Taken as GPL-2.0-or-later
+# (HyScribe's ADR 0004 amendment of 2026-12-04), so the port may be
+# AGPL-3.0-or-later. What the archive bundles, and what the port takes:
+# - classic-widgets.php (two filters returning false): GPL-2.0-or-later, ported whole
+# - readme.txt and LICENSE.md: packaged beside the component
+# No part is GPL-2.0-only, unlicensed or non-free.
+[package]
+name = "hyscribe-plugin-widget-screen"
+description = "Classic Widgets 0.3 ported as a HyScribe plugin component"
+version = "0.3.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Until the SDK is published, a checkout of HyScribe beside this repository.
+hyscribe-sdk = { path = "../../../../../HyScribe/crates/hyscribe-sdk" }
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# HyScribe Widget Screen's manifest (ADR 0022): the two filters that turn the
+# block editor off for widgets.
+
+[extension]
+kind = "plugin"
+id = "hyscribe-widget-screen"
+version = "0.3"
+sdk = "0.8"
+replaces = "classic-widgets/classic-widgets.php"
+replaces_versions = "=0.3"
+compatibility = "full"
+license = "AGPL-3.0-or-later"
+name = "HyScribe Widget Screen"
+description = "Drop-in port for Classic Widgets. Turns the block editor off for widgets, so Appearance > Widgets shows the classic widgets screen."
+author = "HyScaler"
+author_uri = "https://hyscaler.com/"
+plugin_uri = "https://hyscribe.com/"
+
+[hooks]
+filters = ["gutenberg_use_widgets_block_editor", "use_widgets_block_editor"]
