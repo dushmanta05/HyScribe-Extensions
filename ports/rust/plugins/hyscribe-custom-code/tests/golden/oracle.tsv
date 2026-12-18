@@ -1,0 +1,392 @@
+activate	visitor	true
+role	css_js_designer	{"name":"Web Designer","capabilities":{"edit_custom_css":true,"read_custom_css":true,"delete_custom_css":true,"edit_custom_csss":true,"edit_others_custom_csss":true,"publish_custom_csss":true,"delete_custom_csss":true,"delete_published_custom_csss":true,"delete_others_custom_csss":true,"edit_published_custom_csss":true}}
+role	administrator	{"edit_custom_css":true,"read_custom_css":true,"delete_custom_css":true,"edit_custom_csss":true,"edit_others_custom_csss":true,"publish_custom_csss":true,"delete_custom_csss":true,"delete_published_custom_csss":true,"delete_others_custom_csss":true,"edit_published_custom_csss":true}
+activate	again	true
+post_type	{"labels":{"name":"Custom Code","singular_name":"Custom Code","menu_name":"Custom CSS & JS","name_admin_bar":"Custom Code","add_new":"Add Custom Code","add_new_item":"Add Custom Code","new_item":"New Custom Code","edit_item":"Edit Custom Code","view_item":"View Custom Code","all_items":"All Custom Code","search_items":"Search Custom Code","parent_item_colon":"Parent Custom Code:","not_found":"No Custom Code found.","not_found_in_trash":"No Custom Code found in Trash."},"description":"Custom CSS and JS code","public":false,"publicly_queryable":false,"show_ui":true,"show_in_menu":true,"menu_icon":"dashicons-plus-alt","query_var":false,"rewrite":{"slug":"custom-css-js"},"capability_type":"custom_css","capabilities":{"edit_post":"edit_custom_css","read_post":"read_custom_css","delete_post":"delete_custom_css","edit_posts":"edit_custom_csss","edit_others_posts":"edit_others_custom_csss","publish_posts":"publish_custom_csss","read":"read","delete_posts":"delete_custom_csss","delete_published_posts":"delete_published_custom_csss","delete_others_posts":"delete_others_custom_csss","edit_published_posts":"edit_published_custom_csss","create_posts":"edit_custom_csss"},"has_archive":true,"hierarchical":false,"exclude_from_search":true,"menu_position":null,"can_export":false,"supports":["title"]}
+links	{"0":"<a href=\"edit.php?post_type=custom-css-js\">Settings</a>","deactivate":"<a>Deactivate</a>"}
+links	{"0":"<a href=\"edit.php?post_type=custom-css-js\">Settings</a>","1":"<a>one</a>","edit":"<a>two</a>","2":"<a>three</a>"}
+action	frontend-css-header-internal	wp_head:10
+action	frontend-css-header-external	wp_head:10
+action	frontend-css-header-both	wp_head:10
+action	frontend-css-footer-internal	wp_footer:40
+action	frontend-css-footer-external	wp_footer:40
+action	frontend-css-footer-both	wp_footer:40
+action	frontend-css-body_open-internal	wp_body_open:10
+action	frontend-css-body_open-external	wp_body_open:10
+action	frontend-css-body_open-both	wp_body_open:10
+action	frontend-js-header-internal	wp_head:10
+action	frontend-js-header-external	wp_head:10
+action	frontend-js-header-both	wp_head:10
+action	frontend-js-footer-internal	wp_footer:40
+action	frontend-js-footer-external	wp_footer:40
+action	frontend-js-footer-both	wp_footer:40
+action	frontend-js-body_open-internal	wp_body_open:10
+action	frontend-js-body_open-external	wp_body_open:10
+action	frontend-js-body_open-both	wp_body_open:10
+action	frontend-html-header-internal	wp_head:10
+action	frontend-html-header-external	wp_head:10
+action	frontend-html-header-both	wp_head:10
+action	frontend-html-footer-internal	wp_footer:40
+action	frontend-html-footer-external	wp_footer:40
+action	frontend-html-footer-both	wp_footer:40
+action	frontend-html-body_open-internal	wp_body_open:10
+action	frontend-html-body_open-external	wp_body_open:10
+action	frontend-html-body_open-both	wp_body_open:10
+action	admin-css-header-internal	admin_head:10
+action	admin-css-header-external	admin_head:10
+action	admin-css-header-both	admin_head:10
+action	admin-css-footer-internal	admin_footer:10
+action	admin-css-footer-external	admin_footer:10
+action	admin-css-footer-both	admin_footer:10
+action	admin-css-body_open-internal	admin_body_open:10
+action	admin-css-body_open-external	admin_body_open:10
+action	admin-css-body_open-both	admin_body_open:10
+action	admin-js-header-internal	admin_head:10
+action	admin-js-header-external	admin_head:10
+action	admin-js-header-both	admin_head:10
+action	admin-js-footer-internal	admin_footer:10
+action	admin-js-footer-external	admin_footer:10
+action	admin-js-footer-both	admin_footer:10
+action	admin-js-body_open-internal	admin_body_open:10
+action	admin-js-body_open-external	admin_body_open:10
+action	admin-js-body_open-both	admin_body_open:10
+action	admin-html-header-internal	admin_head:10
+action	admin-html-header-external	admin_head:10
+action	admin-html-header-both	admin_head:10
+action	admin-html-footer-internal	admin_footer:10
+action	admin-html-footer-external	admin_footer:10
+action	admin-html-footer-both	admin_footer:10
+action	admin-html-body_open-internal	admin_body_open:10
+action	admin-html-body_open-external	admin_body_open:10
+action	admin-html-body_open-both	admin_body_open:10
+action	login-css-header-internal	login_head:10
+action	login-css-header-external	login_head:10
+action	login-css-header-both	login_head:10
+action	login-css-footer-internal	login_footer:10
+action	login-css-footer-external	login_footer:10
+action	login-css-footer-both	login_footer:10
+action	login-css-body_open-internal	login_body_open:10
+action	login-css-body_open-external	login_body_open:10
+action	login-css-body_open-both	login_body_open:10
+action	login-js-header-internal	login_head:10
+action	login-js-header-external	login_head:10
+action	login-js-header-both	login_head:10
+action	login-js-footer-internal	login_footer:10
+action	login-js-footer-external	login_footer:10
+action	login-js-footer-both	login_footer:10
+action	login-js-body_open-internal	login_body_open:10
+action	login-js-body_open-external	login_body_open:10
+action	login-js-body_open-both	login_body_open:10
+action	login-html-header-internal	login_head:10
+action	login-html-header-external	login_head:10
+action	login-html-header-both	login_head:10
+action	login-html-footer-internal	login_footer:10
+action	login-html-footer-external	login_footer:10
+action	login-html-footer-both	login_footer:10
+action	login-html-body_open-internal	login_body_open:10
+action	login-html-body_open-external	login_body_open:10
+action	login-html-body_open-both	login_body_open:10
+action	block-css-header-internal	
+action	block-css-header-external	
+action	block-css-header-both	
+action	block-css-footer-internal	
+action	block-css-footer-external	
+action	block-css-footer-both	
+action	block-css-body_open-internal	
+action	block-css-body_open-external	
+action	block-css-body_open-both	
+action	block-js-header-internal	
+action	block-js-header-external	
+action	block-js-header-both	
+action	block-js-footer-internal	
+action	block-js-footer-external	
+action	block-js-footer-both	
+action	block-js-body_open-internal	
+action	block-js-body_open-external	
+action	block-js-body_open-both	
+action	block-html-header-internal	
+action	block-html-header-external	
+action	block-html-header-both	
+action	block-html-footer-internal	
+action	block-html-footer-external	
+action	block-html-footer-both	
+action	block-html-body_open-internal	
+action	block-html-body_open-external	
+action	block-html-body_open-both	
+action	jquery	wp_footer:40
+post	5	publish	en_US	"body {\r\n  color: #333;\r\n}\r\n"	{"type":"header","linking":"internal","priority":"5","side":"frontend","language":"css"}	[]
+post	6	publish	en_US	"/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n"	{"type":"footer","linking":"internal","priority":"5","side":"frontend,admin","language":"css"}	[]
+post	7	publish	en_US	".ext { margin: 0 }\n"	{"type":"header","linking":"external","priority":"5","side":"frontend","language":"css"}	[]
+post	8	publish	en_US	".login { color: blue }"	{"type":"footer","linking":"external","priority":"5","side":"frontend,login","language":"css"}	[]
+post	9	publish	en_US	"/* Add your JavaScript code here.\n\nIf you are using the jQuery library, then don't forget to wrap your code inside jQuery.ready() as follows:\n\njQuery(document).ready(function( $ ){\n    // Your code in here\n});\n\n--\n\nIf you want to link a JavaScript file that resides on another server (similar to\n<script src=\"https://example.com/your-js-file.js\"></script>), then please use\nthe \"Add HTML Code\" page, as this is a HTML code that links a JavaScript file.\n\nEnd of comment */ \n\nconsole.log( 'x' );\n"	{"type":"header","linking":"internal","priority":"5","side":"frontend","language":"js"}	[]
+post	10	publish	en_US	"<script>\n/* strip me */\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n"	{"type":"footer","linking":"internal","priority":"5","side":"frontend","language":"js"}	[]
+post	11	publish	en_US	"var ext = 1;\n"	{"type":"footer","linking":"external","priority":"5","side":"frontend","language":"js"}	[]
+post	12	publish	en_US	"var adm = 1;"	{"type":"header","linking":"external","priority":"5","side":"admin","language":"js"}	[]
+post	13	publish	en_US	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"	{"type":"header","linking":"both","side":"frontend","language":"html","priority":"5"}	[]
+post	14	publish	en_US	"<p>Footer note</p>\n"	{"type":"footer","linking":"both","side":"frontend,login","language":"html","priority":"5"}	[]
+post	15	publish	fr_FR	"/* commentaire */\nvar fr = 1; /* fin */\n"	{"type":"footer","linking":"internal","priority":"5","side":"admin","language":"js"}	[]
+post	16	publish	en_US	".blk { padding: 0 }\n"	{"type":"header","linking":"internal","priority":"5","side":"frontend,block","language":"css"}	[]
+post	17	publish	en_US	".off { display: none }"	{"type":"header","linking":"internal","priority":"5","side":"frontend","language":"css"}	["no"]
+post	18	draft	en_US	".draft { display: none }"	{"type":"header","linking":"internal","priority":"5","side":"frontend","language":"css"}	[]
+post	19	publish	en_US	"0"	{"type":"header","linking":"both","side":"frontend","language":"html","priority":"5"}	[]
+post	20	publish	en_US	"var l = 1;\n"	{"type":"header","linking":"internal","priority":"5","side":"login","language":"js"}	[]
+post	21	publish	en_US	"<!-- start Simple Custom CSS and JS -->\n.m { top: 0 }\n"	{"type":"header","linking":"internal","priority":"5","side":"admin","language":"css"}	[]
+tree	{"admin-css-header-internal":["21.css"],"login-js-header-internal":["20.js"],"frontend-html-header-both":["19.html","13.html"],"frontend-css-header-internal":["16.css","5.css"],"block-css-header-internal":["16.css"],"admin-js-footer-internal":["15.js"],"frontend-html-footer-both":["14.html"],"login-html-footer-both":["14.html"],"admin-js-header-external":["12.js?v=5282"],"frontend-js-footer-external":["11.js?v=2573"],"frontend-js-footer-internal":["10.js"],"jquery":true,"frontend-js-header-internal":["9.js"],"frontend-css-footer-external":["8.css?v=7648"],"login-css-footer-external":["8.css?v=7648"],"frontend-css-header-external":["7.css?v=3724"],"frontend-css-footer-internal":["6.css"],"admin-css-footer-internal":["6.css"]}
+found	21
+found	20
+found	19
+found	17
+found	16
+found	15
+found	14
+found	13
+found	12
+found	11
+found	10
+found	9
+found	8
+found	7
+found	6
+found	5
+upload_dir	{"path":"/var/www/html/wp-content/uploads/2026/12","url":"http://127.0.0.1:18093/wp-content/uploads/2026/12","subdir":"/2026/12","basedir":"/var/www/html/wp-content/uploads","baseurl":"http://127.0.0.1:18093/wp-content/uploads","error":false}
+jquery	true
+supports	theme,unset,relative	true	true
+print	theme,unset,relative	admin-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n<!-- start Simple Custom CSS and JS -->\n.m { top: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,relative	login-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\nvar l = 1;\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,relative	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	theme,unset,relative	frontend-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n<!-- start Simple Custom CSS and JS -->\n<style>\nbody {\r\n  color: #333;\r\n}\r\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,relative	block-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,relative	admin-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\nvar fr = 1; \n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,relative	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	theme,unset,relative	login-html-footer-both	"<p>Footer note</p>\n"
+print	theme,unset,relative	admin-js-header-external	"<script src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	theme,unset,relative	frontend-js-footer-external	"<script src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	theme,unset,relative	frontend-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,relative	jquery	""
+print	theme,unset,relative	frontend-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,relative	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,unset,relative	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,unset,relative	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" media=\"all\" />\n"
+print	theme,unset,relative	frontend-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,relative	admin-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+supports	theme,unset,absolute	true	true
+print	theme,unset,absolute	admin-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n<!-- start Simple Custom CSS and JS -->\n.m { top: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,absolute	login-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\nvar l = 1;\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,absolute	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	theme,unset,absolute	frontend-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n<!-- start Simple Custom CSS and JS -->\n<style>\nbody {\r\n  color: #333;\r\n}\r\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,absolute	block-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,absolute	admin-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\nvar fr = 1; \n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,absolute	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	theme,unset,absolute	login-html-footer-both	"<p>Footer note</p>\n"
+print	theme,unset,absolute	admin-js-header-external	"<script src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	theme,unset,absolute	frontend-js-footer-external	"<script src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	theme,unset,absolute	frontend-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,absolute	jquery	""
+print	theme,unset,absolute	frontend-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,absolute	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,unset,absolute	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,unset,absolute	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" media=\"all\" />\n"
+print	theme,unset,absolute	frontend-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,unset,absolute	admin-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+supports	theme,kept,relative	true	true
+print	theme,kept,relative	admin-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n<!-- start Simple Custom CSS and JS -->\n.m { top: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,relative	login-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\nvar l = 1;\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,relative	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	theme,kept,relative	frontend-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n<!-- start Simple Custom CSS and JS -->\n<style>\nbody {\r\n  color: #333;\r\n}\r\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,relative	block-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,relative	admin-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\nvar fr = 1; \n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,relative	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	theme,kept,relative	login-html-footer-both	"<p>Footer note</p>\n"
+print	theme,kept,relative	admin-js-header-external	"<script src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	theme,kept,relative	frontend-js-footer-external	"<script src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	theme,kept,relative	frontend-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,relative	jquery	""
+print	theme,kept,relative	frontend-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,relative	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,kept,relative	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,kept,relative	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" media=\"all\" />\n"
+print	theme,kept,relative	frontend-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,relative	admin-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+supports	theme,kept,absolute	true	true
+print	theme,kept,absolute	admin-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n<!-- start Simple Custom CSS and JS -->\n.m { top: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,absolute	login-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\nvar l = 1;\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,absolute	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	theme,kept,absolute	frontend-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n<!-- start Simple Custom CSS and JS -->\n<style>\nbody {\r\n  color: #333;\r\n}\r\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,absolute	block-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,absolute	admin-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\nvar fr = 1; \n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,absolute	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	theme,kept,absolute	login-html-footer-both	"<p>Footer note</p>\n"
+print	theme,kept,absolute	admin-js-header-external	"<script src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	theme,kept,absolute	frontend-js-footer-external	"<script src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	theme,kept,absolute	frontend-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,absolute	jquery	""
+print	theme,kept,absolute	frontend-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,absolute	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,kept,absolute	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,kept,absolute	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" media=\"all\" />\n"
+print	theme,kept,absolute	frontend-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	theme,kept,absolute	admin-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style>\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+supports	theme,removed,relative	true	true
+print	theme,removed,relative	admin-css-header-internal	"<style>\n.m { top: 0 }\n</style>\n"
+print	theme,removed,relative	login-js-header-internal	"<script>\nvar l = 1;\n</script>\n"
+print	theme,removed,relative	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	theme,removed,relative	frontend-css-header-internal	"<style>\n.blk { padding: 0 }\n</style>\n<style>\nbody {\r\n  color: #333;\r\n}\r\n</style>\n"
+print	theme,removed,relative	block-css-header-internal	"<style>\n.blk { padding: 0 }\n</style>\n"
+print	theme,removed,relative	admin-js-footer-internal	"<script>\n\nvar fr = 1; \n</script>\n"
+print	theme,removed,relative	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	theme,removed,relative	login-html-footer-both	"<p>Footer note</p>\n"
+print	theme,removed,relative	admin-js-header-external	"<script src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	theme,removed,relative	frontend-js-footer-external	"<script src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	theme,removed,relative	frontend-js-footer-internal	"<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n"
+print	theme,removed,relative	jquery	""
+print	theme,removed,relative	frontend-js-header-internal	"<script>\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n"
+print	theme,removed,relative	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,removed,relative	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,removed,relative	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" media=\"all\" />\n"
+print	theme,removed,relative	frontend-css-footer-internal	"<style>\n/*  */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n"
+print	theme,removed,relative	admin-css-footer-internal	"<style>\n/*  */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n"
+supports	theme,removed,absolute	true	true
+print	theme,removed,absolute	admin-css-header-internal	"<style>\n.m { top: 0 }\n</style>\n"
+print	theme,removed,absolute	login-js-header-internal	"<script>\nvar l = 1;\n</script>\n"
+print	theme,removed,absolute	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	theme,removed,absolute	frontend-css-header-internal	"<style>\n.blk { padding: 0 }\n</style>\n<style>\nbody {\r\n  color: #333;\r\n}\r\n</style>\n"
+print	theme,removed,absolute	block-css-header-internal	"<style>\n.blk { padding: 0 }\n</style>\n"
+print	theme,removed,absolute	admin-js-footer-internal	"<script>\n\nvar fr = 1; \n</script>\n"
+print	theme,removed,absolute	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	theme,removed,absolute	login-html-footer-both	"<p>Footer note</p>\n"
+print	theme,removed,absolute	admin-js-header-external	"<script src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	theme,removed,absolute	frontend-js-footer-external	"<script src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	theme,removed,absolute	frontend-js-footer-internal	"<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n"
+print	theme,removed,absolute	jquery	""
+print	theme,removed,absolute	frontend-js-header-internal	"<script>\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n"
+print	theme,removed,absolute	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,removed,absolute	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" media=\"all\" />\n"
+print	theme,removed,absolute	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" media=\"all\" />\n"
+print	theme,removed,absolute	frontend-css-footer-internal	"<style>\n/*  */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n"
+print	theme,removed,absolute	admin-css-footer-internal	"<style>\n/*  */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n"
+supports	none,unset,relative	false	false
+print	none,unset,relative	admin-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n<!-- start Simple Custom CSS and JS -->\n.m { top: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,relative	login-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\nvar l = 1;\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,relative	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	none,unset,relative	frontend-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\nbody {\r\n  color: #333;\r\n}\r\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,relative	block-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,relative	admin-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\n\nvar fr = 1; \n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,relative	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	none,unset,relative	login-html-footer-both	"<p>Footer note</p>\n"
+print	none,unset,relative	admin-js-header-external	"<script type=\"text/javascript\" src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	none,unset,relative	frontend-js-footer-external	"<script type=\"text/javascript\" src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	none,unset,relative	frontend-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,relative	jquery	""
+print	none,unset,relative	frontend-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,relative	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,unset,relative	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,unset,relative	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" type=\"text/css\" media=\"all\" />\n"
+print	none,unset,relative	frontend-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,relative	admin-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+supports	none,unset,absolute	false	false
+print	none,unset,absolute	admin-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n<!-- start Simple Custom CSS and JS -->\n.m { top: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,absolute	login-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\nvar l = 1;\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,absolute	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	none,unset,absolute	frontend-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\nbody {\r\n  color: #333;\r\n}\r\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,absolute	block-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,absolute	admin-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\n\nvar fr = 1; \n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,absolute	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	none,unset,absolute	login-html-footer-both	"<p>Footer note</p>\n"
+print	none,unset,absolute	admin-js-header-external	"<script type=\"text/javascript\" src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	none,unset,absolute	frontend-js-footer-external	"<script type=\"text/javascript\" src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	none,unset,absolute	frontend-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,absolute	jquery	""
+print	none,unset,absolute	frontend-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,absolute	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,unset,absolute	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,unset,absolute	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" type=\"text/css\" media=\"all\" />\n"
+print	none,unset,absolute	frontend-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,unset,absolute	admin-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+supports	none,kept,relative	false	false
+print	none,kept,relative	admin-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n<!-- start Simple Custom CSS and JS -->\n.m { top: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,relative	login-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\nvar l = 1;\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,relative	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	none,kept,relative	frontend-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\nbody {\r\n  color: #333;\r\n}\r\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,relative	block-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,relative	admin-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\n\nvar fr = 1; \n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,relative	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	none,kept,relative	login-html-footer-both	"<p>Footer note</p>\n"
+print	none,kept,relative	admin-js-header-external	"<script type=\"text/javascript\" src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	none,kept,relative	frontend-js-footer-external	"<script type=\"text/javascript\" src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	none,kept,relative	frontend-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,relative	jquery	""
+print	none,kept,relative	frontend-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,relative	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,kept,relative	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,kept,relative	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" type=\"text/css\" media=\"all\" />\n"
+print	none,kept,relative	frontend-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,relative	admin-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+supports	none,kept,absolute	false	false
+print	none,kept,absolute	admin-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n<!-- start Simple Custom CSS and JS -->\n.m { top: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,absolute	login-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\nvar l = 1;\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,absolute	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	none,kept,absolute	frontend-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\nbody {\r\n  color: #333;\r\n}\r\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,absolute	block-css-header-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,absolute	admin-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\n\nvar fr = 1; \n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,absolute	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	none,kept,absolute	login-html-footer-both	"<p>Footer note</p>\n"
+print	none,kept,absolute	admin-js-header-external	"<script type=\"text/javascript\" src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	none,kept,absolute	frontend-js-footer-external	"<script type=\"text/javascript\" src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	none,kept,absolute	frontend-js-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,absolute	jquery	""
+print	none,kept,absolute	frontend-js-header-internal	"<!-- start Simple Custom CSS and JS -->\n<script type=\"text/javascript\">\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,absolute	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,kept,absolute	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,kept,absolute	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" type=\"text/css\" media=\"all\" />\n"
+print	none,kept,absolute	frontend-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+print	none,kept,absolute	admin-css-footer-internal	"<!-- start Simple Custom CSS and JS -->\n<style type=\"text/css\">\n/* <!-- end Simple Custom CSS and JS -->\n */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n<!-- end Simple Custom CSS and JS -->\n"
+supports	none,removed,relative	false	false
+print	none,removed,relative	admin-css-header-internal	"<style type=\"text/css\">\n.m { top: 0 }\n</style>\n"
+print	none,removed,relative	login-js-header-internal	"<script type=\"text/javascript\">\nvar l = 1;\n</script>\n"
+print	none,removed,relative	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	none,removed,relative	frontend-css-header-internal	"<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n<style type=\"text/css\">\nbody {\r\n  color: #333;\r\n}\r\n</style>\n"
+print	none,removed,relative	block-css-header-internal	"<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n"
+print	none,removed,relative	admin-js-footer-internal	"<script type=\"text/javascript\">\n\nvar fr = 1; \n</script>\n"
+print	none,removed,relative	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	none,removed,relative	login-html-footer-both	"<p>Footer note</p>\n"
+print	none,removed,relative	admin-js-header-external	"<script type=\"text/javascript\" src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	none,removed,relative	frontend-js-footer-external	"<script type=\"text/javascript\" src=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	none,removed,relative	frontend-js-footer-internal	"<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n"
+print	none,removed,relative	jquery	""
+print	none,removed,relative	frontend-js-header-internal	"<script type=\"text/javascript\">\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n"
+print	none,removed,relative	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,removed,relative	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,removed,relative	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"//127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" type=\"text/css\" media=\"all\" />\n"
+print	none,removed,relative	frontend-css-footer-internal	"<style type=\"text/css\">\n/*  */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n"
+print	none,removed,relative	admin-css-footer-internal	"<style type=\"text/css\">\n/*  */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n"
+supports	none,removed,absolute	false	false
+print	none,removed,absolute	admin-css-header-internal	"<style type=\"text/css\">\n.m { top: 0 }\n</style>\n"
+print	none,removed,absolute	login-js-header-internal	"<script type=\"text/javascript\">\nvar l = 1;\n</script>\n"
+print	none,removed,absolute	frontend-html-header-both	"<!-- Global site tag (gtag.js) - Google Analytics -->\r\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX\"></script>\r\n<script>\r\n    window.dataLayer = window.dataLayer || [];\r\n    function gtag() { dataLayer.push(arguments); }\r\n    gtag('js', new Date());\r\n\r\n    gtag('config', 'G-XXXXXXXXXX');\r\n</script>\r\n"
+print	none,removed,absolute	frontend-css-header-internal	"<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n<style type=\"text/css\">\nbody {\r\n  color: #333;\r\n}\r\n</style>\n"
+print	none,removed,absolute	block-css-header-internal	"<style type=\"text/css\">\n.blk { padding: 0 }\n</style>\n"
+print	none,removed,absolute	admin-js-footer-internal	"<script type=\"text/javascript\">\n\nvar fr = 1; \n</script>\n"
+print	none,removed,absolute	frontend-html-footer-both	"<p>Footer note</p>\n"
+print	none,removed,absolute	login-html-footer-both	"<p>Footer note</p>\n"
+print	none,removed,absolute	admin-js-header-external	"<script type=\"text/javascript\" src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282\"></script>\n"
+print	none,removed,absolute	frontend-js-footer-external	"<script type=\"text/javascript\" src=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573\"></script>\n"
+print	none,removed,absolute	frontend-js-footer-internal	"<script>\n\njQuery( function( $ ) { $( 'body' ).addClass( 'x' ); } );\n</script>\n"
+print	none,removed,absolute	jquery	""
+print	none,removed,absolute	frontend-js-header-internal	"<script type=\"text/javascript\">\n/* Default comment here */ \n\nconsole.log( 'x' );\n</script>\n"
+print	none,removed,absolute	frontend-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,removed,absolute	login-css-footer-external	"<link rel=\"stylesheet\" id=\"8-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648\" type=\"text/css\" media=\"all\" />\n"
+print	none,removed,absolute	frontend-css-header-external	"<link rel=\"stylesheet\" id=\"7-css\" href=\"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724\" type=\"text/css\" media=\"all\" />\n"
+print	none,removed,absolute	frontend-css-footer-internal	"<style type=\"text/css\">\n/*  */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n"
+print	none,removed,absolute	admin-css-footer-internal	"<style type=\"text/css\">\n/*  */\n.a { content: \" type=\\\"text/css\\\"\"; }\n</style>\n"
+esc_url	"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282"	"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282"
+esc_url	"//127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282"	"//127.0.0.1:18093/wp-content/uploads/custom-css-js/12.js?v=5282"
+esc_url	"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573"	"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573"
+esc_url	"//127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573"	"//127.0.0.1:18093/wp-content/uploads/custom-css-js/11.js?v=2573"
+esc_url	"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648"	"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648"
+esc_url	"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648"	"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648"
+esc_url	"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648"	"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648"
+esc_url	"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648"	"//127.0.0.1:18093/wp-content/uploads/custom-css-js/8.css?v=7648"
+esc_url	"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724"	"http://127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724"
+esc_url	"//127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724"	"//127.0.0.1:18093/wp-content/uploads/custom-css-js/7.css?v=3724"
+admin_init	10
+block_editor_rebuilt	true

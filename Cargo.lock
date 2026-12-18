@@ -301,6 +301,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "hyscribe-plugin-custom-code"
+version = "3.56.0"
+dependencies = [
+ "hyscribe-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "hyscribe-plugin-editor-toolbar"
 version = "5.10.1"
 dependencies = [

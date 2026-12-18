@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# HyScribe Custom Code, a drop-in port for Simple Custom CSS and JS 3.56
+# (`custom-css-js`, by SilkyPress). The original:
+# https://downloads.wordpress.org/plugin/custom-css-js.3.56.zip,
+# SHA-256 ff35c85a6ee9929324c4d1a922aee4f2184d650e82fd28d878b9cc8f25787285.
+# Licence: its plugin header says "License: GPLv3" and its readme.txt
+# "License: GPLv3" with the URI of the GPL version 3; no file grants a later
+# version. So the port is GPL-3.0-only, not the repository's AGPL. What the
+# archive bundles, and what the port takes:
+# - its own PHP (custom-css-js.php, includes/): GPL-3.0-only; the front end
+#   printing, the tree it builds, its activation and its post type ported
+# - assets/codemirror: CodeMirror 5, MIT; not ported, not packaged
+# - assets/jquery.tipsy.js and tipsy.css (MIT), js.cookie.js (MIT),
+#   jquery-ui.css (MIT), its admin scripts, styles and images: not packaged
+# - languages/: its translations, GPL-3.0-only; not packaged
+# - readme.txt: packaged beside the component
+# No part is GPL-2.0-only, unlicensed or non-free.
+[package]
+name = "hyscribe-plugin-custom-code"
+description = "Simple Custom CSS and JS 3.56 ported as a HyScribe plugin component"
+version = "3.56.0"
+edition.workspace = true
+rust-version.workspace = true
+license = "GPL-3.0-only"
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The tree and the settings options cross the SDK as JSON, read in order.
+serde = { version = "=1.0.229", default-features = false, features = ["alloc"] }
+serde_json = { version = "=1.0.154", default-features = false, features = ["alloc"] }
+# Until the SDK is published, a checkout of HyScribe beside this repository.
+hyscribe-sdk = { path = "../../../../../HyScribe/crates/hyscribe-sdk" }
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"

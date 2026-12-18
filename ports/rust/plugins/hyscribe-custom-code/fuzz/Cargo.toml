@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# The port's fuzz targets. Need nightly:
+#   cargo +nightly fuzz run code
+#   cargo +nightly fuzz run json
+[package]
+name = "hyscribe-plugin-custom-code-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+hyscribe-plugin-custom-code = { path = ".." }
+
+[[bin]]
+name = "code"
+path = "fuzz_targets/code.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "json"
+path = "fuzz_targets/json.rs"
+test = false
+doc = false
+bench = false

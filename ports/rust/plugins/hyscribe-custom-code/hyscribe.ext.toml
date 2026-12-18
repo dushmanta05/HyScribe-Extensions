@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# HyScribe Custom Code's manifest (HyScribe's ADR 0022): it prints the
+# snippets Simple Custom CSS and JS saved, keeps their tree in step when a
+# post is trashed or restored, and registers the snippets' post type.
+
+[extension]
+kind = "plugin"
+id = "hyscribe-custom-code"
+version = "3.56"
+sdk = "0.8"
+replaces = "custom-css-js/custom-css-js.php"
+replaces_versions = "=3.56"
+compatibility = "partial"
+license = "GPL-3.0-only"
+name = "HyScribe Custom Code"
+description = "Drop-in port for Simple Custom CSS and JS. Prints the CSS, JavaScript and HTML snippets a site saved with it in the head and footer of its pages, the admin and the login screen."
+author = "HyScaler"
+author_uri = "https://hyscaler.com/"
+plugin_uri = "https://hyscribe.com/"
+
+[capabilities]
+options = ["custom-css-js-tree", "ccj-custom_codes_for_block_editor"]
+post_types = ["custom-css-js"]
+
+[options]
+read = ["ccj_settings"]
+
+[meta]
+read = ["options", "_active"]
+
+[roles]
+names = ["css_js_designer"]
+capabilities = ["edit_custom_css", "read_custom_css", "delete_custom_css", "edit_custom_csss", "edit_others_custom_csss", "publish_custom_csss", "delete_custom_csss", "delete_published_custom_csss", "delete_others_custom_csss", "edit_published_custom_csss"]
+
+[hooks]
+actions = ["wp_head", "wp_footer", "wp_body_open", "admin_head", "admin_footer", "login_head", "login_footer", "wp_enqueue_scripts", "trashed_post", "untrashed_post", "admin_init"]
+filters = ["plugin_action_links_custom-css-js/custom-css-js.php"]
