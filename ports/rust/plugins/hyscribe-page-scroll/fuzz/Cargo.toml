@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The port's fuzz targets. Need nightly:
+#   cargo +nightly fuzz run shortcode
+#   cargo +nightly fuzz run url
+#   cargo +nightly fuzz run option
+[package]
+name = "hyscribe-plugin-page-scroll-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+hyscribe-plugin-page-scroll = { path = ".." }
+
+[[bin]]
+name = "shortcode"
+path = "fuzz_targets/shortcode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "url"
+path = "fuzz_targets/url.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "option"
+path = "fuzz_targets/option.rs"
+test = false
+doc = false
+bench = false

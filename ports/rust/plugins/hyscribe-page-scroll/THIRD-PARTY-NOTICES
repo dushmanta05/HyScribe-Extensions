@@ -1,0 +1,7 @@
+Third party notices for the files of Page scroll to id 1.7.9 this package ships unchanged in public/.
+
+Page scroll to id is Copyright 2013 malihu (manos@malihu.gr), under the MIT License, whose text is public/license.txt. Its readme.txt states "License: The MIT License (MIT)" and its plugin header "License: MIT License (MIT)".
+
+public/js/page-scroll-to-id.min.js is the plugin's front end script (its jQuery plugin and its initialisation, minified). public/js/jquery.malihu.PageScroll2id-unbind-defer.js is the script that keeps other scripts off its links. public/js/admin.js, public/css/admin.css and public/css/admin-gen.css are its settings page's script and stylesheets. Its scroll easings are written in its own code after jQuery UI's names and carry no notice of a third party part; no file of this package does.
+
+The port's own code, in extension.wasm, is AGPL-3.0-or-later (LICENSE).

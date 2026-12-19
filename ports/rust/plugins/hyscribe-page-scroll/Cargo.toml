@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Page scroll to id 1.7.9 by malihu ported to HyScribe as a plugin component
+# (HyScribe's ADR 0022). The original, page-scroll-to-id.1.7.9.zip from
+# wordpress.org (SHA-256
+# 418f0c963937b390f0e2dd007dff30d198637291abd07b740a2fa51046139c0b), is
+# under the MIT License (its readme.txt: "License: The MIT License (MIT)";
+# its plugin header: "License: MIT License (MIT)"), which the port's
+# AGPL-3.0-or-later may take. What it holds, and whether the port takes it:
+# - its PHP (malihu-pagescroll2id.php, includes/, uninstall.php): MIT;
+#   ported in part
+# - js/page-scroll-to-id.min.js, js/jquery.malihu.PageScroll2id-unbind-defer.js,
+#   js/admin.js, css/admin.css, css/admin-gen.css and license.txt: MIT;
+#   packaged unchanged
+# - the unminified scripts, the block editor's files, the widget, the
+#   editor buttons, the help pages and the banner images: not packaged
+# Tested natively against the SDK's test host.
+[package]
+name = "hyscribe-plugin-page-scroll"
+description = "HyScribe Page Scroll: a drop-in port of Page scroll to id 1.7.9, as a HyScribe plugin component"
+version = "1.7.9"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The option and hook arguments cross the SDK as JSON, read in order
+# through serde's visitor.
+serde = { version = "=1.0.229", default-features = false, features = ["alloc"] }
+serde_json = { version = "=1.0.154", default-features = false, features = ["alloc"] }
+# Until the SDK is published, a checkout of HyScribe beside this repository.
+hyscribe-sdk = { path = "../../../../../HyScribe/crates/hyscribe-sdk" }
+
+# The workspace's lints, with `unsafe_code` denied rather than forbidden:
+# the component's exports, which the SDK's `plugin!` writes for wasm32 only,
+# are allowed it in that one module.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"

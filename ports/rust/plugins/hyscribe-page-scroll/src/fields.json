@@ -1,0 +1,492 @@
+[
+ [
+  "selector",
+  {
+   "value": "a[href*='#']:not([href='#'])",
+   "values": null,
+   "field_type": "text",
+   "label": "Selector(s)",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Set the links (in the form of <a href=\"https://www.w3.org/TR/css3-selectors/\" target=\"_blank\">CSS selectors</a>) that will scroll the page when clicked (default value: any link with a non-empty hash (<code>#</code>) value in its URL) <br /><small>In addition to selectors above, the plugin is enabled automatically on links (or links contained within elements) with class <code>ps2id</code></small> <br /><small><a class=\"button button-small mPS2id-show-option-common-values\" href=\"#\">Show common values</a><span>For all links: <code>a[href*='#']:not([href='#'])</code><br />For menu links only: <code>.menu-item a[href*='#']:not([href='#'])</code></span></small>",
+   "wrapper": null
+  }
+ ],
+ [
+  "autoSelectorMenuLinks",
+  {
+   "value": "true",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Enable on WordPress Menu links",
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Automatically enable the plugin on custom links (containing <code>#</code> in their URL) created in Appearance &rarr; Menus <br /><small>Requires WordPress version 3.6 or higher</small>",
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "excludeSelector",
+  {
+   "value": "a[href^='#tab-'], a[href^='#tabs-'], a[data-toggle]:not([data-toggle='tooltip']), a[data-slide], a[data-vc-tabs], a[data-vc-accordion], a.screen-reader-text.skip-link",
+   "values": null,
+   "field_type": "text",
+   "label": "",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": "selectors are excluded",
+   "description": "Set the links (in the form of <a href=\"https://www.w3.org/TR/css3-selectors/\" target=\"_blank\">CSS selectors</a>) that will be excluded from plugin&apos;s selectors (the plugin will not hanlde these links) <br /><small><a class=\"button button-small mPS2id-show-option-common-values\" href=\"#\">Show common values</a><span><code>a[href^='#tab-'], a[href^='#tabs-'], a[data-toggle]:not([data-toggle='tooltip']), a[data-slide], a[data-vc-tabs], a[data-vc-accordion], a.screen-reader-text.skip-link</code></span></small>",
+   "wrapper": null
+  }
+ ],
+ [
+  "scrollSpeed",
+  {
+   "value": 800,
+   "values": null,
+   "field_type": "text-integer",
+   "label": "Scroll duration",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": "milliseconds",
+   "description": "Scroll animation duration (i.e. scrolling speed) in milliseconds (1000 milliseconds equal 1 second)",
+   "wrapper": null
+  }
+ ],
+ [
+  "autoScrollSpeed",
+  {
+   "value": "true",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Auto-adjust scrolling duration",
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Enable to let the plugin fine-tune scrolling duration/speed according to target and page scroll position",
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "scrollEasing",
+  {
+   "value": "easeInOutQuint",
+   "values": "linear,swing,easeInQuad,easeOutQuad,easeInOutQuad,easeInCubic,easeOutCubic,easeInOutCubic,easeInQuart,easeOutQuart,easeInOutQuart,easeInQuint,easeOutQuint,easeInOutQuint,easeInExpo,easeOutExpo,easeInOutExpo,easeInSine,easeOutSine,easeInOutSine,easeInCirc,easeOutCirc,easeInOutCirc,easeInElastic,easeOutElastic,easeInOutElastic,easeInBack,easeOutBack,easeInOutBack,easeInBounce,easeOutBounce,easeInOutBounce",
+   "field_type": "select",
+   "label": "Scroll type/easing",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Scroll animation easing (<a href=\"http://manos.malihu.gr/page-scroll-to-id-for-wordpress/#ps2id-duration-easings-demo\" target=\"_blank\">visual representation &amp; demo of all easing types</a>)",
+   "wrapper": null
+  }
+ ],
+ [
+  "scrollingEasing",
+  {
+   "value": "easeOutQuint",
+   "values": "linear,swing,easeInQuad,easeOutQuad,easeInOutQuad,easeInCubic,easeOutCubic,easeInOutCubic,easeInQuart,easeOutQuart,easeInOutQuart,easeInQuint,easeOutQuint,easeInOutQuint,easeInExpo,easeOutExpo,easeInOutExpo,easeInSine,easeOutSine,easeInOutSine,easeInCirc,easeOutCirc,easeInOutCirc,easeInElastic,easeOutElastic,easeInOutElastic,easeInBack,easeOutBack,easeInOutBack,easeInBounce,easeOutBounce,easeInOutBounce",
+   "field_type": "select",
+   "label": "",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Alternative animation easing (applied when a link is clicked while the page is animated/scrolling)",
+   "wrapper": null
+  }
+ ],
+ [
+  "forceScrollEasing",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Force scroll type/easing",
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Enable if the selected animation easing does not seem to take effect and/or there's conflict with other easing libraries and plugins",
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "pageEndSmoothScroll",
+  {
+   "value": "true",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "Scroll behavior",
+   "checkbox_label": "Always scroll smoothly when reaching the end of the page/document",
+   "radio_labels": null,
+   "field_info": null,
+   "description": null,
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "stopScrollOnUserAction",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Stop page scrolling on mouse-wheel or touch-swipe",
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Enable if you want to stop page scrolling when the user tries to scroll the page manually (e.g. via mouse-wheel or touch-swipe)",
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "autoCorrectScroll",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Verify target position and readjust scrolling (if necessary), after scrolling animation is complete",
+   "radio_labels": null,
+   "field_info": null,
+   "description": null,
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "autoCorrectScrollExtend",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Extend target position verification and scrolling adjustment for lazy-load scripts (images, iframes etc.) and changes in document's length",
+   "radio_labels": null,
+   "field_info": null,
+   "description": null,
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "layout",
+  {
+   "value": "vertical",
+   "values": "vertical,horizontal,auto",
+   "field_type": "radio",
+   "label": "Page layout",
+   "checkbox_label": null,
+   "radio_labels": "vertical|horizontal|auto",
+   "field_info": null,
+   "description": "Restrict page scrolling to top-bottom (vertical) or left-right (horizontal) accordingly. For both vertical and horizontal scrolling select <code>auto</code> <br /><small>Please note that \"Layout\" option does not transform your theme&#8217;s templates layout (i.e. it won&#8217;t change your theme/page design from vertical to horizontal).</small>",
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "offset",
+  {
+   "value": 0,
+   "values": null,
+   "field_type": "text",
+   "label": "Offset",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": "pixels",
+   "description": "Offset scroll-to position by x amount of pixels (positive or negative) or by <a href=\"https://www.w3.org/TR/css3-selectors/\" target=\"_blank\">selector</a> (e.g. <code>#navigation-menu</code>)",
+   "wrapper": null
+  }
+ ],
+ [
+  "dummyOffset",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Auto-generate <code>#ps2id-dummy-offset</code> element",
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Enable if you want the plugin to create a hidden element and use its selector as offset. The element that will be created is: <code>#ps2id-dummy-offset</code> <br /><small>You should use the <code>#ps2id-dummy-offset</code> value in the <b>Offset</b> option above. You should then use the same selector/value and in your CSS and give it a height equal to the amount of offset you want.</small>",
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "highlightSelector",
+  {
+   "value": "",
+   "values": null,
+   "field_type": "text",
+   "label": "Highlight selector(s)",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Set the links (in the form of <a href=\"https://www.w3.org/TR/css3-selectors/\" target=\"_blank\">CSS selectors</a>) that will be eligible for highlighting (leave empty to highlight all)",
+   "wrapper": null
+  }
+ ],
+ [
+  "clickedClass",
+  {
+   "value": "mPS2id-clicked",
+   "values": null,
+   "field_type": "text",
+   "label": "Classes &amp; highlight options",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": "class name",
+   "description": "Class of the clicked link. You can use this class (e.g. <code>.mPS2id-clicked</code>) in your CSS to style the clicked link.",
+   "wrapper": null
+  }
+ ],
+ [
+  "targetClass",
+  {
+   "value": "mPS2id-target",
+   "values": null,
+   "field_type": "text",
+   "label": "",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": "class name",
+   "description": "Class of the (current) target element. You can use this class (e.g. <code>.mPS2id-target</code>) in your CSS to style the highlighted target element(s). <br />If multiple elements are highlighted, you can use the <code>-first</code> or <code>-last</code> suffix in the class name (e.g. <code>.mPS2id-target-first</code>, <code>.mPS2id-target-last</code>) to style the first or last highlighted element accordingly",
+   "wrapper": null
+  }
+ ],
+ [
+  "highlightClass",
+  {
+   "value": "mPS2id-highlight",
+   "values": null,
+   "field_type": "text",
+   "label": "",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": "class name",
+   "description": "Class of the (current) highlighted link. You can use this class (e.g. <code>.mPS2id-highlight</code>) in your CSS to style the highlighted link(s). <br />If multiple links are highlighted, you can use the <code>-first</code> or <code>-last</code> suffix in the class name (e.g. <code>.mPS2id-highlight-first</code>, <code>.mPS2id-highlight-last</code>) to style the first or last highlighted links accordingly",
+   "wrapper": null
+  }
+ ],
+ [
+  "forceSingleHighlight",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Allow only one highlighted element at a time",
+   "radio_labels": null,
+   "field_info": null,
+   "description": null,
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "keepHighlightUntilNext",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Keep the current element highlighted until the next one comes into view (i.e. always keep at least one element highlighted)",
+   "radio_labels": null,
+   "field_info": null,
+   "description": null,
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "highlightByNextTarget",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Highlight by next target",
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Set targets length according to their next adjacent target position (useful when target elements have zero dimensions)",
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "appendHash",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "Links behavior",
+   "checkbox_label": "Append the clicked link&#8217;s hash value (e.g. <code>#id</code>) to browser&#8217;s URL/address bar",
+   "radio_labels": null,
+   "field_info": null,
+   "description": null,
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "scrollToHash",
+  {
+   "value": "true",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Scroll from/to different pages (i.e. scroll to target when page loads)",
+   "radio_labels": null,
+   "field_info": null,
+   "description": null,
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "scrollToHashForAll",
+  {
+   "value": "true",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Enable different pages scrolling on all links (even the ones that are not handled by the plugin)",
+   "radio_labels": null,
+   "field_info": null,
+   "description": null,
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "scrollToHashDelay",
+  {
+   "value": 0,
+   "values": null,
+   "field_type": "text-integer",
+   "label": "",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": "milliseconds delay for scrolling to target on page load",
+   "description": null,
+   "wrapper": null
+  }
+ ],
+ [
+  "scrollToHashUseElementData",
+  {
+   "value": "true",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Use element&apos;s custom offset (if it exists) when scrolling from/to different pages.",
+   "radio_labels": null,
+   "field_info": null,
+   "description": null,
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "scrollToHashRemoveUrlHash",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Remove URL hash (i.e. the <code>#some-id</code> part in browser&apos;s address bar) when scrolling from/to different pages.",
+   "radio_labels": null,
+   "field_info": null,
+   "description": null,
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "disablePluginBelow",
+  {
+   "value": 0,
+   "values": null,
+   "field_type": "text",
+   "label": "Disable plugin below",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": "screen-size",
+   "description": "Set the width,height screen-size (in pixels), below which the plugin will be disabled (e.g. <code>1024</code> or <code>1024,600</code>)",
+   "wrapper": null
+  }
+ ],
+ [
+  "adminDisplayWidgetsId",
+  {
+   "value": "true",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "Administration",
+   "checkbox_label": "Display widgets id attribute",
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Show the id attribute of each widget in Appearance &rarr; Widgets",
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "adminTinyMCEbuttons",
+  {
+   "value": "true",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Enable insert link/target buttons in post visual editor",
+   "radio_labels": null,
+   "field_info": null,
+   "description": "<small>Requires WordPress version 3.9 or higher</small>",
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "unbindUnrelatedClickEvents",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "Advanced options",
+   "checkbox_label": "Prevent other scripts from handling plugin&#8217;s links (if possible)",
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Enable if another plugin or a theme script handles page scrolling and conflicts with \"Page scroll to id\" (removes other scripts js click events from the links)",
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "unbindUnrelatedClickEventsSelector",
+  {
+   "value": "",
+   "values": null,
+   "field_type": "text",
+   "label": "",
+   "checkbox_label": null,
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Prevent other scripts from handling plugin&#8217;s links selector(s) <br /><small>Requires PHP version 5.3 or higher</small>",
+   "wrapper": null
+  }
+ ],
+ [
+  "normalizeAnchorPointTargets",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Normalize anchor-point targets",
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Force zero dimensions (via CSS) on targets created with <code>[ps2id]</code> shortcode",
+   "wrapper": "fieldset"
+  }
+ ],
+ [
+  "encodeLinks",
+  {
+   "value": "false",
+   "values": null,
+   "field_type": "checkbox",
+   "label": "",
+   "checkbox_label": "Encode unicode characters on links URL",
+   "radio_labels": null,
+   "field_info": null,
+   "description": "Enable if you have links that have encoded unicode characters (e.g. on internationalized domain names) in their URL",
+   "wrapper": "fieldset"
+  }
+ ]
+]

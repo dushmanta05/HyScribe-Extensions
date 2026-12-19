@@ -358,6 +358,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "hyscribe-plugin-page-scroll"
+version = "1.7.9"
+dependencies = [
+ "hyscribe-sdk",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "hyscribe-plugin-quick-clone"
 version = "4.5.9"
 dependencies = [
