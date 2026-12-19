@@ -128,13 +128,19 @@ fn site(host: &Host<ContactForm7>) -> Vec<(String, u64)> {
 fn submissions_answer_and_mail_as_php_s() {
     let host = Host::<ContactForm7>::new();
     let forms = site(&host);
+    let fired = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+    let held = fired.clone();
+    host.add("wpcf7_before_send_mail", 10, move |args| {
+        held.borrow_mut().push(args);
+        Value::Null
+    });
     let mut cases = 0;
     for line in SUBMIT.lines().filter(|line| line.starts_with("case\t")) {
         let f: Vec<&str> = line.split('\t').collect();
         let id = forms.iter().find(|(key, _)| key == f[1]).unwrap().1;
         let flat = Json::parse(&unhex(f[3])).unwrap();
         let unit_tag = flat.get("_wpcf7_unit_tag").unwrap().string();
-        let answer: serde_json::Value = serde_json::from_str(&unhex(f[5])).unwrap();
+        let php: serde_json::Value = serde_json::from_str(&unhex(f[5])).unwrap();
         let signed: Vec<String> = serde_json::from_str(&unhex(f[7])).unwrap();
         host.state(|state| {
             state.values.clear();
@@ -145,7 +151,7 @@ fn submissions_answer_and_mail_as_php_s() {
                     "wp_hash{:?}",
                     [Value::from(data.as_str()), Value::from("wpcf7_submission")]
                 );
-                let hash = answer["posted_data_hash"].as_str().unwrap();
+                let hash = php["posted_data_hash"].as_str().unwrap();
                 let hash = if hash.is_empty() { "unshown" } else { hash };
                 state.values.insert(key, Value::Text(hash.into()));
             }
@@ -176,6 +182,27 @@ fn submissions_answer_and_mail_as_php_s() {
             let headers: Vec<&str> = headers.map(|h| h.as_str().unwrap()).collect();
             assert_eq!(got.headers, headers);
             assert!(got.attachments.is_empty() && php["attachments"] == serde_json::json!([]));
+        }
+        let fired = fired.take();
+        let status = php["status"].as_str().unwrap();
+        let mailed = ["mail_sent", "mail_failed"].contains(&status);
+        assert_eq!(fired.len(), usize::from(mailed), "{line}");
+        if let [args] = fired.as_slice() {
+            let Value::Json(form) = &args[0] else {
+                panic!()
+            };
+            let form: serde_json::Value = serde_json::from_str(form).unwrap();
+            assert_eq!(form["id"], id);
+            assert_eq!(args[1], Value::Bool(false));
+            let Value::Json(submission) = &args[2] else {
+                panic!()
+            };
+            let submission: serde_json::Value = serde_json::from_str(submission).unwrap();
+            assert_eq!(submission["posted_data_hash"], php["posted_data_hash"]);
+            assert_eq!(submission["uploaded_files"], serde_json::json!({}));
+            let posted = submission["posted_data"].as_object().unwrap();
+            assert!(posted.keys().all(|key| !key.starts_with('_')), "{line}");
+            assert!(form["form_tags"].as_array().unwrap().len() > 1);
         }
         cases += 1;
     }
@@ -266,6 +293,49 @@ fn what_cannot_finish_as_php_answers_501() {
     assert!(not_ported(submit()), "a file field");
     host.state(|state| state.fails.insert("query.get-post"));
     assert!(create_feedback(request("multipart/form-data", id, "u")).is_err());
+}
+
+#[test]
+fn the_hook_fires_before_the_mail_even_when_none_is_sent() {
+    let host = Host::<ContactForm7>::new();
+    let forms = site(&host);
+    let id = forms[0].1;
+    let order = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+    let held = order.clone();
+    host.add("wpcf7_before_send_mail", 10, move |args| {
+        let Value::Json(form) = &args[0] else {
+            panic!()
+        };
+        held.borrow_mut().push(form.clone());
+        Value::Null
+    });
+    let fields = serde_json::json!({
+        "your-name": "Ann", "your-email": "ann@example.com", "your-subject": "Hi",
+        "your-message": "Hello", "_wpcf7_unit_tag": "u",
+    });
+    host.state(|state| {
+        state.post = fields.to_string();
+        state.server = [
+            ("REMOTE_ADDR".into(), Some(b"127.0.0.1".to_vec())),
+            ("HTTP_USER_AGENT".into(), Some(b"agent".to_vec())),
+        ]
+        .into();
+        state
+            .values
+            .insert("wp_hash".into(), Value::Text("h".into()));
+        let demo = vec![Value::Text("demo_mode: on".into())];
+        state
+            .meta
+            .insert((ObjectKind::Post, id, "_additional_settings".into()), demo);
+    });
+    let answer = create_feedback(request("multipart/form-data", id, "u"));
+    assert!(matches!(answer, Ok(Value::Json(got)) if got.contains("\"demo_mode\":true")));
+    assert!(host.state(|state| state.mails.is_empty()));
+    let fired = order.take();
+    assert_eq!(fired.len(), 1);
+    let form: serde_json::Value = serde_json::from_str(&fired[0]).unwrap();
+    assert_eq!(form["locale"], "en_US");
+    assert_eq!(form["form_tags"][0]["basetype"], "text");
 }
 
 #[test]

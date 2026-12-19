@@ -316,6 +316,11 @@ impl<'a> Submission<'a> {
         Ok(submission)
     }
 
+    /// `scan_form_tags()` of the form.
+    pub(crate) fn tags(&self) -> &[FormTag] {
+        &self.tags
+    }
+
     /// The first form-tag named `name`.
     pub(crate) fn tag(&self, name: &str) -> Option<&FormTag> {
         self.tags.iter().find(|tag| tag.name == name)

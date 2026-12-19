@@ -9,13 +9,14 @@ use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
 use hyscribe_sdk::i18n::translate;
-use hyscribe_sdk::{Value, auth, rest};
+use hyscribe_sdk::mail::Message;
+use hyscribe_sdk::{Value, auth, hooks, rest};
 
 use crate::form::ContactForm;
 use crate::json::Json;
 use crate::mail::compose;
 use crate::submission::{Submission, sanitize_unit_tag};
-use crate::{Answer, post_id, why};
+use crate::{Answer, ContactForm7, post_id, why};
 
 /// The namespace.
 pub(crate) const NAMESPACE: &str = "contact-form-7/v1";
@@ -62,7 +63,9 @@ fn submit(form: &ContactForm) -> Result<Vec<(String, Json)>, String> {
     let mut result = Vec::from([("contact_form_id".into(), id)]);
     let (shown, message, hash) = match status {
         "" => {
-            let (status, message) = mail_status(send(form, &submission)?);
+            let mails = compose_all(form, &submission)?;
+            before_send_mail(form, &submission);
+            let (status, message) = mail_status(send(&mails)?);
             (status, message, submission.posted_data_hash.clone())
         }
         status => (status, message, String::new()),
@@ -79,23 +82,60 @@ fn submit(form: &ContactForm) -> Result<Vec<(String, Json)>, String> {
     Ok(result)
 }
 
-/// `mail()`: the mail, then `mail_2` when active, both composed first;
-/// none in demo mode or with `skip_mail`.
-fn send(form: &ContactForm, submission: &Submission<'_>) -> Result<bool, String> {
+/// The mails `mail()` sends: the mail, then `mail_2` when active, both
+/// composed first; none in demo mode or with `skip_mail`.
+fn compose_all(form: &ContactForm, submission: &Submission<'_>) -> Result<Vec<Message>, String> {
     if form.is_true("demo_mode") || form.is_true("skip_mail") {
-        return Ok(true);
+        return Ok(Vec::new());
     }
-    let mail = compose(submission, &form.mail)?;
-    let active = form.mail_2.get("active").is_some_and(Json::truthy);
-    let mail_2 = active
-        .then(|| compose(submission, &form.mail_2))
-        .transpose()?;
-    let sent = hyscribe_sdk::mail::send(&mail).map_err(why)?;
-    if let Some(mail_2) = mail_2.filter(|_| sent) {
-        // PHP ignores whether `mail_2` was sent.
-        let _ignored = hyscribe_sdk::mail::send(&mail_2);
+    let mut mails = Vec::from([compose(submission, &form.mail)?]);
+    if form.mail_2.get("active").is_some_and(Json::truthy) {
+        mails.push(compose(submission, &form.mail_2)?);
+    }
+    Ok(mails)
+}
+
+/// `mail()`: whether the first mail went; PHP ignores whether `mail_2` did.
+fn send(mails: &[Message]) -> Result<bool, String> {
+    let Some((mail, rest)) = mails.split_first() else {
+        return Ok(true);
+    };
+    let sent = hyscribe_sdk::mail::send(mail).map_err(why)?;
+    for mail in rest.iter().filter(|_| sent) {
+        let _ignored = hyscribe_sdk::mail::send(mail);
     }
     Ok(sent)
+}
+
+/// `before_send_mail()`: `wpcf7_before_send_mail` with the form, `$abort`
+/// and the submission as JSON, as PHP's objects cannot cross. `$abort` is
+/// passed as false and not read back.
+fn before_send_mail(form: &ContactForm, submission: &Submission<'_>) {
+    let tags = submission.tags().iter().map(|tag| {
+        Json::map(Vec::from([
+            ("type", Json::text(&tag.kind)),
+            ("basetype", Json::text(&tag.basetype)),
+            ("name", Json::text(&tag.name)),
+        ]))
+    });
+    let contact_form = Json::map(Vec::from([
+        ("id", Json::Number(form.id.to_string())),
+        ("title", Json::text(&form.title)),
+        ("locale", Json::text(&form.locale)),
+        ("form_tags", Json::List(tags.collect())),
+    ]));
+    let posted = Json::Map(submission.posted.clone());
+    let submission = Json::map(Vec::from([
+        ("posted_data", posted),
+        ("uploaded_files", Json::Map(Vec::new())),
+        ("posted_data_hash", Json::text(&submission.posted_data_hash)),
+    ]));
+    let args = [
+        Value::Json(contact_form.encode()),
+        Value::Bool(false),
+        Value::Json(submission.encode()),
+    ];
+    hooks::fire::<ContactForm7>("wpcf7_before_send_mail", &args);
 }
 
 /// The status and message of a submission whose mail was sent or not.

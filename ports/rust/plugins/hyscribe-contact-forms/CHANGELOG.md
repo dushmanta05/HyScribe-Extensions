@@ -4,6 +4,7 @@ Every release note of this port carries the credit line below.
 
 ## Unreleased
 
+- A valid submission fires `wpcf7_before_send_mail` before its mail is sent, as Contact Form 7 does, so other plugins (HyScribe Form Entries) can act on it. PHP's objects cannot cross to another extension, so its three arguments are plain values: the form as JSON (`id`, `title`, `locale` and `form_tags`, each with its `type`, `basetype` and `name`), `$abort` as `false`, which is not read back, and the submission as JSON (`posted_data`, `uploaded_files`, empty as file fields are not ported, and `posted_data_hash`). The mails are composed before the hook fires.
 - The shortcode prints its form on a block theme's page: where the host cannot say whether the page is in the loop (a block template has none), the form is printed as outside it, in place of failing.
 
 ## 6.2.6 (2026-12-06)
