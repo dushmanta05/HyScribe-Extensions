@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The port's fuzz targets. Need nightly:
+#   cargo +nightly fuzz run unserialize
+#   cargo +nightly fuzz run json
+#   cargo +nightly fuzz run url
+[package]
+name = "hyscribe-plugin-form-entries-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+hyscribe-plugin-form-entries = { path = ".." }
+
+[[bin]]
+name = "unserialize"
+path = "fuzz_targets/unserialize.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "json"
+path = "fuzz_targets/json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "url"
+path = "fuzz_targets/url.rs"
+test = false
+doc = false
+bench = false

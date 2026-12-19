@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Contact Form CFDB7's manifest (HyScribe's ADR 0022): its options, the
+# contact forms it lists, the capability it gives administrators, its
+# table and the hooks it adds to.
+
+[extension]
+kind = "plugin"
+id = "hyscribe-form-entries"
+version = "1.4.5"
+sdk = "0.8"
+replaces = "contact-form-cfdb7/contact-form-cfdb-7.php"
+replaces_versions = "=1.4.5"
+compatibility = "partial"
+license = "AGPL-3.0-or-later"
+name = "HyScribe Form Entries"
+description = "Drop-in port for Contact Form CFDB7. Saves each Contact Form 7 submission to the database and lists, shows and exports the entries."
+author = "HyScaler"
+author_uri = "https://hyscaler.com/"
+plugin_uri = "https://hyscribe.com/"
+
+[capabilities]
+options = ["cfdb7_view_install_date", "cfdb7_csv_delimiter"]
+post_types = ["wpcf7_contact_form"]
+
+[roles]
+capabilities = ["cfdb7_access"]
+
+[database]
+own = ["db7_forms"]
+
+[hooks]
+actions = ["init", "wpcf7_before_send_mail", "load-toplevel_page_cfdb7-list", "admin_enqueue_scripts"]
+filters = ["plugin_action_links_contact-form-cfdb7/contact-form-cfdb-7.php", "cfdb7_csv_delimiter"]
