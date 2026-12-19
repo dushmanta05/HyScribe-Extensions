@@ -1,0 +1,5 @@
+<link rel='stylesheet' id='getwid-blocks-common-css' href='%site%/wp-content/plugins/getwid/assets/common-styles/style.css?ver=3.0.4' media='all' />
+<style id="getwid-blocks-common-inline-css">
+.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 900px;}
+/*# sourceURL=getwid-blocks-common-inline-css */
+</style>

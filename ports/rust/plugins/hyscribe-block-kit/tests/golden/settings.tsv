@@ -1,0 +1,54 @@
+width	900	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 900px;}
+width	1e3	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 1000px;}
+width	12.5	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 12.5px;}
+width	 12.5	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 12.5px;}
+width	12.5 	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 12.5px;}
+width	\t7\n	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 7px;}
+width	+5	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 5px;}
+width	-5	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: -5px;}
+width	.5	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 0.5px;}
+width	5.	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 5px;}
+width	0	
+width	0.0	
+width	-0	
+width	abc	
+width	12px	
+width	1e	
+width	1e+3	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 1000px;}
+width	1E-5	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 1.0E-5px;}
+width	0.0001	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 0.0001px;}
+width	0.00012345678901234	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 0.00012345678901234px;}
+width	123456789012345678	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 1.2345678901235E+17px;}
+width	99999999999999	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 99999999999999px;}
+width	100000000000000	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 1.0E+14px;}
+width	1.5e300	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 1.5E+300px;}
+width	1e999	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: INFpx;}
+width	-1e999	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: -INFpx;}
+width	0x1A	
+width		
+width	.	
+width	+	
+width	1_000	
+width	3.14159265358979323	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 3.1415926535898px;}
+width	123456.789012345678	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 123456.78901235px;}
+width	0.1	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 0.1px;}
+width	2.5e-7	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 2.5E-7px;}
+width	-0.000001	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: -1.0E-6px;}
+width	1e14	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 1.0E+14px;}
+width	12345678901234.5	.wp-block-getwid-section .wp-block-getwid-section__wrapper .wp-block-getwid-section__inner-wrapper{max-width: 12345678901234px;}
+smooth	1	body{overflow-x:hidden;}.getwid-anim{visibility:hidden;}
+smooth	0	
+smooth		
+smooth	0.0	body{overflow-x:hidden;}.getwid-anim{visibility:hidden;}
+smooth	false	body{overflow-x:hidden;}.getwid-anim{visibility:hidden;}
+smooth	yes	body{overflow-x:hidden;}.getwid-anim{visibility:hidden;}
+disabled	1	yes
+disabled	0	no
+disabled		no
+disabled	true	yes
+disabled	false	no
+disabled	FALSE	no
+disabled	False	no
+disabled	no	yes
+disabled	off	yes
+disabled	0.0	yes

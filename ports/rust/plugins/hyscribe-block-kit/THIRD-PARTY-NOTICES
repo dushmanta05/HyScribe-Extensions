@@ -1,0 +1,17 @@
+Third party notices for the files of Getwid 3.0.4 this package ships unchanged in public/.
+
+public/assets/ (the common stylesheet, the Media & Text Slider, Testimonial and Banner blocks' stylesheets and the slider's view script) is Getwid's own compiled front end. Getwid's plugin header and readme.txt state "License: GPLv2 or later" (http://www.gnu.org/licenses/gpl-2.0.html); its readme.txt reads "Getwid, Copyright (C) 2019, MotoPress https://motopress.com/ Getwid plugin is distributed under the terms of the GNU GPL."
+
+public/vendors/slick/ is Slick 1.9.0 (slick.min.js, slick.min.css, slick-theme.min.css, its font and loader image), Copyright (c) 2017 Ken Wheeler, under the MIT licence below, as Getwid's readme.txt credits it.
+
+public/vendors/animate.css/animate.min.css is Animate.css 3.7.0, Copyright (c) 2018 Daniel Eden, under the MIT licence below, as its header and Getwid's readme.txt state.
+
+The MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Getwid's readme.txt also credits Font Awesome Free (icons CC BY 4.0, fonts SIL OFL 1.1, code MIT), React FontIconPicker, ImagesLoaded, Wow.js, CountUp.js and Waypoints.js (MIT) for its other blocks and its editor. None of them is in this package.

@@ -1,0 +1,13 @@
+<link rel='stylesheet' id='getwid-media-text-slider-style-4-rtl-css' href='%site%/wp-content/plugins/getwid/assets/blocks/media-text-slider/media-text-slider/style-index.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='slick-css' href='%site%/wp-content/plugins/getwid/vendors/slick/slick/slick.min.css?ver=1.9.0' media='all' />
+<link rel='stylesheet' id='slick-theme-css' href='%site%/wp-content/plugins/getwid/vendors/slick/slick/slick-theme.min.css?ver=1.9.0' media='all' />
+<link rel='stylesheet' id='animate-css' href='%site%/wp-content/plugins/getwid/vendors/animate.css/animate.min.css?ver=3.7.0' media='all' />
+<link rel='stylesheet' id='getwid-blocks-common-rtl-css' href='%site%/wp-content/plugins/getwid/assets/common-styles/style-rtl.css?ver=3.0.4' media='all' />
+<script id="jquery-core-js" src="%site%/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="%site%/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+<script data-wp-strategy="defer" defer id="getwid-media-text-slider-view-script-3-js" src="%site%/wp-content/plugins/getwid/assets/blocks/media-text-slider/media-text-slider/view.js?ver=d8ca71cc1ae7f7abeaec"></script>
+<script id="slick-js-before">
+window.Getwid = window.Getwid || {}; window.Getwid = {...window.Getwid, ...{"isRTL":true}};
+//# sourceURL=slick-js-before
+</script>
+<script id="slick-js" src="%site%/wp-content/plugins/getwid/vendors/slick/slick/slick.min.js?ver=1.9.0"></script>

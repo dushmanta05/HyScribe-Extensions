@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Getwid 3.0.4 (wordpress.org slug getwid) ported to HyScribe as a plugin
+# component (HyScribe's ADR 0022), scoped to the front end of its Media &
+# Text Slider, Testimonial and Banner blocks. The original,
+# getwid.3.0.4.zip from wordpress.org (SHA-256
+# 7198fa4653d50503fdc49cd4c5a923be7a6d7ba7f3ffd9c7bd5d052283b72864), states
+# "License: GPLv2 or later" with the URI
+# http://www.gnu.org/licenses/gpl-2.0.html in its plugin header (getwid.php)
+# and its readme.txt, whose Copyright section reads "Getwid, Copyright (C)
+# 2019, MotoPress https://motopress.com/ Getwid plugin is distributed under
+# the terms of the GNU GPL." The port may therefore be AGPL-3.0-or-later
+# (ADR 0004). What the archive bundles, each with its licence and whether
+# the port takes it:
+# - its own PHP (includes/): "GPLv2 or later" with the plugin; the front end
+#   hooks of the three blocks and the common stylesheet are ported
+# - its compiled block styles and scripts (assets/): "GPLv2 or later" with the
+#   plugin; those of the three blocks and assets/common-styles are packaged
+#   unchanged (public.sha256, checked by build.sh)
+# - vendors/slick (Slick 1.9.0, Ken Wheeler, MIT), with its font and loader
+#   image: packaged unchanged
+# - vendors/animate.css (Animate.css 3.7.0, Daniel Eden, MIT): packaged
+#   unchanged
+# - vendors/fontawesome-free (Font Awesome Free: icons CC BY 4.0, fonts SIL
+#   OFL 1.1, code MIT), wow.js, countup.js, waypoints, tippy.js, popper,
+#   mp-fancybox, lodash.unescape, the Mailchimp API library: used by other
+#   blocks or the editor; not taken
+# Tested natively against the SDK's test host.
+[package]
+name = "hyscribe-plugin-block-kit"
+description = "HyScribe Block Kit: a drop-in port of the front end of Getwid 3.0.4's Media & Text Slider, Testimonial and Banner blocks, as a HyScribe plugin component"
+version = "3.0.4"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Until the SDK is published, a checkout of HyScribe beside this repository.
+hyscribe-sdk = { path = "../../../../../HyScribe/crates/hyscribe-sdk" }
+
+# The workspace's lints, with `unsafe_code` denied rather than forbidden:
+# the component's exports, which the SDK's `plugin!` writes for wasm32 only,
+# are allowed it in that one module.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
