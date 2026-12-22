@@ -105,6 +105,24 @@ add_action(
 		gp_calls( 'get', array( array( 'get_post_type' ), array( 'get_comments_number' ), array( 'get_the_title' ), array( 'get_permalink' ), array( 'get_the_date', 'c' ), array( 'get_the_date' ), array( 'get_the_author' ), array( 'get_the_category_list', ', ' ), array( 'get_the_tag_list', '', ', ' ), array( 'get_the_post_thumbnail', null, 'full' ) ) );
 		gp_fact( 'get', 'get_author_posts_url', array(), get_author_posts_url( get_the_author_meta( 'ID' ) ) );
 		gp_printed( array( array( 'post_class' ), array( 'the_excerpt' ), array( 'the_content' ), array( 'the_post_thumbnail', 'full' ) ) );
+		// The theme's filters over fixed input, as the test calls them.
+		gp_fact( 'filter', 'excerpt_more', array(), apply_filters( 'excerpt_more', ' [&hellip;]' ) );
+		gp_fact( 'filter', 'the_content_more_link', array(), apply_filters( 'the_content_more_link', '<a class="more-link">More</a>', 'More' ) );
+		$parent = (object) array( 'classes' => array( 'menu-item', 'menu-item-has-children' ) );
+		$leaf   = (object) array( 'classes' => array( 'menu-item' ) );
+		foreach ( array( 'primary', 'other' ) as $location ) {
+			$menu = (object) array( 'theme_location' => $location, 'container_class' => 'main-nav' );
+			foreach ( array( 0, 1 ) as $depth ) {
+				gp_fact( 'filter', 'nav_menu_item_title', array( $location, $depth ), apply_filters( 'nav_menu_item_title', 'Item', $parent, $menu, $depth ) );
+			}
+			gp_fact( 'filter', 'nav_menu_link_attributes', array( $location ), apply_filters( 'nav_menu_link_attributes', array( 'href' => '#' ), $parent, $menu, 0 ) );
+		}
+		$other = (object) array( 'theme_location' => 'primary', 'container_class' => 'other' );
+		gp_fact( 'filter', 'nav_menu_item_title', array( 'other-container', 0 ), apply_filters( 'nav_menu_item_title', 'Item', $parent, $other, 0 ) );
+		gp_fact( 'filter', 'nav_menu_item_title', array( 'leaf', 0 ), apply_filters( 'nav_menu_item_title', 'Item', $leaf, (object) array( 'theme_location' => 'primary', 'container_class' => 'main-nav' ), 0 ) );
+		gp_fact( 'filter', 'nav_menu_link_attributes', array( 'other-container' ), apply_filters( 'nav_menu_link_attributes', array( 'href' => '#' ), $parent, $other, 0 ) );
+		gp_fact( 'filter', 'navigation_markup_template', array(), apply_filters( 'navigation_markup_template', '<nav class="navigation %1$s">%3$s</nav>', 'pagination' ) );
+		gp_fact( 'filter', 'img_caption_shortcode_width', array(), apply_filters( 'img_caption_shortcode_width', 310, array(), '' ) );
 	},
 	10,
 	2

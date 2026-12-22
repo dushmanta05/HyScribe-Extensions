@@ -665,3 +665,126 @@ fn the_theme_setup_is_php_s() {
         }
     });
 }
+
+/// A `filter` fact's value as PHP printed it.
+fn filtered(page: &Page, name: &str, args: &str) -> Value {
+    let found = page
+        .facts
+        .iter()
+        .find(|f| f[0] == "filter" && f[1] == name && f[2] == args);
+    value(&found.unwrap()[3])
+}
+
+/// A token's text, for the arguments of a `filter` fact.
+fn token(text: &str) -> String {
+    format!(
+        "s{}",
+        text.bytes().map(|b| format!("{b:02x}")).collect::<String>()
+    )
+}
+
+#[test]
+fn the_theme_s_filters_answer_as_php_s() {
+    for page in pages()
+        .iter()
+        .filter(|page| page.facts.iter().any(|f| f[0] == "filter"))
+    {
+        let (host, _) = host(page);
+        let text = |t: &str| Value::Text(t.into());
+        let json = |t: &str| Value::Json(t.into());
+        let php_text = |v: Value| match v {
+            Value::Text(t) => t,
+            other => Php::from_value(&other).to_php_string(),
+        };
+        let ours = host.filter("excerpt_more", text(" [&hellip;]"), &[]);
+        let (ours, php) = (php_text(ours), php_text(filtered(page, "excerpt_more", "")));
+        assert!(matches(ours.as_bytes(), php.as_bytes()), "{ours} {php}");
+        let ours = host.filter(
+            "the_content_more_link",
+            text("<a class=\"more-link\">More</a>"),
+            &[text("More")],
+        );
+        let (ours, php) = (
+            php_text(ours),
+            php_text(filtered(page, "the_content_more_link", "")),
+        );
+        assert!(matches(ours.as_bytes(), php.as_bytes()), "{ours} {php}");
+        let parent = json(r#"{"classes":["menu-item","menu-item-has-children"]}"#);
+        let leaf = json(r#"{"classes":["menu-item"]}"#);
+        for location in ["primary", "other"] {
+            let menu = json(&format!(
+                r#"{{"theme_location":"{location}","container_class":"main-nav"}}"#
+            ));
+            for depth in [0, 1] {
+                let ours = host.filter(
+                    "nav_menu_item_title",
+                    text("Item"),
+                    &[parent.clone(), menu.clone(), Value::Int(depth)],
+                );
+                let php = filtered(
+                    page,
+                    "nav_menu_item_title",
+                    &format!("{},i{depth}", token(location)),
+                );
+                assert_eq!(
+                    php_text(ours),
+                    php_text(php),
+                    "{} {location} {depth}",
+                    page.options
+                );
+            }
+            let ours = host.filter(
+                "nav_menu_link_attributes",
+                json(r##"{"href":"#"}"##),
+                &[parent.clone(), menu.clone(), Value::Int(0)],
+            );
+            let php = filtered(page, "nav_menu_link_attributes", &token(location));
+            assert_eq!(
+                Php::from_value(&ours),
+                Php::from_value(&json(&php_text(php))),
+                "{} {location}",
+                page.options
+            );
+        }
+        let other = json(r#"{"theme_location":"primary","container_class":"other"}"#);
+        let main = json(r#"{"theme_location":"primary","container_class":"main-nav"}"#);
+        for (args, item, menu) in [("other-container", &parent, &other), ("leaf", &leaf, &main)] {
+            let ours = host.filter(
+                "nav_menu_item_title",
+                text("Item"),
+                &[item.clone(), menu.clone(), Value::Int(0)],
+            );
+            let php = filtered(page, "nav_menu_item_title", &format!("{},i0", token(args)));
+            assert_eq!(php_text(ours), php_text(php), "{args}");
+        }
+        let ours = host.filter(
+            "nav_menu_link_attributes",
+            json(r##"{"href":"#"}"##),
+            &[parent.clone(), other.clone(), Value::Int(0)],
+        );
+        let php = filtered(page, "nav_menu_link_attributes", &token("other-container"));
+        assert_eq!(
+            Php::from_value(&ours),
+            Php::from_value(&json(&php_text(php)))
+        );
+        let ours = host.filter(
+            "navigation_markup_template",
+            text("<nav class=\"navigation %1$s\">%3$s</nav>"),
+            &[text("pagination")],
+        );
+        assert_eq!(
+            php_text(ours),
+            php_text(filtered(page, "navigation_markup_template", ""))
+        );
+        let ours = host.filter(
+            "img_caption_shortcode_width",
+            Value::Int(310),
+            &[json("[]"), text("")],
+        );
+        let php = filtered(page, "img_caption_shortcode_width", "");
+        assert_eq!(
+            Php::from_value(&ours).intval(),
+            Php::from_value(&php).intval()
+        );
+    }
+}

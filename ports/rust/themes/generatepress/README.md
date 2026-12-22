@@ -30,6 +30,8 @@ The port keeps the original's identifiers, so a site moves between it and the PH
 - The Customizer and the GeneratePress dashboard page: settings are read from `generate_settings` as the PHP theme stores them
 - The floats structure and its Unsemantic grid classes; sites on it render with the flexbox markup
 - The default sidebar widgets shown when a sidebar has none
+- The Google Fonts stylesheets (`generate-fonts` of the legacy typography, `generate-google-fonts` of the font manager) and their preconnect hints: a site using Google fonts gets the font families in its CSS but not the stylesheet that loads them
+- `generate_smart_content_width()`, which narrows `$content_width` by layout on `wp`; the port keeps `generate_setup()`'s 1200
 - Output of other extensions on the `generate_*` actions, `get_post_format()`, `post_password_required()`, the time of a post, adjacent posts on a single post, comment page counts, `wp_list_comments()` with GeneratePress's own comment callback, comment form fields, `get_avatar()`, the `init` and `wp` actions, the `wp_headers` filter, child theme stylesheet detection and the array filters (`generate_parse_attr`, `generate_logo_attributes`, `generate_media_queries`, the option defaults filters): HyScribe does not serve these to extensions yet, and the port approximates or skips them, so the manifest says `compatibility = "partial"`
 - GP Premium, GenerateBlocks and child themes are separate works
 
