@@ -1,0 +1,667 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Test code: a golden that does not parse is a failed test.
+#![allow(clippy::string_slice)]
+
+//! The pages PHP WordPress 7.2 printed with GeneratePress 3.6.1 active
+//! (tests/golden/pages.tsv, recorded by reference/golden.sh) against the
+//! port. The test host answers each template tag as PHP answered it on
+//! that page where reference/facts.php recorded it; every other tag the
+//! host serves prints a mark, which stands for whatever PHP printed there.
+//! So every byte the theme prints itself is checked against PHP's, and the
+//! host's own output is left to the host's golden suites. The dynamic CSS,
+//! the body classes and the theme's own callbacks on `wp_head` and
+//! `wp_footer` are checked against what PHP printed or added.
+
+use alloc::string::{String, ToString};
+use alloc::vec::Vec;
+use alloc::{format, vec};
+
+use hyscribe_sdk::Value;
+use hyscribe_sdk::query::Post;
+use hyscribe_sdk::test::Host;
+
+use crate::GeneratePress;
+use crate::dynamic_css::{self, Filters};
+use crate::php::Php;
+use crate::site::Site;
+
+/// The tags the port prints with.
+const PRINTED: [&str; 22] = [
+    "the_title",
+    "wp_print_inline_script_tag",
+    "body_class",
+    "bloginfo",
+    "comment_form",
+    "dynamic_sidebar",
+    "language_attributes",
+    "next_posts_link",
+    "post_class",
+    "previous_posts_link",
+    "the_archive_description",
+    "the_archive_title",
+    "the_content",
+    "the_excerpt",
+    "the_post_thumbnail",
+    "the_posts_pagination",
+    "wp_body_open",
+    "wp_footer",
+    "wp_head",
+    "wp_link_pages",
+    "wp_list_comments",
+    "wp_nav_menu",
+];
+
+/// The tags and host functions the port reads a value of.
+const VALUES: [&str; 19] = [
+    "get_search_form",
+    "admin_url",
+    "get_bloginfo",
+    "esc_url",
+    "get_author_posts_url",
+    "get_avatar_url",
+    "get_permalink",
+    "get_post_field",
+    "get_queried_object_id",
+    "get_the_author",
+    "get_the_author_meta",
+    "get_the_category_list",
+    "get_the_date",
+    "get_the_ID",
+    "get_the_tag_list",
+    "get_the_title",
+    "home_url",
+    "the_title_attribute",
+    "wp_strip_all_tags",
+];
+
+fn mark(name: &str) -> String {
+    format!("\u{1}{name}\u{1}")
+}
+
+/// A recorded page and what its tags answered.
+struct Page {
+    options: String,
+    path: String,
+    status: String,
+    body: Vec<u8>,
+    facts: Vec<[String; 4]>,
+}
+
+fn unescape(field: &str) -> Vec<u8> {
+    let mut out = Vec::new();
+    let mut chars = field.chars();
+    while let Some(c) = chars.next() {
+        let c = match c {
+            '\\' => match chars.next() {
+                Some('t') => '\t',
+                Some('n') => '\n',
+                Some('r') => '\r',
+                Some(other) => other,
+                None => '\\',
+            },
+            c => c,
+        };
+        out.extend(c.encode_utf8(&mut [0; 4]).as_bytes());
+    }
+    out
+}
+
+fn pages() -> Vec<Page> {
+    let golden = include_str!("../../tests/golden/pages.tsv");
+    let mut pages: Vec<Page> = Vec::new();
+    for line in golden.lines() {
+        let fields: Vec<&str> = line.split('\t').collect();
+        match fields[0] {
+            "page" => pages.push(Page {
+                options: fields[1].into(),
+                path: fields[2].into(),
+                status: fields[3].into(),
+                body: unescape(fields[4]),
+                facts: Vec::new(),
+            }),
+            _ => {
+                let fact = [fields[1], fields[2], fields[3], fields[4]].map(String::from);
+                pages.last_mut().unwrap().facts.push(fact);
+            }
+        }
+    }
+    pages
+}
+
+fn hex(digits: &str) -> Vec<u8> {
+    (0..digits.len())
+        .step_by(2)
+        .map(|at| u8::from_str_radix(&digits[at..at + 2], 16).unwrap())
+        .collect()
+}
+
+/// A token of reference/facts.php as a value.
+fn value(token: &str) -> Value {
+    match token.split_at(1) {
+        ("b", "1") => Value::Bool(true),
+        ("b", _) => Value::Bool(false),
+        ("n", _) => Value::Null,
+        ("i", n) => Value::Int(n.parse().unwrap()),
+        (_, digits) => Value::Text(String::from_utf8(hex(digits)).unwrap()),
+    }
+}
+
+/// A token as the bytes PHP prints for it.
+fn printed(token: &str) -> Vec<u8> {
+    match value(token) {
+        Value::Text(text) => text.into_bytes(),
+        Value::Int(n) => n.to_string().into_bytes(),
+        Value::Bool(true) => b"1".to_vec(),
+        _ => Vec::new(),
+    }
+}
+
+fn key(name: &str, args: &str) -> String {
+    let args: Vec<Value> = args
+        .split(',')
+        .filter(|a| !a.is_empty())
+        .map(value)
+        .collect();
+    format!("{name}{args:?}")
+}
+
+/// A percent-encoded query value, decoded.
+fn decode(text: &str) -> String {
+    let bytes = text.as_bytes();
+    let mut out = Vec::new();
+    let mut at = 0;
+    while at < bytes.len() {
+        match bytes[at] {
+            b'%' => {
+                out.extend(hex(&text[at + 1..at + 3]));
+                at += 3;
+            }
+            b'+' => {
+                out.push(b' ');
+                at += 1;
+            }
+            byte => {
+                out.push(byte);
+                at += 1;
+            }
+        }
+    }
+    String::from_utf8(out).unwrap()
+}
+
+/// The JSON a page's options give `name`, if any.
+fn option_json(page: &Page, name: &str) -> Option<String> {
+    let prefix = format!("{name}=");
+    page.options
+        .split('&')
+        .find_map(|pair| pair.strip_prefix(prefix.as_str()))
+        .map(decode)
+}
+
+/// Whether `page` is `port` with each of the port's marks standing for
+/// any bytes.
+fn matches(port: &[u8], page: &[u8]) -> bool {
+    let mut pieces: Vec<&[u8]> = Vec::new();
+    let mut rest = port;
+    while let Some(open) = rest.iter().position(|&b| b == 1) {
+        pieces.push(&rest[..open]);
+        let close = rest[open + 1..].iter().position(|&b| b == 1).unwrap();
+        rest = &rest[open + close + 2..];
+    }
+    pieces.push(rest);
+    let (first, last) = (pieces[0], pieces[pieces.len() - 1]);
+    if pieces.len() == 1 {
+        return port == page;
+    }
+    if !page.starts_with(first) || !page.ends_with(last) {
+        return false;
+    }
+    let mut at = first.len();
+    let end = page.len() - last.len();
+    for piece in &pieces[1..pieces.len() - 1] {
+        match page[at..end]
+            .windows(piece.len().max(1))
+            .position(|w| piece.is_empty() || w == *piece)
+        {
+            Some(found) => at += found + piece.len(),
+            None => return false,
+        }
+    }
+    at <= end
+}
+
+/// Where the port's page stops matching PHP's: the first of the port's
+/// pieces between marks not found in order, and PHP's bytes from there.
+fn first_difference(port: &[u8], page: &[u8]) -> String {
+    let mut at = 0;
+    let mut rest = port;
+    loop {
+        let open = rest.iter().position(|&b| b == 1).unwrap_or(rest.len());
+        let piece = &rest[..open];
+        let found = page[at..]
+            .windows(piece.len().max(1))
+            .position(|w| piece.is_empty() || w == piece);
+        match found {
+            Some(found) if open < rest.len() => {
+                at += found + piece.len();
+                let close = rest[open + 1..].iter().position(|&b| b == 1).unwrap();
+                rest = &rest[open + close + 2..];
+            }
+            _ => {
+                // Where the piece parts from PHP's bytes at the best start.
+                let rest = &page[at..];
+                let (from, same) = (0..rest.len().min(4096))
+                    .map(|from| {
+                        let same = piece.iter().zip(&rest[from..]).take_while(|(a, b)| a == b);
+                        (from, same.count())
+                    })
+                    .max_by_key(|&(_, same)| same)
+                    .unwrap_or((0, 0));
+                let lead = same.saturating_sub(100);
+                return format!(
+                    "port: {:?}\nphp:  {:?}",
+                    String::from_utf8_lossy(&piece[lead..(same + 200).min(piece.len())]),
+                    String::from_utf8_lossy(
+                        &rest[from + lead..(from + same + 200).min(rest.len())]
+                    )
+                );
+            }
+        }
+    }
+}
+
+/// How many posts PHP's loop printed.
+fn articles(page: &Page) -> usize {
+    page.body
+        .windows(13)
+        .filter(|w| w == b"<article id=\"")
+        .count()
+}
+
+/// The pages whose loop holds one post at most, which the test host's one
+/// answer for each tag can stand for.
+fn one_post_pages() -> Vec<Page> {
+    pages()
+        .into_iter()
+        .filter(|page| articles(page) <= 1)
+        .collect()
+}
+
+/// A host answering as PHP did on `page`.
+fn host(page: &Page) -> (Host<GeneratePress>, String) {
+    let host = Host::<GeneratePress>::new();
+    host.init().unwrap();
+    let fact = |kind: &str, name: &str| {
+        let found = page.facts.iter().find(|f| f[0] == kind && f[1] == name);
+        found.map(|f| f[3].clone()).unwrap()
+    };
+    let content = page.options.contains("_v=content");
+    host.state(|state| {
+        for name in PRINTED {
+            state.printed.insert(name.into(), mark(name).into_bytes());
+        }
+        for name in VALUES {
+            state.values.insert(name.into(), Value::Text(mark(name)));
+        }
+        state
+            .values
+            .insert("esc_url[Text(\"\")]".into(), Value::Text(String::new()));
+        state.posts = vec![Post::default(); articles(page)];
+        state.values.insert(
+            "comments_template".into(),
+            Value::Text("comments.php".into()),
+        );
+        // The fallback menu lists the default install's one published page.
+        state.found.posts = vec![Post {
+            id: 2,
+            post_type: "page".into(),
+            status: "publish".into(),
+            title: "Sample Page".into(),
+            ..Post::default()
+        }];
+        state
+            .options
+            .insert("stylesheet".into(), Value::Text("generatepress".into()));
+        for (name, option) in [
+            ("_gp", "generate_settings"),
+            ("_gps", "generate_spacing_settings"),
+        ] {
+            if let Some(json) = option_json(page, name) {
+                state.options.insert(option.into(), Value::Json(json));
+            }
+        }
+        if content {
+            state.mods.insert("custom_logo".into(), Value::Int(931));
+            state.attachments.insert(
+                931,
+                hyscribe_sdk::test::Attachment {
+                    url: mark("logo"),
+                    metadata: "{\"width\":500,\"height\":150}".into(),
+                    sizes: [("full".to_string(), (mark("logo"), 500, 150, false))]
+                        .into_iter()
+                        .collect(),
+                    image: mark("image"),
+                },
+            );
+        }
+        for area in [
+            "sidebar-1",
+            "sidebar-2",
+            "header",
+            "footer-1",
+            "footer-2",
+            "footer-3",
+            "footer-4",
+            "footer-5",
+            "footer-bar",
+            "top-bar",
+        ] {
+            let printed = mark("dynamic_sidebar").into_bytes();
+            state
+                .printed
+                .insert(format!("dynamic_sidebar[{area}]"), printed);
+        }
+        for format in ["c", "F j, Y", "g:i a"] {
+            let call = format!("get_date_from_gmt({:?}, {format:?})", "");
+            state.dates.insert(call, mark("date"));
+        }
+        for [kind, name, args, token] in &page.facts {
+            match kind.as_str() {
+                "is" if value(token) == Value::Bool(true) => {
+                    state.conditionals.insert(key(name, args));
+                }
+                "print" => {
+                    state.printed.insert(key(name, args), printed(token));
+                }
+                "get" => {
+                    state.values.insert(key(name, args), value(token));
+                }
+                "option" => {
+                    state.options.insert(name.clone(), value(token));
+                }
+                "check" if name == "time" => {
+                    state.now = value(token).int().unwrap();
+                }
+                _ => {}
+            }
+        }
+    });
+    let template = String::from_utf8(printed(&fact("check", "template"))).unwrap();
+    (host, template)
+}
+
+/// The facts of `kind` and `name` on a page, joined.
+fn facts(page: &Page, kind: &str, name: &str) -> Vec<u8> {
+    let found = page.facts.iter().filter(|f| f[0] == kind && f[1] == name);
+    found.flat_map(|f| printed(&f[3])).collect()
+}
+
+/// Every filter left as it is, as no plugin is active in the goldens.
+struct Unfiltered;
+
+impl Filters for Unfiltered {
+    fn value(&self, _: &str, value: Php) -> Php {
+        value
+    }
+}
+
+#[test]
+fn the_goldens_hold_every_variant() {
+    assert_eq!(pages().len(), 130);
+}
+
+#[test]
+fn the_pages_print_as_php_prints_them() {
+    // The floats structure's grid classes are not ported (README); its
+    // pages are checked for their CSS, classes and callbacks only.
+    let pages: Vec<Page> = one_post_pages()
+        .into_iter()
+        .filter(|page| !page.options.contains("%22floats%22"))
+        .collect();
+    assert_eq!(pages.len(), 125);
+    for page in pages {
+        let (host, template) = host(&page);
+        let port = host.render(&template).unwrap();
+        assert!(
+            matches(&port, &page.body),
+            "{} {} {} ({template}):\n{}",
+            page.status,
+            page.options,
+            page.path,
+            first_difference(&port, &page.body),
+        );
+    }
+}
+
+#[test]
+fn the_dynamic_css_is_php_s() {
+    for page in pages() {
+        let (_host, _) = host(&page);
+        let site = Site::load().unwrap();
+        let view = site.page();
+        let port = format!(
+            "{}{}",
+            dynamic_css::dynamic(&site.o, &view, &Unfiltered),
+            dynamic_css::no_cache(&site.o, &view, &Unfiltered)
+        );
+        let php = String::from_utf8(facts(&page, "printed", "generate-style-inline-css")).unwrap();
+        let php = Php::from_value(&Value::Json(php));
+        let php = php.key("0").to_php_string();
+        assert_eq!(port.trim(), php, "{} {}", page.options, page.path);
+    }
+}
+
+#[test]
+fn the_head_and_footer_callbacks_print_as_php_prints_them() {
+    for page in pages() {
+        let (host, _) = host(&page);
+        let head = host.action("wp_head", &[]);
+        let php = [
+            facts(&page, "printed", "generate_add_viewport"),
+            facts(&page, "printed", "generate_pingback_header"),
+        ]
+        .concat();
+        assert!(matches(head.as_bytes(), &php), "{} {head}", page.path);
+        let footer = host.action("wp_footer", &[]);
+        let php = [
+            facts(&page, "printed", "generate_do_a11y_scripts"),
+            facts(&page, "printed", "generate_clone_sidebar_navigation"),
+            facts(&page, "printed", "generate_do_search_modal"),
+        ]
+        .concat();
+        assert!(
+            matches(footer.as_bytes(), &php),
+            "{} {} {footer}",
+            page.options,
+            page.path
+        );
+    }
+}
+
+#[test]
+fn the_body_classes_are_php_s() {
+    for page in pages() {
+        let (host, _) = host(&page);
+        let classes = match host.filter("body_class", Value::Json("[]".into()), &[]) {
+            Value::Json(list) => list
+                .trim_matches(['[', ']'])
+                .replace('"', "")
+                .replace(',', " "),
+            other => panic!("{other:?}"),
+        };
+        let php = String::from_utf8(facts(&page, "print", "body_class")).unwrap();
+        assert!(
+            php.contains(&format!(" {classes}")),
+            "{} {} {php} {classes}",
+            page.options,
+            page.path
+        );
+    }
+}
+
+/// A fact holding JSON, read as a PHP value.
+fn json_fact(page: &Page, name: &str) -> Php {
+    let json = String::from_utf8(facts(page, "printed", name)).unwrap();
+    Php::from_value(&Value::Json(json))
+}
+
+#[test]
+fn the_queued_styles_and_scripts_are_php_s() {
+    for page in pages() {
+        let (host, _) = host(&page);
+        host.action("wp_enqueue_scripts", &[]);
+        let port: Vec<Php> = host.state(|state| {
+            let enqueued = state.enqueued.clone();
+            let mut queued = Vec::new();
+            for (kind, handle) in enqueued {
+                let kind_name = match kind {
+                    hyscribe_sdk::assets::AssetKind::Style => "style",
+                    _ => "script",
+                };
+                let asset = state
+                    .assets
+                    .iter()
+                    .find(|a| a.kind == kind && a.handle == handle);
+                let (file, version) = asset.map_or((String::new(), String::new()), |asset| {
+                    (asset.src.clone(), asset.version.clone().unwrap_or_default())
+                });
+                let before: Vec<Php> = state
+                    .inline
+                    .iter()
+                    .filter(|(k, h, _, before)| *k == kind && *h == handle && *before)
+                    .map(|(_, _, data, _)| Php::Str(data.clone()))
+                    .collect();
+                let before = match before.is_empty() {
+                    true => Php::Bool(false),
+                    false => Php::Arr(
+                        before
+                            .into_iter()
+                            .enumerate()
+                            .map(|(at, data)| (at.to_string(), data))
+                            .collect(),
+                    ),
+                };
+                queued.push(Php::Arr(
+                    [
+                        Php::Str(kind_name.into()),
+                        Php::Str(handle),
+                        Php::Str(file),
+                        Php::Str(version),
+                        before,
+                    ]
+                    .into_iter()
+                    .enumerate()
+                    .map(|(at, item)| (at.to_string(), item))
+                    .collect(),
+                ));
+            }
+            queued
+        });
+        let mut php: Vec<Php> = json_fact(&page, "queued")
+            .members()
+            .into_iter()
+            .map(|(_, q)| q)
+            .collect();
+        let mut port = port;
+        let order = |q: &Php| {
+            format!(
+                "{}{}",
+                q.key("0").to_php_string(),
+                q.key("1").to_php_string()
+            )
+        };
+        php.sort_by_key(order);
+        port.sort_by_key(order);
+        assert_eq!(port, php, "{} {}", page.options, page.path);
+    }
+}
+
+#[test]
+fn the_theme_setup_is_php_s() {
+    let page = &pages()[0];
+    let (host, _) = host(page);
+    host.action("after_setup_theme", &[]);
+    host.action("widgets_init", &[]);
+    let php_supports = json_fact(page, "supports");
+    let names: Vec<String> = host.state(|state| {
+        state
+            .supports
+            .iter()
+            .map(|(name, _)| name.clone())
+            .collect()
+    });
+    let php_names: Vec<String> = php_supports
+        .members()
+        .into_iter()
+        .map(|(name, _)| name)
+        .collect();
+    for name in &names {
+        assert!(php_names.contains(name), "{name}");
+    }
+    for name in &php_names {
+        // Core's own, which add_editor_style(), register_sidebar() and
+        // register_nav_menus() add.
+        let core = [
+            "widgets",
+            "menus",
+            "widgets-block-editor",
+            "core-block-patterns",
+            "editor-style",
+        ];
+        assert!(
+            names.contains(name) || core.contains(&name.as_str()),
+            "{name}"
+        );
+    }
+    host.state(|state| {
+        for (name, args) in &state.supports {
+            if let Some(Value::Json(json)) = args.first() {
+                let ours = Php::from_value(&Value::Json(json.clone()));
+                let theirs = php_supports.key(name).key("0");
+                match name.as_str() {
+                    "post-formats" | "html5" | "editor-color-palette" => {
+                        assert_eq!(ours, theirs, "{name}");
+                    }
+                    _ => {
+                        for (key, value) in ours.members() {
+                            assert_eq!(
+                                theirs.key(&key).to_php_string(),
+                                value.to_php_string(),
+                                "{name} {key}"
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        let php_menus = json_fact(page, "menus");
+        let menus: Vec<(String, Php)> = state
+            .nav_menus
+            .iter()
+            .map(|(id, name)| (id.clone(), Php::Str(name.clone())))
+            .collect();
+        assert_eq!(Php::Arr(menus), php_menus);
+        // generate_setup()'s width; PHP narrows it by layout on `wp`, which
+        // the host does not fire to extensions.
+        assert_eq!(state.content_width, Some(1200));
+        let styles: Vec<Php> = state
+            .editor_styles
+            .iter()
+            .map(|s| Php::Str(s.clone()))
+            .collect();
+        let php_styles: Vec<Php> = json_fact(page, "editor_styles")
+            .members()
+            .into_iter()
+            .map(|(_, s)| s)
+            .collect();
+        assert_eq!(styles, php_styles);
+        let php_sidebars = json_fact(page, "sidebars").members();
+        assert_eq!(state.sidebars.len(), php_sidebars.len());
+        for (ours, (_, theirs)) in state.sidebars.iter().zip(php_sidebars) {
+            let ours = Php::from_value(&Value::Json(ours.clone()));
+            for (key, value) in ours.members() {
+                assert_eq!(theirs.key(&key), value, "{key}");
+            }
+        }
+    });
+}
