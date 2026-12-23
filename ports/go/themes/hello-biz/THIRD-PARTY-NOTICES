@@ -1,0 +1,7 @@
+Third party notices for the files of Hello Biz 1.2.2 this package ships unchanged in public/.
+
+public/style.css, public/theme.json, public/readme.txt, public/assets/css/theme.css and public/assets/css/header-footer.css are Hello Biz's own files, by the Elementor Team. Its style.css header states "License: GNU General Public License v3 or later." (https://www.gnu.org/licenses/gpl-3.0.html) and "Copyright: Elementor Team"; its readme.txt states "License: GNU General Public License v3 or later". They keep those terms here, unchanged.
+
+Hello Biz's readme.txt also lists Font Awesome icons (SIL Open Font License 1.1) and images by Elementor (CC0 1.0) used in its screenshot and banner, and StockSnap.io images (CC0) for its starter content. None of them is in this package: the screenshot, the starter content and the admin images are left out.
+
+The port's own code, in extension.wasm, is AGPL-3.0-or-later (LICENSE).
