@@ -1,0 +1,64 @@
+{
+    "home": "http://127.0.0.1:18079",
+    "blogname": "HyScribe Default Install",
+    "posts": {
+        "1": {
+            "type": "post",
+            "status": "publish",
+            "parent": 0,
+            "date": "2026-10-27 08:08:15",
+            "date_gmt": "2026-10-27 08:08:15",
+            "title": "Hello world!",
+            "title_attr": "Hello world!",
+            "the_title": "Hello world!",
+            "link": "http://127.0.0.1:18079/2026/10/27/hello-world/",
+            "terms": {
+                "category": [
+                    1
+                ]
+            }
+        },
+        "2": {
+            "type": "page",
+            "status": "publish",
+            "parent": 0,
+            "date": "2026-10-27 08:08:15",
+            "date_gmt": "2026-10-27 08:08:15",
+            "title": "Sample Page",
+            "title_attr": "Sample Page",
+            "the_title": "Sample Page",
+            "link": "http://127.0.0.1:18079/sample-page/",
+            "terms": {}
+        },
+        "3": {
+            "type": "page",
+            "status": "draft",
+            "parent": 0,
+            "date": "2026-10-27 08:08:15",
+            "date_gmt": "2026-10-27 08:08:15",
+            "title": "Privacy Policy",
+            "title_attr": "Privacy Policy",
+            "the_title": "Privacy Policy",
+            "link": "http://127.0.0.1:18079/?page_id=3",
+            "terms": {}
+        }
+    },
+    "terms": {
+        "1": {
+            "taxonomy": "category",
+            "name": "Uncategorized",
+            "slug": "uncategorized",
+            "parent": 0,
+            "link": "http://127.0.0.1:18079/category/uncategorized/"
+        }
+    },
+    "users": {
+        "1": {
+            "display_name": "admin",
+            "nickname": "admin",
+            "first_name": "",
+            "last_name": "",
+            "link": "http://127.0.0.1:18079/author/admin/"
+        }
+    }
+}

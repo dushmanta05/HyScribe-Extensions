@@ -1,0 +1,103 @@
+fn-esc_url	http://127.0.0.1:18079/2026/10/27/hello-world/	http://127.0.0.1:18079/2026/10/27/hello-world/
+fn-esc_url	http://127.0.0.1:18079/2026/10/27/	http://127.0.0.1:18079/2026/10/27/
+fn-esc_url	http://127.0.0.1:18079/2026/10/	http://127.0.0.1:18079/2026/10/
+fn-esc_url	http://127.0.0.1:18079/2026/	http://127.0.0.1:18079/2026/
+fn-esc_url	http://127.0.0.1:18079/archives/1	http://127.0.0.1:18079/archives/1
+fn-esc_url	http://127.0.0.1:18079/archives/author/admin	http://127.0.0.1:18079/archives/author/admin
+fn-esc_url	http://127.0.0.1:18079/archives/category/uncategorized	http://127.0.0.1:18079/archives/category/uncategorized
+fn-esc_url	http://127.0.0.1:18079/archives/date/2026/10/27	http://127.0.0.1:18079/archives/date/2026/10/27
+fn-esc_url	http://127.0.0.1:18079/archives/date/2026/10	http://127.0.0.1:18079/archives/date/2026/10
+fn-esc_url	http://127.0.0.1:18079/archives/date/2026	http://127.0.0.1:18079/archives/date/2026
+fn-esc_url	http://127.0.0.1:18079/?author=1	http://127.0.0.1:18079/?author=1
+fn-esc_url	http://127.0.0.1:18079/author/admin/	http://127.0.0.1:18079/author/admin/
+fn-esc_url	http://127.0.0.1:18079/?cat=1	http://127.0.0.1:18079/?cat=1
+fn-esc_url	http://127.0.0.1:18079/category/uncategorized/	http://127.0.0.1:18079/category/uncategorized/
+fn-esc_url	http://127.0.0.1:18079/hello-world/	http://127.0.0.1:18079/hello-world/
+fn-esc_url	http://127.0.0.1:18079	http://127.0.0.1:18079
+fn-esc_url	http://127.0.0.1:18079/?m=20261027	http://127.0.0.1:18079/?m=20261027
+fn-esc_url	http://127.0.0.1:18079/?m=202610	http://127.0.0.1:18079/?m=202610
+fn-esc_url	http://127.0.0.1:18079/?m=2026	http://127.0.0.1:18079/?m=2026
+fn-esc_url	http://127.0.0.1:18079/?p=1	http://127.0.0.1:18079/?p=1
+fn-esc_url	http://127.0.0.1:18079/?page_id=2	http://127.0.0.1:18079/?page_id=2
+fn-esc_url	http://127.0.0.1:18079/?s=%26lt%3Bb%26gt%3Bx%26lt%3B%2Fb%26gt%3B+%26quot%3Bq%26quot%3B+%26amp%3B+%26%23039%3Bs%26%23039%3B	http://127.0.0.1:18079/?s=%26lt%3Bb%26gt%3Bx%26lt%3B%2Fb%26gt%3B+%26quot%3Bq%26quot%3B+%26amp%3B+%26%23039%3Bs%26%23039%3B
+fn-esc_url	http://127.0.0.1:18079/?s=a	http://127.0.0.1:18079/?s=a
+fn-esc_url	http://127.0.0.1:18079/sample-page	http://127.0.0.1:18079/sample-page
+fn-esc_url	http://127.0.0.1:18079/sample-page/	http://127.0.0.1:18079/sample-page/
+fn-esc_url	http://127.0.0.1:18079/search/%26lt%3Bb%26gt%3Bx%26lt%3B/b%26gt%3B+%26quot%3Bq%26quot%3B+%26amp%3B+%26%23039%3Bs%26%23039%3B	http://127.0.0.1:18079/search/%26lt%3Bb%26gt%3Bx%26lt%3B/b%26gt%3B+%26quot%3Bq%26quot%3B+%26amp%3B+%26%23039%3Bs%26%23039%3B
+fn-esc_url	http://127.0.0.1:18079/search/%26lt%3Bb%26gt%3Bx%26lt%3B/b%26gt%3B+%26quot%3Bq%26quot%3B+%26amp%3B+%26%23039%3Bs%26%23039%3B/	http://127.0.0.1:18079/search/%26lt%3Bb%26gt%3Bx%26lt%3B/b%26gt%3B+%26quot%3Bq%26quot%3B+%26amp%3B+%26%23039%3Bs%26%23039%3B/
+fn-esc_url	http://127.0.0.1:18079/search/a	http://127.0.0.1:18079/search/a
+fn-esc_url	http://127.0.0.1:18079/search/a/	http://127.0.0.1:18079/search/a/
+fn-esc_url	http://127.0.0.1:18079/search/Hello	http://127.0.0.1:18079/search/Hello
+fn-esc_url	http://127.0.0.1:18079/search/Hello/	http://127.0.0.1:18079/search/Hello/
+fn-esc_url	http://127.0.0.1:18079/search/Template	http://127.0.0.1:18079/search/Template
+fn-esc_url	http://127.0.0.1:18079/search/Template/	http://127.0.0.1:18079/search/Template/
+fn-esc_url	http://127.0.0.1:18079/search/zzzzqqq	http://127.0.0.1:18079/search/zzzzqqq
+fn-esc_url	http://127.0.0.1:18079/search/zzzzqqq/	http://127.0.0.1:18079/search/zzzzqqq/
+fn-esc_url	http://127.0.0.1:18079/?s=Hello	http://127.0.0.1:18079/?s=Hello
+fn-esc_url	http://127.0.0.1:18079/?s=Template	http://127.0.0.1:18079/?s=Template
+fn-esc_url	http://127.0.0.1:18079/?s=zzzzqqq	http://127.0.0.1:18079/?s=zzzzqqq
+fn-kses-bcn		
+fn-kses-bcn	2026	2026
+fn-kses-bcn	2	2
+fn-kses-bcn	27	27
+fn-kses-bcn	404	404
+fn-kses-bcn	a	a
+fn-kses-bcn	admin	admin
+fn-kses-bcn	 &gt; 	 &gt; 
+fn-kses-bcn	Hello	Hello
+fn-kses-bcn	Hello world!	Hello world!
+fn-kses-bcn	HyScribe Default Install	HyScribe Default Install
+fn-kses-bcn	<img src="%link%" alt="%title%"><h2 typeof="X">%htitle%</h2>	<img alt="%title%" src="%link%"><h2 typeof="X">%htitle%</h2>
+fn-kses-bcn	<li class="%type%">%htitle% <em>%title%</em> %position% %link%</li>	<li class="%type%">%htitle% <em>%title%</em> %position% %link%</li>
+fn-kses-bcn	<li onclick="bad" class="%type%"><a href="%link%" title="%title%" style="color:red" bcn-aria-current>%htitle%</a><script>alert(1)</script></li>	<li class="%type%"><a bcn-aria-current href="%link%" style="color:red" title="%title%">%htitle%</a></li>
+fn-kses-bcn	&lt;b&gt;x&lt;/b&gt; &quot;q&quot; &amp; &#039;s&#039;	&lt;b&gt;x&lt;/b&gt; &quot;q&quot; &amp; &#39;s&#39;
+fn-kses-bcn	Not here	Not here
+fn-kses-bcn	October	October
+fn-kses-bcn	Sample Page	Sample Page
+fn-kses-bcn	<script>x</script><b onclick="y">|</b>	<b>|</b>
+fn-kses-bcn	<span><a href="%link%" class="%type%">Searched %htitle% %title%</a></span>	<span><a class="%type%" href="%link%">Searched %htitle% %title%</a></span>
+fn-kses-bcn	 <span class="sep">&raquo;</span> 	 <span class="sep">&raquo;</span> 
+fn-kses-bcn	<span class="%type%">Articles by: %htitle%</span>	<span class="%type%">Articles by: %htitle%</span>
+fn-kses-bcn	<span class="%type%"><b>%htitle%</b></span>	<span class="%type%"><b>%htitle%</b></span>
+fn-kses-bcn	<span class="%type%">Page %htitle%</span>	<span class="%type%">Page %htitle%</span>
+fn-kses-bcn	<span class="%type%">Search results for &#039;%htitle%&#039;</span>	<span class="%type%">Search results for &#39;%htitle%&#39;</span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% Category archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to %title%." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to %title%." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="To %ftitle% (%title%)" href="%link%" class="%type% custom" bcn-aria-current><span property="name">%fhtitle% &amp; %htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type% custom" href="%link%" property="item" title="To %ftitle% (%title%)" typeof="WebPage"><span property="name">%fhtitle% &amp; %htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><span property="name">Articles by: <a title="Go to the first page of posts by %title%." href="%link%" class="%type%" bcn-aria-current>%htitle%</a></span><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><span property="name">Articles by: <a bcn-aria-current class="%type%" href="%link%" title="Go to the first page of posts by %title%.">%htitle%</a></span><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><span property="name" class="%type%">%htitle%</span><meta property="url" content="%link%"><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><span class="%type%" property="name">%htitle%</span><meta content="%link%" property="url"><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><span property="name">Search results for &#039;<a property="item" typeof="WebPage" title="Go to the first page of search results for %title%." href="%link%" class="%type%" bcn-aria-current>%htitle%</a>&#039;</span><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><span property="name">Search results for &#39;<a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the first page of search results for %title%." typeof="WebPage">%htitle%</a>&#39;</span><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="name" data-x="1" itemprop="name">%htitle%</span><meta itemprop="position" content="%position%" />	<span data-x="1" itemprop="name" property="name">%htitle%</span><meta content="%position%" itemprop="position">
+fn-kses-bcn	Template	Template
+fn-kses-bcn	Uncategorized	Uncategorized
+fn-kses-bcn	zzzzqqq	zzzzqqq
+fn-kses-post		
+fn-kses-post	<b>Here</b> <script>alert(1)</script>&amp; "q"	<b>Here</b> &amp; "q"
+fn-kses-post	You are here:	You are here:
+fn-kses-pre_term_name	twentytwentyfive	twentytwentyfive
+fn-kses-template_redirect	class="breadcrumbs align a&quot;b &lt;c&gt; wp-block-bcn-breadcrumb-trail has-text-color has-accent-two-color has-background has-primary-color-background-color has-x-large-2-font-size" vocab="https://schema.org/" typeof="BreadcrumbList"	class="breadcrumbs align a&quot;b &lt;c&gt; wp-block-bcn-breadcrumb-trail has-text-color has-accent-two-color has-background has-primary-color-background-color has-x-large-2-font-size" vocab="https://schema.org/" typeof="BreadcrumbList"
+fn-kses-template_redirect	class="breadcrumbs alignfull wp-block-bcn-breadcrumb-trail has-text-color has-background has-gradient-1-gradient-background" vocab="https://schema.org/" typeof="BreadcrumbList"	class="breadcrumbs alignfull wp-block-bcn-breadcrumb-trail has-text-color has-background has-gradient-1-gradient-background" vocab="https://schema.org/" typeof="BreadcrumbList"
+fn-kses-template_redirect	class="breadcrumbs alignwide my-trail extra wp-block-bcn-breadcrumb-trail has-text-color has-contrast-color has-background has-accent-1-background-color has-large-font-size" vocab="https://schema.org/" typeof="BreadcrumbList"	class="breadcrumbs alignwide my-trail extra wp-block-bcn-breadcrumb-trail has-text-color has-contrast-color has-background has-accent-1-background-color has-large-font-size" vocab="https://schema.org/" typeof="BreadcrumbList"
+fn-kses-template_redirect	class="breadcrumbs align wp-block-bcn-breadcrumb-trail has-text-color has-background" aria-label="Breadcrumb" vocab="https://schema.org/" typeof="BreadcrumbList"	class="breadcrumbs align wp-block-bcn-breadcrumb-trail has-text-color has-background" aria-label="Breadcrumb" vocab="https://schema.org/" typeof="BreadcrumbList"
+fn-kses-template_redirect	class="breadcrumbs align wp-block-bcn-breadcrumb-trail has-text-color has-background"	class="breadcrumbs align wp-block-bcn-breadcrumb-trail has-text-color has-background"
+fn-kses-template_redirect	class="breadcrumbs align wp-block-bcn-breadcrumb-trail has-text-color has-background" itemtype="https://schema.org/BreadcrumbList"	class="breadcrumbs align wp-block-bcn-breadcrumb-trail has-text-color has-background" itemtype="https://schema.org/BreadcrumbList"
+fn-kses-template_redirect	class="breadcrumbs align wp-block-bcn-breadcrumb-trail has-text-color has-background" vocab="https://schema.org/" typeof="BreadcrumbList"	class="breadcrumbs align wp-block-bcn-breadcrumb-trail has-text-color has-background" vocab="https://schema.org/" typeof="BreadcrumbList"
+fn-kses-template_redirect	style="background:linear-gradient(135deg,#fff 0%,#000 100%);line-height:2" class="breadcrumbs alignleft wp-block-bcn-breadcrumb-trail has-text-color has-accent-1-color has-background has-text-align-right" vocab="https://schema.org/" typeof="BreadcrumbList"	style="background:linear-gradient(135deg,#fff 0%,#000 100%);line-height:2" class="breadcrumbs alignleft wp-block-bcn-breadcrumb-trail has-text-color has-accent-1-color has-background has-text-align-right" vocab="https://schema.org/" typeof="BreadcrumbList"
+fn-kses-template_redirect	style="line-height:1.5" class="breadcrumbs align wp-block-bcn-breadcrumb-trail has-text-color has-background has-text-align-center" vocab="https://schema.org/" typeof="BreadcrumbList"	style="line-height:1.5" class="breadcrumbs align wp-block-bcn-breadcrumb-trail has-text-color has-background has-text-align-center" vocab="https://schema.org/" typeof="BreadcrumbList"
+fn-wp_strip_all_tags	2026	2026
+fn-wp_strip_all_tags	2	2
+fn-wp_strip_all_tags	27	27
+fn-wp_strip_all_tags	404	404
+fn-wp_strip_all_tags	a	a
+fn-wp_strip_all_tags	admin	admin
+fn-wp_strip_all_tags	Hello	Hello
+fn-wp_strip_all_tags	Hello world!	Hello world!
+fn-wp_strip_all_tags	HyScribe Default Install	HyScribe Default Install
+fn-wp_strip_all_tags	&lt;b&gt;x&lt;/b&gt; &quot;q&quot; &amp; &#039;s&#039;	&lt;b&gt;x&lt;/b&gt; &quot;q&quot; &amp; &#039;s&#039;
+fn-wp_strip_all_tags	Not here	Not here
+fn-wp_strip_all_tags	October	October
+fn-wp_strip_all_tags	Sample Page	Sample Page
+fn-wp_strip_all_tags	Template	Template
+fn-wp_strip_all_tags	Uncategorized	Uncategorized
+fn-wp_strip_all_tags	zzzzqqq	zzzzqqq

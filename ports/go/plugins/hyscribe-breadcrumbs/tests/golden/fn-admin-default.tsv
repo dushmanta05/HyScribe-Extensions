@@ -1,0 +1,307 @@
+fn-esc_url	#	#
+fn-esc_url	#tab-panel-breadcrumb-navxt-base	#tab-panel-breadcrumb-navxt-base
+fn-esc_url	#tab-panel-breadcrumb-navxt-import-export-reset	#tab-panel-breadcrumb-navxt-import-export-reset
+fn-esc_url	#tab-panel-breadcrumb-navxt-quick-start	#tab-panel-breadcrumb-navxt-quick-start
+fn-esc_url	#tab-panel-breadcrumb-navxt-styling	#tab-panel-breadcrumb-navxt-styling
+fn-esc_url	#tab-panel-help-content	#tab-panel-help-content
+fn-esc_url	#tab-panel-help-layout	#tab-panel-help-layout
+fn-esc_url	#tab-panel-help-navigation	#tab-panel-help-navigation
+fn-esc_url	#tab-panel-overview	#tab-panel-overview
+fn-esc_url	/wp-admin/index.php	/wp-admin/index.php
+fn-esc_url	/wp-admin/options-general.php?page=breadcrumb-navxt	/wp-admin/options-general.php?page=breadcrumb-navxt
+fn-esc_url	/wp-admin/options-general.php?page=breadcrumb-navxt&bcn_admin_fix=true&_wpnonce=%nonce%	/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_fix=true&#038;_wpnonce=%nonce%
+fn-esc_url	/wp-admin/options-general.php?page=breadcrumb-navxt&bcn_admin_undo=true&_wpnonce=%nonce%	/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_undo=true&#038;_wpnonce=%nonce%
+fn-esc_url	comment.php?action=approvecomment&p=1&c=1&_wpnonce=%nonce%	comment.php?action=approvecomment&#038;p=1&#038;c=1&#038;_wpnonce=%nonce%
+fn-esc_url	comment.php?action=spamcomment&p=1&c=1&_wpnonce=%nonce%	comment.php?action=spamcomment&#038;p=1&#038;c=1&#038;_wpnonce=%nonce%
+fn-esc_url	comment.php?action=trashcomment&p=1&c=1&_wpnonce=%nonce%	comment.php?action=trashcomment&#038;p=1&#038;c=1&#038;_wpnonce=%nonce%
+fn-esc_url	comment.php?action=unapprovecomment&p=1&c=1&_wpnonce=%nonce%	comment.php?action=unapprovecomment&#038;p=1&#038;c=1&#038;_wpnonce=%nonce%
+fn-esc_url	dashicons-admin-appearance	http://dashicons-admin-appearance
+fn-esc_url	dashicons-admin-comments	http://dashicons-admin-comments
+fn-esc_url	dashicons-admin-media	http://dashicons-admin-media
+fn-esc_url	dashicons-admin-page	http://dashicons-admin-page
+fn-esc_url	dashicons-admin-plugins	http://dashicons-admin-plugins
+fn-esc_url	dashicons-admin-post	http://dashicons-admin-post
+fn-esc_url	dashicons-admin-settings	http://dashicons-admin-settings
+fn-esc_url	dashicons-admin-tools	http://dashicons-admin-tools
+fn-esc_url	dashicons-admin-users	http://dashicons-admin-users
+fn-esc_url	dashicons-dashboard	http://dashicons-dashboard
+fn-esc_url	http://127.0.0.1:18079/	http://127.0.0.1:18079/
+fn-esc_url	http://127.0.0.1:18079/?p=1	http://127.0.0.1:18079/?p=1
+fn-esc_url	http://127.0.0.1:18079/?p=1#comment-1	http://127.0.0.1:18079/?p=1#comment-1
+fn-esc_url	http://127.0.0.1:18079/wp-admin/?welcome=0	http://127.0.0.1:18079/wp-admin/?welcome=0
+fn-esc_url	http://127.0.0.1:18079/wp-admin/about.php	http://127.0.0.1:18079/wp-admin/about.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/admin-ajax.php	http://127.0.0.1:18079/wp-admin/admin-ajax.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/contribute.php	http://127.0.0.1:18079/wp-admin/contribute.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/about.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/about.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/admin-menu.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/admin-menu.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/colors/modern/colors.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/colors/modern/colors.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/common.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/common.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/dashboard.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/dashboard.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/edit.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/edit.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/forms.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/forms.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/l10n.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/l10n.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/list-tables.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/list-tables.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/media.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/media.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/nav-menus.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/nav-menus.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/revisions.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/revisions.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/site-health.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/site-health.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/site-icon.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/site-icon.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/themes.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/themes.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/widgets.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/widgets.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/css/wp-tooltip.min.css?ver=7.2	http://127.0.0.1:18079/wp-admin/css/wp-tooltip.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/customize.php	http://127.0.0.1:18079/wp-admin/customize.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/edit-comments.php	http://127.0.0.1:18079/wp-admin/edit-comments.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=all	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=all
+fn-esc_url	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=approved	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=approved
+fn-esc_url	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=mine&#038;user_id=1	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=mine&#038;user_id=1
+fn-esc_url	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=mine&user_id=1	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=mine&#038;user_id=1
+fn-esc_url	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=moderated	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=moderated
+fn-esc_url	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=spam	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=spam
+fn-esc_url	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=trash	http://127.0.0.1:18079/wp-admin/edit-comments.php?comment_status=trash
+fn-esc_url	http://127.0.0.1:18079/wp-admin/edit.php?post_status=publish&post_type=page	http://127.0.0.1:18079/wp-admin/edit.php?post_status=publish&#038;post_type=page
+fn-esc_url	http://127.0.0.1:18079/wp-admin/edit.php?post_status=publish&post_type=post	http://127.0.0.1:18079/wp-admin/edit.php?post_status=publish&#038;post_type=post
+fn-esc_url	http://127.0.0.1:18079/wp-admin/index.php	http://127.0.0.1:18079/wp-admin/index.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/js/common.min.js?ver=7.2	http://127.0.0.1:18079/wp-admin/js/common.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/js/dashboard.min.js?ver=7.2	http://127.0.0.1:18079/wp-admin/js/dashboard.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/js/edit-comments.min.js?ver=7.2	http://127.0.0.1:18079/wp-admin/js/edit-comments.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/js/media-upload.min.js?ver=7.2	http://127.0.0.1:18079/wp-admin/js/media-upload.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/js/plugin-install.min.js?ver=7.2	http://127.0.0.1:18079/wp-admin/js/plugin-install.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/js/postbox.min.js?ver=7.2	http://127.0.0.1:18079/wp-admin/js/postbox.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/js/site-health.min.js?ver=7.2	http://127.0.0.1:18079/wp-admin/js/site-health.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/js/svg-painter.js?ver=7.2	http://127.0.0.1:18079/wp-admin/js/svg-painter.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/js/updates.min.js?ver=7.2	http://127.0.0.1:18079/wp-admin/js/updates.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-admin/media-new.php	http://127.0.0.1:18079/wp-admin/media-new.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt
+fn-esc_url	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&amp;bcn_admin_fix=true&amp;_wpnonce=%nonce%	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_fix=true&#038;_wpnonce=%nonce%
+fn-esc_url	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&amp;bcn_admin_undo=true&amp;_wpnonce=%nonce%	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_undo=true&#038;_wpnonce=%nonce%
+fn-esc_url	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&amp;bcn_admin_upgrade=true&amp;_wpnonce=%nonce%	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_upgrade=true&#038;_wpnonce=%nonce%
+fn-esc_url	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&bcn_admin_fix=true&_wpnonce=%nonce%	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_fix=true&#038;_wpnonce=%nonce%
+fn-esc_url	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&bcn_admin_undo=true&_wpnonce=%nonce%	http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_undo=true&#038;_wpnonce=%nonce%
+fn-esc_url	http://127.0.0.1:18079/wp-admin/post-new.php	http://127.0.0.1:18079/wp-admin/post-new.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/post-new.php?post_type=page	http://127.0.0.1:18079/wp-admin/post-new.php?post_type=page
+fn-esc_url	http://127.0.0.1:18079/wp-admin/post.php	http://127.0.0.1:18079/wp-admin/post.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/profile.php	http://127.0.0.1:18079/wp-admin/profile.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/site-editor.php	http://127.0.0.1:18079/wp-admin/site-editor.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/site-editor.php?p=%2Fstyles	http://127.0.0.1:18079/wp-admin/site-editor.php?p=%2Fstyles
+fn-esc_url	http://127.0.0.1:18079/wp-admin/site-health.php	http://127.0.0.1:18079/wp-admin/site-health.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/theme-install.php	http://127.0.0.1:18079/wp-admin/theme-install.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/upload.php	http://127.0.0.1:18079/wp-admin/upload.php
+fn-esc_url	http://127.0.0.1:18079/wp-admin/user-new.php	http://127.0.0.1:18079/wp-admin/user-new.php
+fn-esc_url	http://127.0.0.1:18079/wp-content/plugins/breadcrumb-navxt/includes/adminKit/assets/mtekk_adminkit_engroups.min.js?ver=3.1.2	http://127.0.0.1:18079/wp-content/plugins/breadcrumb-navxt/includes/adminKit/assets/mtekk_adminkit_engroups.min.js?ver=3.1.2
+fn-esc_url	http://127.0.0.1:18079/wp-content/plugins/breadcrumb-navxt/includes/adminKit/assets/mtekk_adminkit_messages.min.js?ver=3.1.2	http://127.0.0.1:18079/wp-content/plugins/breadcrumb-navxt/includes/adminKit/assets/mtekk_adminkit_messages.min.js?ver=3.1.2
+fn-esc_url	http://127.0.0.1:18079/wp-content/plugins/breadcrumb-navxt/includes/adminKit/assets/mtekk_adminkit_tabs.min.css?ver=3.1.2	http://127.0.0.1:18079/wp-content/plugins/breadcrumb-navxt/includes/adminKit/assets/mtekk_adminkit_tabs.min.css?ver=3.1.2
+fn-esc_url	http://127.0.0.1:18079/wp-content/plugins/breadcrumb-navxt/includes/adminKit/assets/mtekk_adminkit_tabs.min.js?ver=3.1.2	http://127.0.0.1:18079/wp-content/plugins/breadcrumb-navxt/includes/adminKit/assets/mtekk_adminkit_tabs.min.js?ver=3.1.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/admin-bar.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/admin-bar.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/buttons.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/buttons.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dashicons.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dashicons.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/base-styles/admin-schemes.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/base-styles/admin-schemes.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/block-directory/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/block-directory/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/block-editor/content.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/block-editor/content.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/block-editor/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/block-editor/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/block-library/editor.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/block-library/editor.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/block-library/reset.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/block-library/reset.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/block-library/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/block-library/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/commands/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/commands/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/components/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/components/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/edit-post/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/edit-post/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/editor/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/editor/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/format-library/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/format-library/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/media-utils/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/media-utils/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/patterns/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/patterns/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/preferences/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/preferences/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/reusable-blocks/style.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/reusable-blocks/style.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/dist/theme/design-tokens.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/dist/theme/design-tokens.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/editor.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/editor.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/media-views.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/media-views.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/wp-auth-check.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/wp-auth-check.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/css/wp-pointer.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/css/wp-pointer.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/admin-bar.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/admin-bar.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/api-request.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/api-request.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/clipboard.min.js?ver=2.0.11	http://127.0.0.1:18079/wp-includes/js/clipboard.min.js?ver=2.0.11
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d	http://127.0.0.1:18079/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/api-fetch.min.js?ver=6cf932e67c46d9f2e92d	http://127.0.0.1:18079/wp-includes/js/dist/api-fetch.min.js?ver=6cf932e67c46d9f2e92d
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/autop.min.js?ver=79bd31ed7de4b0a8ebad	http://127.0.0.1:18079/wp-includes/js/dist/autop.min.js?ver=79bd31ed7de4b0a8ebad
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/blob.min.js?ver=c7582a735ddd2edc9731	http://127.0.0.1:18079/wp-includes/js/dist/blob.min.js?ver=c7582a735ddd2edc9731
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/block-editor.min.js?ver=c6b6c0b1f8b4b5c4748c	http://127.0.0.1:18079/wp-includes/js/dist/block-editor.min.js?ver=c6b6c0b1f8b4b5c4748c
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/block-serialization-default-parser.min.js?ver=a0e2ba375c6aaa78a363	http://127.0.0.1:18079/wp-includes/js/dist/block-serialization-default-parser.min.js?ver=a0e2ba375c6aaa78a363
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/blocks.min.js?ver=55dc3c9eb46b7387460a	http://127.0.0.1:18079/wp-includes/js/dist/blocks.min.js?ver=55dc3c9eb46b7387460a
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/commands.min.js?ver=bfadfc4e96de15d6f689	http://127.0.0.1:18079/wp-includes/js/dist/commands.min.js?ver=bfadfc4e96de15d6f689
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/components.min.js?ver=a7540af5f396aac493e5	http://127.0.0.1:18079/wp-includes/js/dist/components.min.js?ver=a7540af5f396aac493e5
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/compose.min.js?ver=2c882cef80a075bd7c3d	http://127.0.0.1:18079/wp-includes/js/dist/compose.min.js?ver=2c882cef80a075bd7c3d
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/core-commands.min.js?ver=35c126f444691289a155	http://127.0.0.1:18079/wp-includes/js/dist/core-commands.min.js?ver=35c126f444691289a155
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/core-data.min.js?ver=26d8066a55a711f6eed8	http://127.0.0.1:18079/wp-includes/js/dist/core-data.min.js?ver=26d8066a55a711f6eed8
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/data.min.js?ver=005f6e82abe15d14167c	http://127.0.0.1:18079/wp-includes/js/dist/data.min.js?ver=005f6e82abe15d14167c
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/date.min.js?ver=af0f72250d99230696c5	http://127.0.0.1:18079/wp-includes/js/dist/date.min.js?ver=af0f72250d99230696c5
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/deprecated.min.js?ver=fe587bac92b7d0ef760e	http://127.0.0.1:18079/wp-includes/js/dist/deprecated.min.js?ver=fe587bac92b7d0ef760e
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23	http://127.0.0.1:18079/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/dom.min.js?ver=7d3dc66e67257499cfc2	http://127.0.0.1:18079/wp-includes/js/dist/dom.min.js?ver=7d3dc66e67257499cfc2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/element.min.js?ver=5a4b1aa0e42aad8ef7db	http://127.0.0.1:18079/wp-includes/js/dist/element.min.js?ver=5a4b1aa0e42aad8ef7db
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/escape-html.min.js?ver=87ebe53e97bba59805a5	http://127.0.0.1:18079/wp-includes/js/dist/escape-html.min.js?ver=87ebe53e97bba59805a5
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255	http://127.0.0.1:18079/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/html-entities.min.js?ver=a976ff3a0f00bc2999a3	http://127.0.0.1:18079/wp-includes/js/dist/html-entities.min.js?ver=a976ff3a0f00bc2999a3
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216	http://127.0.0.1:18079/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/is-shallow-equal.min.js?ver=7ad271045c1fe60f5496	http://127.0.0.1:18079/wp-includes/js/dist/is-shallow-equal.min.js?ver=7ad271045c1fe60f5496
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/keyboard-shortcuts.min.js?ver=2871b9b36c2a9aef74c4	http://127.0.0.1:18079/wp-includes/js/dist/keyboard-shortcuts.min.js?ver=2871b9b36c2a9aef74c4
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/keycodes.min.js?ver=73137a5f59fa0d89f095	http://127.0.0.1:18079/wp-includes/js/dist/keycodes.min.js?ver=73137a5f59fa0d89f095
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/notices.min.js?ver=c4f2f330a4bec78fda71	http://127.0.0.1:18079/wp-includes/js/dist/notices.min.js?ver=c4f2f330a4bec78fda71
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/preferences-persistence.min.js?ver=63049460a74cb385aa0a	http://127.0.0.1:18079/wp-includes/js/dist/preferences-persistence.min.js?ver=63049460a74cb385aa0a
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/preferences.min.js?ver=1920d4b75ba0702395ac	http://127.0.0.1:18079/wp-includes/js/dist/preferences.min.js?ver=1920d4b75ba0702395ac
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/primitives.min.js?ver=44cc5a35c7b9fe07a838	http://127.0.0.1:18079/wp-includes/js/dist/primitives.min.js?ver=44cc5a35c7b9fe07a838
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/priority-queue.min.js?ver=6c0aa59b65d55dfd509b	http://127.0.0.1:18079/wp-includes/js/dist/priority-queue.min.js?ver=6c0aa59b65d55dfd509b
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/private-apis.min.js?ver=0286c29a68e664667316	http://127.0.0.1:18079/wp-includes/js/dist/private-apis.min.js?ver=0286c29a68e664667316
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/redux-routine.min.js?ver=acca2b4857d83ad1790e	http://127.0.0.1:18079/wp-includes/js/dist/redux-routine.min.js?ver=acca2b4857d83ad1790e
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/rich-text.min.js?ver=5510dd3aa4c6acb55215	http://127.0.0.1:18079/wp-includes/js/dist/rich-text.min.js?ver=5510dd3aa4c6acb55215
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/router.min.js?ver=dda75cd9ff9d7e0eb19f	http://127.0.0.1:18079/wp-includes/js/dist/router.min.js?ver=dda75cd9ff9d7e0eb19f
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/shortcode.min.js?ver=f6273476300cc5fad4cd	http://127.0.0.1:18079/wp-includes/js/dist/shortcode.min.js?ver=f6273476300cc5fad4cd
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/style-engine.min.js?ver=6500509f32193fe14392	http://127.0.0.1:18079/wp-includes/js/dist/style-engine.min.js?ver=6500509f32193fe14392
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/theme.min.js?ver=6751c71c2384cbf4a16c	http://127.0.0.1:18079/wp-includes/js/dist/theme.min.js?ver=6751c71c2384cbf4a16c
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/token-list.min.js?ver=e86ab419d8302d57822c	http://127.0.0.1:18079/wp-includes/js/dist/token-list.min.js?ver=e86ab419d8302d57822c
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/undo-manager.min.js?ver=4554fce6276d8910a4ae	http://127.0.0.1:18079/wp-includes/js/dist/undo-manager.min.js?ver=4554fce6276d8910a4ae
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/upload-media.min.js?ver=f0c2fbb0e9aa6943e40c	http://127.0.0.1:18079/wp-includes/js/dist/upload-media.min.js?ver=f0c2fbb0e9aa6943e40c
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/url.min.js?ver=3533885da07b0c3f7107	http://127.0.0.1:18079/wp-includes/js/dist/url.min.js?ver=3533885da07b0c3f7107
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/vendor/moment.min.js?ver=2.31.0	http://127.0.0.1:18079/wp-includes/js/dist/vendor/moment.min.js?ver=2.31.0
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/vendor/react-dom.min.js?ver=18.3.1.1	http://127.0.0.1:18079/wp-includes/js/dist/vendor/react-dom.min.js?ver=18.3.1.1
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/vendor/react-jsx-runtime.min.js?ver=18.3.1	http://127.0.0.1:18079/wp-includes/js/dist/vendor/react-jsx-runtime.min.js?ver=18.3.1
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/vendor/react.min.js?ver=18.3.1.1	http://127.0.0.1:18079/wp-includes/js/dist/vendor/react.min.js?ver=18.3.1.1
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/dist/warning.min.js?ver=a0978839debc564a6608	http://127.0.0.1:18079/wp-includes/js/dist/warning.min.js?ver=a0978839debc564a6608
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/heartbeat.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/heartbeat.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/hoverIntent.min.js?ver=1.10.2	http://127.0.0.1:18079/wp-includes/js/hoverIntent.min.js?ver=1.10.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/hoverintent-js.min.js?ver=2.2.1	http://127.0.0.1:18079/wp-includes/js/hoverintent-js.min.js?ver=2.2.1
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/imgareaselect/imgareaselect.css?ver=0.9.8	http://127.0.0.1:18079/wp-includes/js/imgareaselect/imgareaselect.css?ver=0.9.8
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0	http://127.0.0.1:18079/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/jquery/jquery.color.min.js?ver=3.0.0	http://127.0.0.1:18079/wp-includes/js/jquery/jquery.color.min.js?ver=3.0.0
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/jquery/jquery.min.js?ver=3.7.1	http://127.0.0.1:18079/wp-includes/js/jquery/jquery.min.js?ver=3.7.1
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/jquery/jquery.query.js?ver=2.2.3	http://127.0.0.1:18079/wp-includes/js/jquery/jquery.query.js?ver=2.2.3
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/jquery/ui/autocomplete.min.js?ver=1.14.2	http://127.0.0.1:18079/wp-includes/js/jquery/ui/autocomplete.min.js?ver=1.14.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2	http://127.0.0.1:18079/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/jquery/ui/menu.min.js?ver=1.14.2	http://127.0.0.1:18079/wp-includes/js/jquery/ui/menu.min.js?ver=1.14.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/jquery/ui/mouse.min.js?ver=1.14.2	http://127.0.0.1:18079/wp-includes/js/jquery/ui/mouse.min.js?ver=1.14.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/jquery/ui/sortable.min.js?ver=1.14.2	http://127.0.0.1:18079/wp-includes/js/jquery/ui/sortable.min.js?ver=1.14.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/jquery/ui/tabs.min.js?ver=1.14.2	http://127.0.0.1:18079/wp-includes/js/jquery/ui/tabs.min.js?ver=1.14.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.17	http://127.0.0.1:18079/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.17
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/mediaelement/wp-mediaelement.min.css?ver=7.2	http://127.0.0.1:18079/wp-includes/js/mediaelement/wp-mediaelement.min.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/quicktags.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/quicktags.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/shortcode.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/shortcode.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/thickbox/thickbox.css?ver=7.2	http://127.0.0.1:18079/wp-includes/js/thickbox/thickbox.css?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/thickbox/thickbox.js?ver=3.1-20121105	http://127.0.0.1:18079/wp-includes/js/thickbox/thickbox.js?ver=3.1-20121105
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/underscore.min.js?ver=1.13.8	http://127.0.0.1:18079/wp-includes/js/underscore.min.js?ver=1.13.8
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/utils.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/utils.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/wp-ajax-response.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/wp-ajax-response.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/wp-auth-check.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/wp-auth-check.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/wp-lists.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/wp-lists.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/wp-sanitize.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/wp-sanitize.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/wp-tooltip.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/wp-tooltip.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/wp-util.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/wp-util.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-includes/js/wplink.min.js?ver=7.2	http://127.0.0.1:18079/wp-includes/js/wplink.min.js?ver=7.2
+fn-esc_url	http://127.0.0.1:18079/wp-login.php	http://127.0.0.1:18079/wp-login.php
+fn-esc_url	http://127.0.0.1:18079/wp-login.php?action=logout&amp;_wpnonce=%nonce%	http://127.0.0.1:18079/wp-login.php?action=logout&#038;_wpnonce=%nonce%
+fn-esc_url	http://127.0.0.1:18079/wp-login.php?interim-login=1&wp_lang=en_US	http://127.0.0.1:18079/wp-login.php?interim-login=1&#038;wp_lang=en_US
+fn-esc_url	https://downloads.wordpress.org/release/wordpress-7.2-new-bundled.zip	https://downloads.wordpress.org/release/wordpress-7.2-new-bundled.zip
+fn-esc_url	https://downloads.wordpress.org/release/wordpress-7.2-no-content.zip	https://downloads.wordpress.org/release/wordpress-7.2-no-content.zip
+fn-esc_url	https://downloads.wordpress.org/release/wordpress-7.2.zip	https://downloads.wordpress.org/release/wordpress-7.2.zip
+fn-esc_url	https://learn.wordpress.org/	https://learn.wordpress.org/
+fn-esc_url	https://secure.gravatar.com/avatar/3ced7b04cb8af8aad8864056a4efbb62ed3ad5fc5e56a89b8e55928a6cfe9ab5?s=128&d=mm&r=g	https://secure.gravatar.com/avatar/3ced7b04cb8af8aad8864056a4efbb62ed3ad5fc5e56a89b8e55928a6cfe9ab5?s=128&#038;d=mm&#038;r=g
+fn-esc_url	https://secure.gravatar.com/avatar/3ced7b04cb8af8aad8864056a4efbb62ed3ad5fc5e56a89b8e55928a6cfe9ab5?s=28&d=mm&r=g	https://secure.gravatar.com/avatar/3ced7b04cb8af8aad8864056a4efbb62ed3ad5fc5e56a89b8e55928a6cfe9ab5?s=28&#038;d=mm&#038;r=g
+fn-esc_url	https://secure.gravatar.com/avatar/3ced7b04cb8af8aad8864056a4efbb62ed3ad5fc5e56a89b8e55928a6cfe9ab5?s=56&d=mm&r=g	https://secure.gravatar.com/avatar/3ced7b04cb8af8aad8864056a4efbb62ed3ad5fc5e56a89b8e55928a6cfe9ab5?s=56&#038;d=mm&#038;r=g
+fn-esc_url	https://secure.gravatar.com/avatar/3ced7b04cb8af8aad8864056a4efbb62ed3ad5fc5e56a89b8e55928a6cfe9ab5?s=64&d=mm&r=g	https://secure.gravatar.com/avatar/3ced7b04cb8af8aad8864056a4efbb62ed3ad5fc5e56a89b8e55928a6cfe9ab5?s=64&#038;d=mm&#038;r=g
+fn-esc_url	https://secure.gravatar.com/avatar/8e1606e6fba450a9362af43874c1b2dfad34c782e33d0a51e1b46c18a2a567dd?s=100&d=mm&r=g	https://secure.gravatar.com/avatar/8e1606e6fba450a9362af43874c1b2dfad34c782e33d0a51e1b46c18a2a567dd?s=100&#038;d=mm&#038;r=g
+fn-esc_url	https://secure.gravatar.com/avatar/8e1606e6fba450a9362af43874c1b2dfad34c782e33d0a51e1b46c18a2a567dd?s=50&d=mm&r=g	https://secure.gravatar.com/avatar/8e1606e6fba450a9362af43874c1b2dfad34c782e33d0a51e1b46c18a2a567dd?s=50&#038;d=mm&#038;r=g
+fn-esc_url	https://wordpress.org/	https://wordpress.org/
+fn-esc_url	https://wordpress.org/documentation/	https://wordpress.org/documentation/
+fn-esc_url	https://wordpress.org/documentation/wordpress-version/version-%s/	https://wordpress.org/documentation/wordpress-version/version-%s/
+fn-esc_url	https://wordpress.org/news/	https://wordpress.org/news/
+fn-esc_url	https://wordpress.org/support/forum/requests-and-feedback	https://wordpress.org/support/forum/requests-and-feedback
+fn-esc_url	https://wordpress.org/support/forums/	https://wordpress.org/support/forums/
+fn-esc_url	options-general.php?page=breadcrumb-navxt	options-general.php?page=breadcrumb-navxt
+fn-kses-bcn	 &gt; 	 &gt; 
+fn-kses-bcn	 / 	 / 
+fn-kses-bcn	 <b class="s">/</b>  	 <b class="s">/</b>  
+fn-kses-bcn	 <b class="s">/</b><script>x</script> \\ 	 <b class="s">/</b> \\ 
+fn-kses-bcn	 <span class="sep">&raquo;</span> 	 <span class="sep">&raquo;</span> 
+fn-kses-bcn	, 	, 
+fn-kses-bcn	<a href="%link%" onclick="x">%htitle%</a>	<a href="%link%">%htitle%</a>
+fn-kses-bcn	<a href="%link%" title="Go to %ftitle%.">%fhtitle%</a>	<a href="%link%" title="Go to %ftitle%.">%fhtitle%</a>
+fn-kses-bcn	<a href="%link%" title="It&apos;s %title%">%htitle%</a>	<a href="%link%" title="It&apos;s %title%">%htitle%</a>
+fn-kses-bcn	<a href="%link%" title="It's %title%" onclick="x">%htitle%</a>	<a href="%link%" title="It&apos;s %title%">%htitle%</a>
+fn-kses-bcn	<a href="%link%">%htitle%</a>	<a href="%link%">%htitle%</a>
+fn-kses-bcn	<a title="Go to %ftitle%." href="%link%">%fhtitle%</a>	<a href="%link%" title="Go to %ftitle%.">%fhtitle%</a>
+fn-kses-bcn	<b>|</b>	<b>|</b>
+fn-kses-bcn	<img alt="%title%" src="%link%"><h2 typeof="X">%htitle%</h2>	<img alt="%title%" src="%link%"><h2 typeof="X">%htitle%</h2>
+fn-kses-bcn	<img src="%link%" alt="%title%"><h2 typeof="X">%htitle%</h2>	<img alt="%title%" src="%link%"><h2 typeof="X">%htitle%</h2>
+fn-kses-bcn	<li class="%type%">%htitle% <em>%title%</em> %position% %link%</li>	<li class="%type%">%htitle% <em>%title%</em> %position% %link%</li>
+fn-kses-bcn	<li class="%type%"><a bcn-aria-current href="%link%" style="color:red" title="%title%">%htitle%</a></li>	<li class="%type%"><a bcn-aria-current href="%link%" style="color:red" title="%title%">%htitle%</a></li>
+fn-kses-bcn	<li onclick="bad" class="%type%"><a href="%link%" title="%title%" style="color:red" bcn-aria-current>%htitle%</a><script>alert(1)</script></li>	<li class="%type%"><a bcn-aria-current href="%link%" style="color:red" title="%title%">%htitle%</a></li>
+fn-kses-bcn	<script>x</script><b onclick="y">|</b>	<b>|</b>
+fn-kses-bcn	<span class="%type%"><b>%htitle%</b></span>	<span class="%type%"><b>%htitle%</b></span>
+fn-kses-bcn	<span class="%type%">Articles by: %htitle%</span>	<span class="%type%">Articles by: %htitle%</span>
+fn-kses-bcn	<span class="%type%">Page %htitle%</span>	<span class="%type%">Page %htitle%</span>
+fn-kses-bcn	<span class="%type%">Page <i>%htitle%</i> of it</span>	<span class="%type%">Page <i>%htitle%</i> of it</span>
+fn-kses-bcn	<span class="%type%">Search results for &#039;%htitle%&#039;</span>	<span class="%type%">Search results for &#39;%htitle%&#39;</span>
+fn-kses-bcn	<span class="%type%">Search results for &#39;%htitle%&#39;</span>	<span class="%type%">Search results for &#39;%htitle%&#39;</span>
+fn-kses-bcn	<span data-x="1" itemprop="name" property="name">%htitle%</span><meta content="%position%" itemprop="position">	<span data-x="1" itemprop="name" property="name">%htitle%</span><meta content="%position%" itemprop="position">
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type% custom" href="%link%" property="item" title="To %ftitle% (%title%)" typeof="WebPage"><span property="name">%fhtitle% &amp; %htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type% custom" href="%link%" property="item" title="To %ftitle% (%title%)" typeof="WebPage"><span property="name">%fhtitle% &amp; %htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to %title%." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to %title%." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Format archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Format archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Link Category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Link Category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Navigation Menu archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Navigation Menu archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Pattern Category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Pattern Category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Tag archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Tag archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Template Part Area archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Template Part Area archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Theme archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Theme archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% tag archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% tag archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to %title%." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to %title%." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% Category archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% Format archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Format archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% Link Category archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Link Category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% Navigation Menu archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Navigation Menu archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% Pattern Category archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Pattern Category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% Tag archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Tag archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% Template Part Area archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Template Part Area archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% Theme archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% Theme archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% category archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% category archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="Go to the %title% tag archives." href="%link%" class="%type%" bcn-aria-current><span property="name">%htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the %title% tag archives." typeof="WebPage"><span property="name">%htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><a property="item" typeof="WebPage" title="To %ftitle% (%title%)" href="%link%" class="%type% custom" bcn-aria-current><span property="name">%fhtitle% &amp; %htitle%</span></a><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><a bcn-aria-current class="%type% custom" href="%link%" property="item" title="To %ftitle% (%title%)" typeof="WebPage"><span property="name">%fhtitle% &amp; %htitle%</span></a><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><span class="%type%" property="name">%htitle%</span><meta content="%link%" property="url"><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><span class="%type%" property="name">%htitle%</span><meta content="%link%" property="url"><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><span property="name" class="%type%">%htitle%</span><meta property="url" content="%link%"><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><span class="%type%" property="name">%htitle%</span><meta content="%link%" property="url"><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><span property="name">Articles by: <a bcn-aria-current class="%type%" href="%link%" title="Go to the first page of posts by %title%.">%htitle%</a></span><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><span property="name">Articles by: <a bcn-aria-current class="%type%" href="%link%" title="Go to the first page of posts by %title%.">%htitle%</a></span><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><span property="name">Articles by: <a title="Go to the first page of posts by %title%." href="%link%" class="%type%" bcn-aria-current>%htitle%</a></span><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><span property="name">Articles by: <a bcn-aria-current class="%type%" href="%link%" title="Go to the first page of posts by %title%.">%htitle%</a></span><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><span property="name">Search results for &#039;<a property="item" typeof="WebPage" title="Go to the first page of search results for %title%." href="%link%" class="%type%" bcn-aria-current>%htitle%</a>&#039;</span><meta property="position" content="%position%"></span>	<span property="itemListElement" typeof="ListItem"><span property="name">Search results for &#39;<a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the first page of search results for %title%." typeof="WebPage">%htitle%</a>&#39;</span><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="itemListElement" typeof="ListItem"><span property="name">Search results for &#39;<a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the first page of search results for %title%." typeof="WebPage">%htitle%</a>&#39;</span><meta content="%position%" property="position"></span>	<span property="itemListElement" typeof="ListItem"><span property="name">Search results for &#39;<a bcn-aria-current class="%type%" href="%link%" property="item" title="Go to the first page of search results for %title%." typeof="WebPage">%htitle%</a>&#39;</span><meta content="%position%" property="position"></span>
+fn-kses-bcn	<span property="name" data-x="1" itemprop="name">%htitle%</span><meta itemprop="position" content="%position%" />	<span data-x="1" itemprop="name" property="name">%htitle%</span><meta content="%position%" itemprop="position">
+fn-kses-bcn	<span>%fhtitle%</span>	<span>%fhtitle%</span>
+fn-kses-bcn	<span><a class="%type%" href="%link%">Searched %htitle% %title%</a></span>	<span><a class="%type%" href="%link%">Searched %htitle% %title%</a></span>
+fn-kses-bcn	<span><a href="%link%" class="%type%">Searched %htitle% %title%</a></span>	<span><a class="%type%" href="%link%">Searched %htitle% %title%</a></span>
+fn-kses-post	<div class="notice notice-error community-events-errors inline hide-if-js"><p class="hide-if-js">The WordPress Events and News feeds require JavaScript.</p><p class="community-events-error-occurred" aria-hidden="true">An error occurred. Please try again.</p><p class="community-events-could-not-locate" aria-hidden="true"></p></div>	<div class="notice notice-error community-events-errors inline hide-if-js"><p class="hide-if-js">The WordPress Events and News feeds require JavaScript.</p><p aria-hidden="true" class="community-events-error-occurred">An error occurred. Please try again.</p><p aria-hidden="true" class="community-events-could-not-locate"></p></div>
+fn-kses-post	<div class="notice notice-error notice-alt inline hidden"><p class="error"></p></div>	<div class="notice notice-error notice-alt inline hidden"><p class="error"></p></div>
+fn-kses-post	Error: The deprecated setting &quot;Title Length&quot; (see Miscellaneous &gt; Deprecated) has no effect in this version Breadcrumb NavXT. Please <a title="Go to the guide on trimming breadcrumb title lengths with CSS" href="https://mtekk.us/archives/guides/trimming-breadcrumb-title-lengths-with-css/">use CSS instead</a>.	Error: The deprecated setting &quot;Title Length&quot; (see Miscellaneous &gt; Deprecated) has no effect in this version Breadcrumb NavXT. Please <a href="https://mtekk.us/archives/guides/trimming-breadcrumb-title-lengths-with-css/" title="Go to the guide on trimming breadcrumb title lengths with CSS">use CSS instead</a>.
+fn-kses-post	Error: The deprecated template tag %fhtitle% found in setting <a href="#Hdate_template">Date Template</a>. Please use %htitle% instead.	Error: The deprecated template tag %fhtitle% found in setting <a href="#Hdate_template">Date Template</a>. Please use %htitle% instead.
+fn-kses-post	Error: The deprecated template tag %ftitle% and %fhtitle% found in setting <a href="#Hhome_template">Home Template</a>. Please use %title% and %htitle% instead.	Error: The deprecated template tag %ftitle% and %fhtitle% found in setting <a href="#Hhome_template">Home Template</a>. Please use %title% and %htitle% instead.
+fn-kses-post	Error: The deprecated template tag %ftitle% and %fhtitle% found in setting <a href="#Hpost_post_template">Post Template</a>. Please use %title% and %htitle% instead.	Error: The deprecated template tag %ftitle% and %fhtitle% found in setting <a href="#Hpost_post_template">Post Template</a>. Please use %title% and %htitle% instead.
+fn-kses-post	Found 2 unknown legacy settings: unknown_one, Sold_setting	Found 2 unknown legacy settings: unknown_one, Sold_setting
+fn-kses-post	One or more of your plugin settings are invalid. <a title="Attempt to fix settings now." href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_fix=true&#038;_wpnonce=%nonce%" >Fix now.</a>	One or more of your plugin settings are invalid. <a href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#38;bcn_admin_fix=true&#38;_wpnonce=%nonce%" title="Attempt to fix settings now.">Fix now.</a>
+fn-kses-post	Settings did not change, nothing to save.	Settings did not change, nothing to save.
+fn-kses-post	Settings successfully migrated.	Settings successfully migrated.
+fn-kses-post	Settings successfully reset to the default values. <a title="Undo the options reset." href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_undo=true&#038;_wpnonce=%nonce%" >Undo</a>	Settings successfully reset to the default values. <a href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#38;bcn_admin_undo=true&#38;_wpnonce=%nonce%" title="Undo the options reset.">Undo</a>
+fn-kses-post	Settings successfully saved. <a title="Undo the options save." href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_undo=true&#038;_wpnonce=%nonce%" >Undo</a>	Settings successfully saved. <a href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#38;bcn_admin_undo=true&#38;_wpnonce=%nonce%" title="Undo the options save.">Undo</a>
+fn-kses-post	Settings successfully undid the last operation. <a title="Undo the last undo operation." href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_undo=true&#038;_wpnonce=%nonce%" >Undo</a>	Settings successfully undid the last operation. <a href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#38;bcn_admin_undo=true&#38;_wpnonce=%nonce%" title="Undo the last undo operation.">Undo</a>
+fn-kses-post	Some settings were not saved. <a title="Undo the options save." href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_undo=true&#038;_wpnonce=%nonce%" >Undo</a>	Some settings were not saved. <a href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#38;bcn_admin_undo=true&#38;_wpnonce=%nonce%" title="Undo the options save.">Undo</a>
+fn-kses-post	The following settings were not saved:<br />mystery<br />Please include this message in your <a title="Go to the Breadcrumb NavXT support forum." href="https://wordpress.org/support/plugin/breadcrumb-navxt/">bug report</a>.	The following settings were not saved:<br>mystery<br>Please include this message in your <a href="https://wordpress.org/support/plugin/breadcrumb-navxt/" title="Go to the Breadcrumb NavXT support forum.">bug report</a>.
+fn-kses-post	Your settings are for a newer version of this plugin. <a title="Migrate the settings now." href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_upgrade=true&#038;_wpnonce=%nonce%" >Attempt back migration now.</a>	Your settings are for a newer version of this plugin. <a href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#38;bcn_admin_upgrade=true&#38;_wpnonce=%nonce%" title="Migrate the settings now.">Attempt back migration now.</a>
+fn-kses-post	Your settings are for an older version of this plugin and need to be migrated. <a title="Migrate the settings now." href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#038;bcn_admin_upgrade=true&#038;_wpnonce=%nonce%" >Migrate now.</a>	Your settings are for an older version of this plugin and need to be migrated. <a href="http://127.0.0.1:18079/wp-admin/options-general.php?page=breadcrumb-navxt&#38;bcn_admin_upgrade=true&#38;_wpnonce=%nonce%" title="Migrate the settings now.">Migrate now.</a>
+fn-sanitize_text_field	404	404
+fn-sanitize_text_field	Display	Display
+fn-sanitize_text_field	Google Fonts	Google Fonts
+fn-sanitize_text_field	Handwriting	Handwriting
+fn-sanitize_text_field	Install from Google Fonts. Fonts are copied to and served from your site.	Install from Google Fonts. Fonts are copied to and served from your site.
+fn-sanitize_text_field	Monospace	Monospace
+fn-sanitize_text_field	Nope <b>it\\'s</b> \\"gone\\"  \\\\o/	Nope it\\'s \\"gone\\" \\\\o/
+fn-sanitize_text_field	Nope it\\'s \\"gone\\" \\\\o/	Nope it\\'s \\"gone\\" \\\\o/
+fn-sanitize_text_field	Not here	Not here
+fn-sanitize_text_field	Sans Serif	Sans Serif
+fn-sanitize_text_field	Serif	Serif
+fn-sanitize_text_field	twentytwentyfive	twentytwentyfive
+fn-sanitize_text_field	update	update

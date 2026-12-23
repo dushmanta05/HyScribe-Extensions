@@ -1,0 +1,7 @@
+Third party notices for the files of Breadcrumb NavXT 7.5.2 this package ships unchanged in public/.
+
+public/includes/adminKit/assets/ (mtekk_adminkit_tabs.min.js, mtekk_adminkit_tabs.min.css, mtekk_adminkit_engroups.min.js and mtekk_adminkit_messages.min.js) are Breadcrumb NavXT's own files, from its adminKit. The files carry no notice of their own. Breadcrumb NavXT's readme.txt states "License: GPLv2 or later" (http://www.gnu.org/licenses/gpl-2.0.html); breadcrumb-navxt.php reads "Copyright 2007-2026 John Havlik" and the adminKit's PHP files "Copyright 2015-2025 John Havlik", each with "This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version." They keep those terms here, unchanged.
+
+The block's blocks/breadcrumb-trail/block.json is Breadcrumb NavXT's, without its editor script and render file, under the same terms.
+
+The port's own code, in extension.wasm, is AGPL-3.0-or-later (LICENSE).
