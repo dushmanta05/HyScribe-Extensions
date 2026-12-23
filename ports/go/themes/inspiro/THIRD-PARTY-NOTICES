@@ -1,0 +1,21 @@
+Third party notices for the files of Inspiro 2.3.8 this package ships unchanged in public/.
+
+public/style.css, public/theme.json, public/readme.txt, public/assets/css/minified/style.min.css, public/assets/css/minified/colors-dark.min.css, public/assets/css/minified/editor-style.min.css, public/assets/js/minified/scripts.min.js, public/assets/js/minified/custom-header-vimeo.min.js, public/assets/js/inspiro-misc.js, public/inc/customizer/header-builder/assets/css/header-builder-frontend.css and public/inc/customizer/footer-builder/assets/css/footer-builder-frontend.css are Inspiro's own files, by WPZOOM. Its style.css header and readme.txt state "License: GNU General Public License v2 or later" (http://www.gnu.org/licenses/gpl-2.0.html); its readme.txt states "Inspiro WordPress Theme, Copyright 2025 WPZOOM BV", and its style.css "Inspiro is based on Twenty Seventeen https://wordpress.org/themes/twentyseventeen/, (C) 2012-2020 Automattic, Inc.". They keep those terms here, unchanged.
+
+Inspiro's readme.txt lists the third party resources it bundles. Those in this package:
+
+- public/assets/js/minified/plugins.min.js bundles jQuery scrollTo (Copyright 2007-2015 Ariel Flesler, MIT, https://github.com/flesler/jquery.scrollTo), uisearch.js (Copyright 2013 Codrops, MIT, http://www.codrops.com), jQuery Superfish Menu Plugin (Copyright 2013 Joel Birch, dual licensed under the MIT and GPL licenses, https://superfish.joelbirch.design/), headroom.js (Copyright 2020 Nick Williams, MIT, http://wicky.nillia.ms/headroom.js) and classie.js (Copyright 2016 David DeSandro, MIT, https://github.com/desandro/classie).
+- normalize.css (Copyright 2012-2016 Nicolas Gallagher and Jonathan Neal, MIT, https://necolas.github.io/normalize.css/), in public/assets/css/minified/style.min.css.
+- public/assets/images/StockSnap_M6D1GS9PSL.jpg, the default header image, by Enrapture Media (CC0 1.0 Universal, https://stocksnap.io/photo/sea-ocean-M6D1GS9PSL).
+
+The MIT licence of those it names:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Not in this package: the screenshot (generated with AI, no licence stated), the other images of assets/images and the starter content images (several state no licence), the patterns, the fonts list, the admin, Customizer and WooCommerce files, the WPTT Webfont Loader, Twenty Seventeen's icon class (the port carries the icons as data, see the port's README), selectWoo.js and typography.js. jQuery FitVids, which readme.txt also lists, is in none of the files shipped.
+
+Inspiro's own code is ported, not shipped: the port's code, in extension.wasm, is AGPL-3.0-or-later (LICENSE).

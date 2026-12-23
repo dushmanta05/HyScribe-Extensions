@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Inspiro's manifest (HyScribe's ADR 0023): the options, meta, terms and hooks
+# its port reads and uses. Its name and headers are its public/style.css's.
+
+[extension]
+kind = "theme"
+id = "inspiro"
+version = "2.3.8"
+sdk = "0.8"
+compatibility = "partial"
+license = "AGPL-3.0-or-later"
+
+[options]
+read = ["theme_mods_inspiro", "show_on_front", "thread_comments", "page_comments", "inspiro_demo_layout", "require_name_email"]
+
+[meta]
+read = ["inspiro_hide_title", "inspiro_hide_featured_image"]
+
+[taxonomies]
+read = ["category", "post_format"]
+
+[hooks]
+actions = [
+  "after_setup_theme", "widgets_init", "template_redirect", "wp_body_open", "wp_head", "wp_enqueue_scripts",
+  "wp_footer", "inspiro_before_footer", "inspiro_masthead_start", "inspiro_after_body_open",
+]
+filters = [
+  "theme_mod_display_content", "excerpt_more", "get_header_image_tag", "wp_get_attachment_image_attributes",
+  "widget_tag_cloud_args", "wp_theme_json_data_theme", "wp_theme_json_data_user", "body_class",
+  "header_video_settings", "inspiro/dynamic_theme_css/selectors", "inspiro/dynamic_theme_css", "nav_menu_item_title",
+]

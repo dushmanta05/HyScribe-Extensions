@@ -1,0 +1,108 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The calls the port makes whose answers facts.php records: scope (page,
+# or post for each post of the main query), kind (is, get, context,
+# option, can or queued), the function and its arguments as a JSON list,
+# by tabs. "%id%" is the post's ID, or the queried object's on the page;
+# "%author%" the post's author's.
+page	is	is_singular	
+page	is	is_archive	
+page	is	is_home	
+page	is	is_front_page	
+page	is	is_search	
+page	is	is_404	
+page	is	is_page	
+page	is	is_single	
+page	is	is_paged	
+page	is	is_preview	
+page	is	is_author	
+page	is	is_category	
+page	is	is_tag	
+page	is	is_date	
+page	is	has_custom_logo	
+page	is	is_header_video_active	
+page	is	is_page_template	
+page	is	is_multi_author	
+page	is	is_active_sidebar	["blog-sidebar"]
+page	is	is_active_sidebar	["sidebar"]
+page	is	is_active_sidebar	["header_social"]
+page	is	is_active_sidebar	["footer_instagram_section"]
+page	is	is_active_sidebar	["footer_0"]
+page	is	is_active_sidebar	["footer_1"]
+page	is	is_active_sidebar	["footer_2"]
+page	is	is_active_sidebar	["footer_3"]
+page	is	is_active_sidebar	["footer_4"]
+page	is	has_nav_menu	["primary"]
+page	is	has_nav_menu	["footer"]
+page	is	is_page_template	["page-templates/full-width-builder-bb.php"]
+page	is	is_page_template	["page-templates/full-width-transparent.php"]
+page	is	is_page_template	["page-templates/homepage-builder-bb.php"]
+page	is	is_page_template	["page-templates/homepage-no-hero.php"]
+page	get	get_bloginfo	["name"]
+page	get	get_bloginfo	["description"]
+page	get	get_bloginfo	["pingback_url"]
+page	get	get_queried_object_id	
+page	get	get_search_query	
+page	get	get_template_directory_uri	
+page	get	get_the_archive_description	
+page	get	get_header_video_settings	
+page	get	home_url	
+page	get	home_url	["/"]
+page	get	get_post_type	
+page	get	get_the_ID	
+page	is	has_post_thumbnail	
+page	context	admin_url	["customize.php"]
+page	context	admin_url	["post-new.php"]
+page	context	get_post_field	["post_title","%id%"]
+page	context	get_terms	[{"taxonomy":"category","hide_empty":1,"number":2,"fields":"ids"}]
+page	option	show_on_front	
+page	option	thread_comments	
+page	option	page_comments	
+page	option	inspiro_demo_layout	
+page	option	require_name_email	
+page	context	wp_get_current_commenter	
+page	can	publish_posts	
+page	can	editor	
+page	can	administrator	
+page	queued	wp-custom-header	
+post	get	get_the_ID	
+post	get	get_post_type	
+post	get	get_permalink	
+post	get	get_the_title	
+post	get	get_edit_post_link	
+post	get	get_comments_number	
+post	get	get_the_author	
+post	get	get_the_date	
+post	get	get_the_modified_date	
+post	get	get_post_gallery	
+post	get	get_previous_post	
+post	get	get_the_post_thumbnail	
+post	is	has_post_thumbnail	
+post	is	comments_open	
+post	is	pings_open	
+post	is	has_excerpt	
+post	is	is_sticky	
+post	get	get_the_time	["U"]
+post	get	get_the_modified_time	["U"]
+post	get	get_the_date	["Y-m-d\\TH:i:sP"]
+post	get	get_the_modified_date	["Y-m-d\\TH:i:sP"]
+post	get	get_the_author_meta	["ID"]
+post	get	get_the_author_meta	["description"]
+post	get	get_author_posts_url	["%author%"]
+post	get	get_the_category_list	[", "]
+post	context	get_the_terms	["%id%","post_format"]
+post	get	get_the_post_thumbnail	[null,"inspiro-featured-image"]
+post	get	get_the_post_thumbnail	[null,"inspiro-loop"]
+post	get	get_the_post_thumbnail	[null,"large"]
+post	get	get_the_post_thumbnail	[null,"full"]
+post	get	get_the_post_thumbnail	[null,"thumbnail"]
+post	get	get_the_post_thumbnail	[null,"medium"]
+page	is	comments_open	
+page	is	pings_open	
+page	get	get_bloginfo	["description","display"]
+page	get	wp_nav_menu	[{"theme_location":"primary","container":false,"menu_class":"nav navbar-nav dropdown sf-menu","fallback_cb":false,"echo":false}]
+page	get	wp_nav_menu	[{"menu_class":"nav navbar-nav","theme_location":"primary","container":"","items_wrap":"<ul id=\"%1$s\" class=\"%2$s\" data-label=\"Menu\">%3$s</ul>","echo":false}]
+page	get	wp_nav_menu	[{"theme_location":"footer","container":false,"menu_class":"footer-menu-container","fallback_cb":false,"depth":1,"echo":false}]
+page	get	wp_nav_menu	[{"theme_location":"footer","container":false,"menu_class":"footer-menu-container","fallback_cb":false,"depth":1,"menu":183,"echo":false}]
+post	is	have_comments	
+post	is	post_password_required	
+post	get	get_comment_pages_count	
