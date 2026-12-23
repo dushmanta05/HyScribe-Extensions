@@ -37,7 +37,7 @@ WP=/var/www/html/wp-content
 WORK=$(mktemp -d)
 sql() { "$DOCKER" exec -i "$DB" mariadb -uroot -preference-only wordpress; }
 remove() {
-  echo "DELETE FROM wp_posts WHERE ID BETWEEN 931 AND 942; DELETE FROM wp_postmeta WHERE meta_id BETWEEN 931 AND 961;
+  echo "DELETE FROM wp_posts WHERE ID BETWEEN 931 AND 943; DELETE FROM wp_postmeta WHERE meta_id BETWEEN 931 AND 961;
     DELETE FROM wp_terms WHERE term_id BETWEEN 931 AND 932; DELETE FROM wp_term_taxonomy WHERE term_taxonomy_id BETWEEN 931 AND 932;
     DELETE FROM wp_term_relationships WHERE term_taxonomy_id BETWEEN 931 AND 932 OR object_id BETWEEN 931 AND 941;
     DELETE FROM wp_comments WHERE comment_ID BETWEEN 931 AND 933; UPDATE wp_usermeta SET meta_value = '' WHERE user_id = 1 AND meta_key = 'description';

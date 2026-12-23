@@ -43,4 +43,8 @@ Where the host lacks something the theme needs, the port does it itself:
 - The featured image is printed with `the_post_thumbnail()` and GeneratePress's `itemprop` attribute, as the host's `get_the_post_thumbnail()` takes no attributes
 - A site in shadow mode cannot run the port: the host refuses extensions' option reads there
 
+Where the port differs from PHP by choice:
+
+- A number setting that is not a number, such as a `container_width` of `''`: PHP 8 stops the page with a TypeError where the theme adds to it, while the port reads it as 0 and prints the page
+
 Build the package with `build.sh [out folder]` (`GP_ZIP=<file>` reads the pinned archive from a file). Pages are checked against PHP's with `reference/golden.sh`.

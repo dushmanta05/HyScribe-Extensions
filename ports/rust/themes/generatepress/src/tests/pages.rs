@@ -12,9 +12,12 @@
 //! the body classes and the theme's own callbacks on `wp_head` and
 //! `wp_footer` are checked against what PHP printed or added.
 
+use alloc::collections::BTreeMap;
+use alloc::rc::Rc;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 use alloc::{format, vec};
+use core::cell::RefCell;
 
 use hyscribe_sdk::Value;
 use hyscribe_sdk::query::Post;
@@ -503,13 +506,13 @@ fn facts(page: &Page, kind: &str, name: &str) -> Vec<u8> {
 
 #[test]
 fn the_goldens_hold_every_variant() {
-    assert_eq!(pages().len(), 211);
+    assert_eq!(pages().len(), 217);
 }
 
 #[test]
 fn the_pages_print_as_php_prints_them() {
     let pages = one_post_pages();
-    assert_eq!(pages.len(), 209);
+    assert_eq!(pages.len(), 215);
     let differ: Vec<String> = pages
         .iter()
         .filter_map(|page| {
@@ -532,6 +535,31 @@ fn the_pages_print_as_php_prints_them() {
         differ.len(),
         differ.join("\n")
     );
+}
+
+#[test]
+fn the_theme_s_actions_run_as_often_as_php_s() {
+    for page in one_post_pages() {
+        let (host, template) = host(&page);
+        let php = json_fact(&page, "did").members();
+        let counts: Rc<RefCell<BTreeMap<String, i64>>> = Rc::default();
+        for (hook, _) in &php {
+            let (counts, name) = (counts.clone(), hook.clone());
+            host.add(hook, 10, move |_| {
+                *counts.borrow_mut().entry(name.clone()).or_default() += 1;
+                Value::Null
+            });
+        }
+        host.render(&template).unwrap();
+        // The test host prints these as marks, without their callbacks.
+        for printed in ["wp_head", "wp_footer"] {
+            host.action(printed, &[]);
+        }
+        for (hook, ran) in php {
+            let ours = counts.borrow().get(&hook).copied().unwrap_or(0);
+            assert_eq!(ours, ran.intval(), "{hook} {} {}", page.options, page.path);
+        }
+    }
 }
 
 #[test]

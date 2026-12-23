@@ -283,6 +283,21 @@ fn a_current_css_cache_is_kept_and_printed_unless_caching_is_off() {
 }
 
 #[test]
+fn a_number_setting_that_is_no_number_is_0_where_php_8_fails() {
+    // A difference by choice (README): PHP 8 throws a TypeError here.
+    let empty = crate::php::Php::Str(String::new());
+    assert_eq!(empty.plus(&crate::php::Php::Int(20)), crate::php::Php::Int(20));
+    let host = fresh();
+    set(&host, |state| {
+        let settings = Value::Json("{\"container_width\":\"\"}".into());
+        state.options.insert("generate_settings".into(), settings);
+    });
+    host.action("wp_enqueue_scripts", &[]);
+    let inline = host.state(|state| state.inline.clone());
+    assert!(inline.iter().any(|entry| entry.2.contains("max-width:0px")), "{inline:?}");
+}
+
+#[test]
 fn a_post_s_meta_is_empty_outside_the_loop() {
     let _host = Host::<GeneratePress>::new();
     assert_eq!(crate::site::post_meta("_generate-sidebar-layout-meta"), Ok(String::new()));

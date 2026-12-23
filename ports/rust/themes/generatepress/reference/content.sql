@@ -7,7 +7,8 @@
 -- with a child, and a tag on the first post; pages under the sample page
 -- and another, posts with a later change, a more tag and comments, with a
 -- password, and with the theme's post meta and comments closed, the
--- first user's description and the tag's, and an image with no metadata.
+-- first user's description and the tag's, an image with no metadata, a
+-- second post under the tag and a page under one that is not published.
 INSERT INTO wp_posts (ID, post_author, post_date, post_date_gmt, post_content, post_title, post_excerpt, post_status,
   comment_status, ping_status, post_password, post_name, to_ping, pinged, post_modified, post_modified_gmt,
   post_content_filtered, post_parent, guid, menu_order, post_type, post_mime_type, comment_count) VALUES
@@ -37,7 +38,7 @@ INSERT INTO wp_postmeta (meta_id, post_id, meta_key, meta_value) VALUES
   (954, 1, '_thumbnail_id', '931');
 INSERT INTO wp_terms (term_id, name, slug, term_group) VALUES (931, 'Primary', 'primary', 0), (932, 'Kept & "quoted"', 'kept', 0);
 INSERT INTO wp_term_taxonomy (term_taxonomy_id, term_id, taxonomy, description, parent, count) VALUES
-  (931, 931, 'nav_menu', '', 0, 3), (932, 932, 'post_tag', 'About the tag.', 0, 1);
+  (931, 931, 'nav_menu', '', 0, 3), (932, 932, 'post_tag', 'About the tag.', 0, 2);
 INSERT INTO wp_term_relationships (object_id, term_taxonomy_id, term_order) VALUES (932, 931, 0), (933, 931, 0),
   (934, 931, 0), (1, 932, 0);
 -- Page views with the theme active have stored its mods already.
@@ -70,7 +71,7 @@ INSERT INTO wp_comments (comment_ID, comment_post_ID, comment_author, comment_au
   (931, 938, 'First Reader', 'first@example.test', '', '127.0.0.1', '2026-11-03 10:00:00', '2026-11-03 10:00:00', 'A first reply.', 0, '1', '', 'comment', 0, 0),
   (932, 938, 'Second Reader', 'second@example.test', '', '127.0.0.1', '2026-11-04 10:00:00', '2026-11-04 10:00:00', 'A second reply.', 0, '1', '', 'comment', 0, 0),
   (933, 940, 'Third Reader', 'third@example.test', '', '127.0.0.1', '2026-10-29 11:00:00', '2026-10-29 11:00:00', 'Before closing.', 0, '1', '', 'comment', 0, 0);
-INSERT INTO wp_term_relationships (object_id, term_taxonomy_id, term_order) VALUES (938, 1, 0), (939, 1, 0), (940, 1, 0), (941, 1, 0);
+INSERT INTO wp_term_relationships (object_id, term_taxonomy_id, term_order) VALUES (938, 1, 0), (939, 1, 0), (940, 1, 0), (941, 1, 0), (940, 932, 0);
 UPDATE wp_usermeta SET meta_value = 'Writes the sample posts.' WHERE user_id = 1 AND meta_key = 'description';
 INSERT INTO wp_posts (ID, post_author, post_date, post_date_gmt, post_content, post_title, post_excerpt, post_status,
   comment_status, ping_status, post_password, post_name, to_ping, pinged, post_modified, post_modified_gmt,
@@ -79,3 +80,8 @@ INSERT INTO wp_posts (ID, post_author, post_date, post_date_gmt, post_content, p
     '2026-11-01 10:00:00', '2026-11-01 10:00:00', '', 0, 'http://127.0.0.1:8081/wp-content/uploads/2026/11/bare.png',
     0, 'attachment', 'image/png', 0);
 INSERT INTO wp_postmeta (meta_id, post_id, meta_key, meta_value) VALUES (961, 942, '_wp_attached_file', '2026/11/bare.png');
+INSERT INTO wp_posts (ID, post_author, post_date, post_date_gmt, post_content, post_title, post_excerpt, post_status,
+  comment_status, ping_status, post_password, post_name, to_ping, pinged, post_modified, post_modified_gmt,
+  post_content_filtered, post_parent, guid, menu_order, post_type, post_mime_type, comment_count) VALUES
+  (943, 1, '2026-11-01 10:00:00', '2026-11-01 10:00:00', 'Its parent is a draft.', 'Orphan', '', 'publish', 'closed', 'closed', '', 'orphan', '', '',
+    '2026-11-01 10:00:00', '2026-11-01 10:00:00', '', 3, 'http://127.0.0.1:8081/?page_id=943', 0, 'page', '', 0);

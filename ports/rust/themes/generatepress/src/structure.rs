@@ -445,7 +445,8 @@ fn list_pages(site: &Site) -> Result<String, String> {
     let found = Query::new()
         .var("post_type", "\"page\"")
         .var("post_status", "\"publish\"")
-        .var("orderby", "\"menu_order\"")
+        // wp_list_pages()'s sort_column, `menu_order, post_title`.
+        .var("orderby", "\"menu_order title\"")
         .var("order", "\"ASC\"")
         .var("posts_per_page", "-1")
         .posts()
@@ -468,10 +469,11 @@ fn list_pages(site: &Site) -> Result<String, String> {
     };
     let mut output = String::new();
     let ids: Vec<u64> = pages.iter().map(|page| page.id).collect();
-    for page in pages
-        .iter()
-        .filter(|page| page.parent == 0 || !ids.contains(&page.parent))
-    {
+    // Walker::walk(): the top level, then the pages whose parent is not
+    // listed.
+    let top = pages.iter().filter(|page| page.parent == 0);
+    let orphans = pages.iter().filter(|page| page.parent != 0 && !ids.contains(&page.parent));
+    for page in top.chain(orphans) {
         walker.element(page, 0, &mut output)?;
     }
     Ok(php_string(&filter(
@@ -494,21 +496,15 @@ impl Walker<'_> {
     }
 
     fn ancestors(&self, id: u64) -> Vec<u64> {
-        let mut found = Vec::new();
-        let mut at = self
-            .pages
-            .iter()
-            .find(|page| page.id == id)
-            .map_or(0, |page| page.parent);
-        while at != 0 && !found.contains(&at) && found.len() < self.pages.len() {
-            found.push(at);
-            at = self
-                .pages
-                .iter()
-                .find(|page| page.id == at)
-                .map_or(0, |page| page.parent);
-        }
-        found
+        let parent = |id: u64| {
+            let found = self.pages.iter().find(|page| page.id == id);
+            found.map_or(0, |page| page.parent)
+        };
+        // At most one step for each page, should the parents loop.
+        core::iter::successors(Some(parent(id)), |at| Some(parent(*at)))
+            .take_while(|at| *at != 0)
+            .take(self.pages.len())
+            .collect()
     }
 
     /// `Walker::display_element()` of one page and its children.
@@ -869,35 +865,38 @@ fn item_shown(item: &str, singular: bool) -> bool {
 
 /// The items of a meta list, filtered by name and then each by its own
 /// filter.
-fn meta_items(hook: &str, items: &[&str], singular: bool) -> Vec<String> {
+fn meta_items(hook: &str, items: &[&str]) -> Vec<String> {
     let own: Vec<String> = items.iter().map(|item| (*item).into()).collect();
-    let mut listed = strings(&filter(hook, json_list(&own), &[]));
-    if hook == "generate_footer_entry_meta_items" && !singular {
-        listed.retain(|item| item != "post-navigation");
-    }
-    let mut kept = Vec::new();
-    for item in listed {
-        if item_shown(&item, singular) {
-            kept.push(item);
-        }
-    }
-    kept
+    strings(&filter(hook, json_list(&own), &[]))
+}
+
+/// `generate_disable_post_meta_items()`.
+fn shown(mut items: Vec<String>, singular: bool) -> Vec<String> {
+    items.retain(|item| item_shown(item, singular));
+    items
 }
 
 fn header_items(site: &Site) -> Vec<String> {
-    meta_items(
-        "generate_header_entry_meta_items",
-        &["date", "author"],
-        site.tag("is_singular"),
-    )
+    let items = meta_items("generate_header_entry_meta_items", &["date", "author"]);
+    shown(items, site.tag("is_singular"))
 }
 
+/// `generate_get_footer_entry_meta_items()`.
 fn footer_items(site: &Site) -> Vec<String> {
-    meta_items(
+    let nav = "post-navigation";
+    let mut items = meta_items(
         "generate_footer_entry_meta_items",
-        &["categories", "tags", "comments-link", "post-navigation"],
-        site.tag("is_singular"),
-    )
+        &["categories", "tags", "comments-link", nav],
+    );
+    // The floats structure keeps the navigation a filter leaves out.
+    if !site.flex && !items.iter().any(|item| item == nav) {
+        items.push(nav.into());
+    }
+    let singular = site.tag("is_singular");
+    if !singular {
+        items.retain(|item| item != nav);
+    }
+    shown(items, singular)
 }
 
 fn header_meta_on(site: &Site) -> bool {

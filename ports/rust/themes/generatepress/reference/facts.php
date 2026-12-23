@@ -114,7 +114,7 @@ add_filter(
 		gp_fact( 'option', 'show_avatars', array(), get_option( 'show_avatars' ) );
 		// The published pages the fallback menu lists, and their links.
 		$pages = array();
-		foreach ( get_pages( array( 'sort_column' => 'menu_order, post_title' ) ) as $page ) {
+		foreach ( get_pages( array( 'sort_column' => 'menu_order, post_title', 'hierarchical' => 0 ) ) as $page ) {
 			$pages[] = array( $page->ID, $page->post_parent, $page->post_title );
 			gp_fact( 'get', 'get_permalink', array( $page->ID ), get_permalink( $page ) );
 		}
@@ -251,6 +251,68 @@ add_action(
 add_action(
 	'wp_footer',
 	function () {
+		// How often each of the theme's actions ran on the page.
+		$did = array();
+		foreach ( array(
+			'generate_after_archive_description',
+			'generate_after_archive_title',
+			'generate_after_content',
+			'generate_after_do_template_part',
+			'generate_after_entry_content',
+			'generate_after_entry_header',
+			'generate_after_entry_title',
+			'generate_after_footer',
+			'generate_after_footer_content',
+			'generate_after_footer_widgets',
+			'generate_after_header',
+			'generate_after_header_content',
+			'generate_after_left_sidebar_content',
+			'generate_after_logo',
+			'generate_after_loop',
+			'generate_after_main_content',
+			'generate_after_mobile_menu_button',
+			'generate_after_navigation',
+			'generate_after_page_title',
+			'generate_after_primary_content_area',
+			'generate_after_primary_menu',
+			'generate_after_right_sidebar_content',
+			'generate_archive_title',
+			'generate_before_archive_title',
+			'generate_before_comments',
+			'generate_before_comments_container',
+			'generate_before_content',
+			'generate_before_copyright',
+			'generate_before_do_template_part',
+			'generate_before_footer',
+			'generate_before_footer_content',
+			'generate_before_header',
+			'generate_before_header_content',
+			'generate_before_left_sidebar_content',
+			'generate_before_logo',
+			'generate_before_loop',
+			'generate_before_main_content',
+			'generate_before_navigation',
+			'generate_before_right_sidebar_content',
+			'generate_below_comments_title',
+			'generate_credits',
+			'generate_footer',
+			'generate_header',
+			'generate_inside_comments',
+			'generate_inside_container',
+			'generate_inside_mobile_menu',
+			'generate_inside_mobile_menu_bar',
+			'generate_inside_mobile_menu_control_wrapper',
+			'generate_inside_navigation',
+			'generate_inside_search_modal',
+			'generate_inside_search_modal_form',
+			'generate_inside_site_container',
+			'generate_menu_bar_items',
+			'generate_paging_navigation',
+			'generate_post_meta_items',
+		) as $hook ) {
+			$did[ $hook ] = did_action( $hook );
+		}
+		gp_fact( 'printed', 'did', array(), wp_json_encode( $did ) );
 		foreach ( array( 'generate_do_a11y_scripts', 'generate_clone_sidebar_navigation', 'generate_do_search_modal' ) as $callback ) {
 			ob_start();
 			function_exists( $callback ) && $callback();
