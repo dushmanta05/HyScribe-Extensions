@@ -75,24 +75,24 @@ fn header(site: &Site) -> Made {
         head: html("wp_head", &[])?,
         body_class: html("body_class", &[])?,
     };
-    let mut out = page::render(&top)?;
-    out.extend(s(&site.do_microdata("body")?));
+    // The rest first, as rendering the top runs no hook.
+    let mut out = s(&site.do_microdata("body"));
     out.extend(s(">\n\t"));
     out.extend(bytes("wp_body_open", &[])?);
     out.extend(structure::before_header(site)?);
     out.extend(structure::header(site)?);
     out.extend(structure::after_header(site)?);
-    out.extend(s(&format!(
-        "\n\t<div {}>\n\t\t",
-        site.attr("page", &[], None)?
-    )));
+    out.extend(s(&format!("\n\t<div {}>\n\t\t", site.attr("page", &[]))));
     fire("generate_inside_site_container", &[]);
     out.extend(s(&format!(
         "\t\t<div {}>\n\t\t\t",
-        site.attr("site-content", &[], None)?
+        site.attr("site-content", &[])
     )));
     fire("generate_inside_container", &[]);
-    Ok(out)
+    page::render(&top).map(|mut page| {
+        page.extend(out);
+        page
+    })
 }
 
 #[derive(Template)]
@@ -103,18 +103,17 @@ struct FooterBottom;
 fn footer(site: &Site) -> Made {
     let mut out = s("\n\t</div>\n</div>\n\n");
     fire("generate_before_footer", &[]);
-    out.extend(s(&format!(
-        "\n<div {}>\n\t",
-        site.attr("footer", &[], None)?
-    )));
+    out.extend(s(&format!("\n<div {}>\n\t", site.attr("footer", &[]))));
     fire("generate_before_footer_content", &[]);
     out.extend(structure::footer(site)?);
     fire("generate_after_footer_content", &[]);
     out.extend(s("</div>\n\n"));
-    out.extend(structure::after_footer(site)?);
+    out.extend(structure::after_footer(site));
     out.extend(bytes("wp_footer", &[])?);
-    out.extend(page::render(&FooterBottom)?);
-    Ok(out)
+    page::render(&FooterBottom).map(|bottom| {
+        out.extend(bottom);
+        out
+    })
 }
 
 /// The opening of a main template, after `get_header()`.
@@ -122,8 +121,8 @@ fn main_open(site: &Site) -> Made {
     let mut out = part(template::get_header(None, &[]))?;
     out.extend(s(&format!(
         "\n\t<div {}>\n\t\t<main {}>\n\t\t\t",
-        site.attr("content", &[], None)?,
-        site.attr("main", &[], None)?
+        site.attr("content", &[]),
+        site.attr("main", &[])
     )));
     fire("generate_before_main_content", &[]);
     Ok(out)
@@ -133,7 +132,7 @@ fn main_open(site: &Site) -> Made {
 fn main_close(site: &Site, mut out: Vec<u8>) -> Made {
     fire("generate_after_main_content", &[]);
     out.extend(s("\t\t</main>\n\t</div>\n\n\t"));
-    let (left, right) = structure::sidebars(site)?;
+    let (left, right) = structure::sidebars(site);
     if left {
         out.extend(part(template::get_sidebar(Some("left"), &[]))?);
     }
@@ -173,13 +172,8 @@ fn template_part(name: &str) -> Made {
 /// The loop's posts, each through `template_part( $name )`.
 fn each_post(name: &str) -> Made {
     let mut out = Vec::new();
-    let mut first = true;
     while template::have_posts() {
         template::the_post();
-        if first {
-            structure::note_first_type()?;
-            first = false;
-        }
         out.extend(template_part(name)?);
     }
     Ok(out)
@@ -239,7 +233,7 @@ fn post_class() -> Made {
         return Ok(printed.into_bytes());
     };
     let classes: Vec<String> = inner.split(' ').map(String::from).collect();
-    let id = get("get_the_ID", &[])?;
+    let id = crate::scalar("get_the_ID", &[])?;
     let given = crate::site::json_list(&classes);
     let filtered = filter("post_class", given, &[Value::Json("[]".into()), id]);
     let mut kept: Vec<String> = Vec::new();
@@ -269,7 +263,7 @@ fn show_excerpt(site: &Site) -> Result<bool, String> {
     if more.truthy() {
         show = false;
     }
-    if is("is_search", &[])? {
+    if site.tag("is_search") {
         show = true;
     }
     Ok(php_bool(&filter(
@@ -287,7 +281,7 @@ fn content(site: &Site, kind: Kind) -> Made {
     out.extend(post_class()?);
     out.extend(s(&format!(
         " {}>\n\t<div class=\"inside-article\">\n\t\t",
-        site.do_microdata("article")?
+        site.do_microdata("article")
     )));
     out.extend(structure::before_content(site)?);
     let page = kind == Kind::Page;
@@ -295,7 +289,7 @@ fn content(site: &Site, kind: Kind) -> Made {
         let lead = if page { "\n" } else { "" };
         out.extend(s(&format!(
             "{lead}\t\t\t<header {}>\n\t\t\t\t",
-            site.attr("entry-header", &[], None)?
+            site.attr("entry-header", &[])
         )));
         fire(
             if page {
@@ -305,7 +299,7 @@ fn content(site: &Site, kind: Kind) -> Made {
             },
             &[],
         );
-        if structure::show_title()? {
+        if structure::show_title(site)? {
             let (before, after) = structure::title_parameters(site)?;
             out.extend(bytes(
                 "the_title",
@@ -342,10 +336,12 @@ fn content(site: &Site, kind: Kind) -> Made {
         out.extend(s(&format!(
             "\n{indent}<div class=\"entry-content\"{itemprop}>\n{indent}\t"
         )));
-        out.extend(bytes("the_content", &[])?);
         let before = format!("<div class=\"page-links\">{}", tr("Pages:"));
         let args = json::object(&[("before", &json::string(&before)), ("after", "\"</div>\"")]);
-        out.extend(bytes("wp_link_pages", &[Value::Json(args)])?);
+        let tags = [("the_content", Vec::new()), ("wp_link_pages", alloc::vec![Value::Json(args)])];
+        for (name, args) in tags {
+            out.extend(bytes(name, &args)?);
+        }
         out.extend(s(&format!("{indent}</div>\n\n{indent}")));
     }
     if !page {
@@ -359,14 +355,15 @@ fn content(site: &Site, kind: Kind) -> Made {
 /// `content-404.php`.
 fn content_404(site: &Site) -> Made {
     let mut out = s("<div class=\"inside-article\">\n\n\t");
-    out.extend(structure::before_content(site)?);
+    // Never a single post here, so no featured header before the content.
+    fire("generate_before_content", &[]);
     let title = filter_text(
         "generate_404_title",
         &tr("Oops! That page can&rsquo;t be found."),
     );
     out.extend(s(&format!(
         "\n\t<header {}>\n\t\t\t\t<h1 class=\"entry-title\" itemprop=\"headline\">{title}</h1>\n\t</header>\n\n\t",
-        site.attr("entry-header", &[], None)?
+        site.attr("entry-header", &[])
     )));
     out.extend(structure::after_entry_header(site)?);
     let itemprop = if site.microdata_on() {
@@ -390,15 +387,16 @@ fn content_404(site: &Site) -> Made {
 fn no_results(site: &Site) -> Made {
     let mut out =
         s("\n<div class=\"no-results not-found\">\n\t<div class=\"inside-article\">\n\t\t");
-    out.extend(structure::before_content(site)?);
+    // Never a single post here, so no featured header before the content.
+    fire("generate_before_content", &[]);
     out.extend(s(&format!(
         "\n\t\t<header {}>\n\t\t\t<h1 class=\"entry-title\">{}</h1>\n\t\t</header>\n\n\t\t",
-        site.attr("entry-header", &[], None)?,
+        site.attr("entry-header", &[]),
         tr("Nothing Found")
     )));
     out.extend(structure::after_entry_header(site)?);
     out.extend(s("\n\t\t<div class=\"entry-content\">\n\n\t\t\t\t"));
-    if is("is_home", &[])? && auth::can("publish_posts", &[]) {
+    if site.tag("is_home") && auth::can("publish_posts", &[]) {
         let url = esc_url(&hyscribe_sdk::urls::admin_url("post-new.php", None).map_err(why)?)?;
         let ready = tr("Ready to publish your first post? <a href=\"%1$s\">Get started here</a>.")
             .replace("%1$s", &url);
@@ -406,7 +404,7 @@ fn no_results(site: &Site) -> Made {
             "\n\t\t\t\t\t<p>\n\t\t\t\t\t\t{ready}\t\t\t\t\t</p>\n\n\t\t\t\t"
         )));
     } else {
-        let sorry = match is("is_search", &[])? {
+        let sorry = match site.tag("is_search") {
             true => {
                 "Sorry, but nothing matched your search terms. Please try again with some different keywords."
             }
@@ -443,7 +441,7 @@ fn comments() -> Made {
             count,
             "comments title",
         );
-        let title = php_string(&get("get_the_title", &[])?);
+        let title = php_string(&crate::scalar("get_the_title", &[])?);
         let title = esc_html(&format)
             .replace("%1$s", &format!("{number}"))
             .replace("%2$s", &title);
@@ -462,11 +460,12 @@ fn comments() -> Made {
         out.extend(s("\t\t</ol><!-- .comment-list -->\n\n\t\t"));
     }
     let count = php_string(&get("get_comments_number", &[])?);
-    let kind = get("get_post_type", &[])?;
-    if !is("comments_open", &[])?
-        && count != "0"
-        && is("post_type_supports", &[kind, text("comments")])?
-    {
+    let kind = crate::scalar("get_post_type", &[])?;
+    let [open, supports] = crate::conditions([
+        ("comments_open", Vec::new()),
+        ("post_type_supports", alloc::vec![kind, text("comments")]),
+    ])?;
+    if !open && count != "0" && supports {
         out.extend(s(&format!(
             "\t\t<p class=\"no-comments\">{}</p>\n\t\t",
             esc_html(&tr("Comments are closed."))
@@ -491,7 +490,7 @@ fn searchform(site: &Site) -> Made {
         "generate_search_placeholder",
         &tr_x("Search &hellip;", "placeholder"),
     );
-    let query = php_string(&get("get_search_query", &[])?);
+    let query = php_string(&crate::scalar("get_search_query", &[])?);
     let button = filter_text("generate_search_button", &tr_x("Search", "submit button"));
     let submit = match site.flex {
         true => format!(

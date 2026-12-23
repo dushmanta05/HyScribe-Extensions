@@ -20,6 +20,7 @@ The port keeps the original's identifiers, so a site moves between it and the PH
 - The `generate_settings` defaults and the dynamic CSS of them: colours, typography (legacy and the font manager's), spacing, container widths and the search modal, cached in `generate_dynamic_css_output` as PHP caches it
 - Body and post classes, the viewport meta tag, the pingback link, the skip link and the a11y script
 - The flexbox structure: header, site branding and logo, header widget, primary navigation with its mobile toggle, menu bar items and navigation search, sidebars by layout, footer widgets, the site info with its copyright, the back to top button
+- The floats structure's markup with its Unsemantic grid classes on the containers, sidebars and footer widgets (by widget count and the `generate_footer_widget_*_width` filters)
 - Templates: `header.php`, `footer.php`, `index.php`, `single.php`, `page.php`, `archive.php`, `search.php`, `404.php`, `comments.php`, `searchform.php`, `sidebar.php`, `sidebar-left.php`, `no-results.php` and the `content*.php` parts
 - Entry header and footer meta (date, author, categories, tags, comments link), featured images by position, read more links, archive titles, posts pagination
 - Each GeneratePress action (`generate_before_header`, `generate_after_entry_title` and the rest) fired after the theme's own callbacks at their priorities, and its class, attribute and scalar filters applied, so a child theme or plugin can attach to them
@@ -28,7 +29,6 @@ The port keeps the original's identifiers, so a site moves between it and the PH
 ## What it leaves out
 
 - The Customizer and the GeneratePress dashboard page: settings are read from `generate_settings` as the PHP theme stores them
-- The floats structure and its Unsemantic grid classes; sites on it render with the flexbox markup
 - The default sidebar widgets shown when a sidebar has none
 - The Google Fonts stylesheets (`generate-fonts` of the legacy typography, `generate-google-fonts` of the font manager) and their preconnect hints: a site using Google fonts gets the font families in its CSS but not the stylesheet that loads them
 - `generate_smart_content_width()`, which narrows `$content_width` by layout on `wp`; the port keeps `generate_setup()`'s 1200

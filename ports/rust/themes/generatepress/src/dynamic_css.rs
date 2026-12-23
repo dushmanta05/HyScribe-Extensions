@@ -69,17 +69,6 @@ fn half(value: &Php) -> Php {
     Php::Float(value.floatval() / 2.0).absint()
 }
 
-/// `generate_get_option( 'container_width' ) + $padding`.
-fn plus(width: &Php, padding: i64) -> Php {
-    match width {
-        Php::Float(f) => Php::Float(f + padding as f64),
-        Php::Str(text) if text.contains(['.', 'e', 'E']) => {
-            Php::Float(width.floatval() + padding as f64)
-        }
-        width => Php::Int(width.intval().saturating_add(padding)),
-    }
-}
-
 /// `'-' . absint( $value )`.
 fn minus(value: &Php) -> Php {
     Php::Str(format!("-{}", value.intval().saturating_abs()))
@@ -153,13 +142,13 @@ const SYSTEM_FONTS: [&str; 16] = [
     "Verdana, Geneva, sans-serif",
 ];
 
-/// `generate_get_font_family_css( $font, 'generate_settings', ... )`: a
-/// Google font's category from its theme mod or the default's, as the
-/// full font list is not read.
+/// `generate_get_font_family_css( $font, 'generate_settings', ... )`, with
+/// `generate_get_google_font_category()`: the category theme mod, or the
+/// Google font's own.
 fn font_family(o: &Settings, f: &dyn Filters, font: &str) -> String {
-    let fonts = o.fonts();
     let stack = system_stack(f);
-    let mut family = fonts.get(font).to_php_string();
+    let saved = o.fonts().get(font);
+    let mut family = saved.to_php_string();
     if family == "System Stack" {
         family = stack.clone();
     }
@@ -180,22 +169,18 @@ fn font_family(o: &Settings, f: &dyn Filters, font: &str) -> String {
     if family == "inherit" {
         return String::new();
     }
-    if no_quotes.contains(&family.as_str()) || family == stack {
+    // `in_array()` compares loosely: true equals every name in the list.
+    if no_quotes.contains(&family.as_str()) || family == stack || saved == Php::Bool(true) {
         return family;
     }
-    let category = match SYSTEM_FONTS.contains(&family.as_str()) {
-        true => String::new(),
-        false => {
-            let key = format!("{font}_category");
-            match o.font_categories.iter().find(|(name, _)| *name == key) {
-                Some((_, category)) if !category.is_empty() => format!(", {category}"),
-                _ if fonts.default(font).is_some_and(|d| d == t(&family)) => {
-                    format!(", {}", fonts.get(&key).to_php_string())
-                }
-                _ => String::new(),
-            }
-        }
+    let key = format!("{font}_category");
+    let saved = o.font_categories.iter().find(|(name, _)| *name == key);
+    let category = match saved {
+        _ if SYSTEM_FONTS.contains(&family.as_str()) => None,
+        Some((_, category)) if t(category).truthy() => Some(category.as_str()),
+        _ => crate::fonts::category(&family),
     };
+    let category = category.map_or(String::new(), |category| format!(", {category}"));
     format!("\"{family}\"{category}")
 }
 
@@ -217,31 +202,6 @@ pub fn dynamic(o: &Settings, x: &Page, f: &dyn Filters) -> String {
 
 /// `GeneratePress_Typography::get_css( 'core' )`.
 fn typography(o: &Settings, f: &dyn Filters) -> String {
-    let fields = [
-        "selector",
-        "customSelector",
-        "fontFamily",
-        "fontWeight",
-        "textTransform",
-        "textDecoration",
-        "fontStyle",
-        "fontSize",
-        "fontSizeTablet",
-        "fontSizeMobile",
-        "fontSizeUnit",
-        "lineHeight",
-        "lineHeightTablet",
-        "lineHeightMobile",
-        "lineHeightUnit",
-        "letterSpacing",
-        "letterSpacingTablet",
-        "letterSpacingMobile",
-        "letterSpacingUnit",
-        "marginBottom",
-        "marginBottomTablet",
-        "marginBottomMobile",
-        "marginBottomUnit",
-    ];
     let units = [
         ("fontSizeUnit", "px"),
         ("letterSpacingUnit", "px"),
@@ -260,11 +220,11 @@ fn typography(o: &Settings, f: &dyn Filters) -> String {
     for data in core {
         let option = |name: &str| match data.members().iter().find(|(key, _)| key == name) {
             Some((_, value)) => value.clone(),
-            None if fields.contains(&name) => t(units
+            // wp_parse_args() over each field's default: px for the units.
+            None => t(units
                 .iter()
                 .find(|(unit, _)| *unit == name)
                 .map_or("", |(_, px)| *px)),
-            None => Php::Null,
         };
         let saved = option("selector").to_php_string();
         let mut selector = f.text("generate_typography_css_selector", selector_of(&saved));
@@ -396,8 +356,8 @@ fn font_of(o: &Settings, f: &dyn Filters, family: &Php) -> String {
 }
 
 /// `preg_match( '/(?<!\S)\d+(?!\S)/', $name )`: a word of digits alone.
-fn has_bare_number(name: &str) -> bool {
-    name.split(|c: char| c.is_ascii_whitespace())
+pub(crate) fn has_bare_number(name: &str) -> bool {
+    name.split(|c: char| c.is_ascii_whitespace() || c == '\x0B')
         .any(|word| !word.is_empty() && word.bytes().all(|b| b.is_ascii_digit()))
 }
 
@@ -1402,7 +1362,7 @@ fn spacing(o: &Settings, f: &dyn Filters) -> String {
         c.sel(".inside-top-bar.grid-container");
         c.add(
             "max-width",
-            plus(&o.option("container_width"), top_bar_padding),
+            o.option("container_width").plus(&Php::Int(top_bar_padding)),
             F,
             Some("px"),
         );
@@ -1431,7 +1391,7 @@ fn spacing(o: &Settings, f: &dyn Filters) -> String {
             c.sel(".inside-header.grid-container");
             c.add(
                 "max-width",
-                plus(&o.option("container_width"), header_padding),
+                o.option("container_width").plus(&Php::Int(header_padding)),
                 F,
                 Some("px"),
             );
@@ -1511,7 +1471,7 @@ fn spacing(o: &Settings, f: &dyn Filters) -> String {
         c.sel(".container.grid-container");
         c.add(
             "max-width",
-            plus(&o.option("container_width"), content_padding),
+            o.option("container_width").plus(&Php::Int(content_padding)),
             F,
             Some("px"),
         );
@@ -1770,7 +1730,8 @@ fn spacing(o: &Settings, f: &dyn Filters) -> String {
             c.sel(".footer-widgets-container.grid-container");
             c.add(
                 "max-width",
-                plus(&o.option("container_width"), footer_widgets_padding),
+                o.option("container_width")
+                    .plus(&Php::Int(footer_widgets_padding)),
                 F,
                 Some("px"),
             );
@@ -1832,7 +1793,8 @@ fn spacing(o: &Settings, f: &dyn Filters) -> String {
             c.sel(".inside-site-info.grid-container");
             c.add(
                 "max-width",
-                plus(&o.option("container_width"), site_info_padding),
+                o.option("container_width")
+                    .plus(&Php::Int(site_info_padding)),
                 F,
                 Some("px"),
             );

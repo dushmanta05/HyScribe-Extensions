@@ -29,8 +29,18 @@ function gp_token( $value ) {
 	}
 	return 's' . bin2hex( (string) $value );
 }
+// An argument that is an array is its JSON as j<hex>, as it crosses.
+function gp_arg( $value ) {
+	return is_array( $value ) ? 'j' . bin2hex( wp_json_encode( $value ) ) : gp_token( $value );
+}
 function gp_fact( $kind, $name, $args, $value ) {
-	$GLOBALS['gp_facts'][] = implode( "\t", array( 'fact', $kind, $name, implode( ',', array_map( 'gp_token', $args ) ), gp_token( $value ) ) );
+	$GLOBALS['gp_facts'][] = implode( "\t", array( 'fact', $kind, $name, implode( ',', array_map( 'gp_arg', $args ) ), gp_token( $value ) ) );
+}
+// The URLs the theme escapes, as esc_url() answers them.
+function gp_urls( $urls ) {
+	foreach ( $urls as $url ) {
+		gp_fact( 'get', 'esc_url', array( $url ), esc_url( $url ) );
+	}
 }
 function gp_calls( $kind, $calls ) {
 	foreach ( $calls as $call ) {
@@ -52,10 +62,27 @@ if ( ! empty( $gp_options['_gp'] ) ) {
 	add_filter( 'option_generate_settings', fn( $stored ) => array_merge( (array) $stored, $gp_set ) );
 	add_filter( 'default_option_generate_settings', fn() => $gp_set );
 }
+// Filters a variant adds, `_f` a JSON object of hook and answer, as other
+// plugins would add them; the test adds the same.
+if ( ! empty( $gp_options['_f'] ) ) {
+	foreach ( json_decode( $gp_options['_f'], true ) as $gp_hook => $gp_answer ) {
+		add_filter( $gp_hook, fn() => $gp_answer, 1000 );
+	}
+}
 if ( ! empty( $gp_options['_gps'] ) ) {
 	$gp_spacing = json_decode( $gp_options['_gps'], true );
 	add_filter( 'option_generate_spacing_settings', fn( $stored ) => array_merge( (array) $stored, $gp_spacing ) );
 	add_filter( 'default_option_generate_spacing_settings', fn() => $gp_spacing );
+}
+// A right to left site where a variant's `_rtl` is set.
+if ( ! empty( $gp_options['_rtl'] ) ) {
+	add_action(
+		'after_setup_theme',
+		function () {
+			$GLOBALS['wp_locale']->text_direction = 'rtl';
+		},
+		0
+	);
 }
 // No cached CSS, so each variant's CSS is made from its own settings.
 add_filter( 'pre_option_generate_dynamic_css_output', fn() => '' );
@@ -68,15 +95,30 @@ add_filter(
 		if ( 0 !== strpos( $template, get_template_directory() . '/' ) ) {
 			return $template;
 		}
-		gp_calls( 'is', array( array( 'is_singular' ), array( 'is_single' ), array( 'is_page' ), array( 'is_front_page' ), array( 'is_home' ), array( 'is_search' ), array( 'is_archive' ), array( 'is_category' ), array( 'is_tag' ), array( 'is_author' ), array( 'is_attachment' ), array( 'is_rtl' ), array( 'has_nav_menu', 'primary' ) ) );
+		gp_calls( 'is', array( array( 'is_singular' ), array( 'is_single' ), array( 'is_page' ), array( 'is_front_page' ), array( 'is_home' ), array( 'is_search' ), array( 'is_archive' ), array( 'is_category' ), array( 'is_tag' ), array( 'is_author' ), array( 'is_attachment' ), array( 'is_404' ), array( 'is_tax' ), array( 'is_rtl' ), array( 'has_nav_menu', 'primary' ) ) );
 		foreach ( array( 'sidebar-1', 'sidebar-2', 'header', 'footer-1', 'footer-2', 'footer-3', 'footer-4', 'footer-5', 'footer-bar', 'top-bar' ) as $area ) {
 			gp_fact( 'is', 'is_active_sidebar', array( $area ), is_active_sidebar( $area ) );
 		}
 		foreach ( array( 'thread_comments', 'page_for_posts', 'date_format', 'time_format' ) as $name ) {
 			gp_fact( 'option', $name, array(), get_option( $name ) );
 		}
-		gp_calls( 'get', array( array( 'get_bloginfo', 'name' ), array( 'get_bloginfo', 'description' ), array( 'get_search_query' ) ) );
-		gp_printed( array( array( 'language_attributes' ), array( 'bloginfo', 'charset' ), array( 'body_class' ), array( 'the_archive_title' ), array( 'the_archive_description' ), array( 'wp_body_open' ) ) );
+		gp_calls( 'get', array( array( 'get_bloginfo', 'name' ), array( 'get_bloginfo', 'description' ), array( 'get_bloginfo', 'description', 'display' ), array( 'get_bloginfo', 'name', 'display' ), array( 'get_search_query' ), array( 'home_url', '/', null ), array( 'admin_url', 'post-new.php', null ) ) );
+		gp_urls( array( home_url( '/' ), admin_url( 'post-new.php' ) ) );
+		gp_printed( array( array( 'language_attributes' ), array( 'bloginfo', 'charset' ), array( 'body_class' ), array( 'the_archive_description' ), array( 'wp_body_open' ), array( 'next_posts_link', 'Older posts' ), array( 'previous_posts_link', 'Newer posts' ) ) );
+		// The archive title as the host prints it, without the theme's filter.
+		remove_filter( 'get_the_archive_title', 'generate_filter_the_archive_title' );
+		gp_printed( array( array( 'the_archive_title' ) ) );
+		add_filter( 'get_the_archive_title', 'generate_filter_the_archive_title' );
+		gp_fact( 'get', 'get_avatar_url', array( get_queried_object_id(), array( 'size' => 50 ) ), get_avatar_url( get_queried_object_id(), array( 'size' => 50 ) ) );
+		gp_fact( 'get', 'get_avatar_url', array( get_queried_object_id(), array( 'size' => 100 ) ), get_avatar_url( get_queried_object_id(), array( 'size' => 100 ) ) );
+		gp_fact( 'option', 'show_avatars', array(), get_option( 'show_avatars' ) );
+		// The published pages the fallback menu lists, and their links.
+		$pages = array();
+		foreach ( get_pages( array( 'sort_column' => 'menu_order, post_title' ) ) as $page ) {
+			$pages[] = array( $page->ID, $page->post_parent, $page->post_title );
+			gp_fact( 'get', 'get_permalink', array( $page->ID ), get_permalink( $page ) );
+		}
+		gp_fact( 'printed', 'pages', array(), $pages );
 		gp_fact( 'check', 'template', array(), substr( $template, strlen( get_template_directory() . '/' ) ) );
 		gp_fact( 'check', 'time', array(), time() );
 		global $_wp_theme_features, $wp_registered_sidebars;
@@ -102,9 +144,25 @@ add_action(
 		$done = true;
 		gp_calls( 'is', array( array( 'has_post_thumbnail' ), array( 'comments_open' ), array( 'pings_open' ), array( 'have_comments' ) ) );
 		gp_fact( 'is', 'post_type_supports', array(), post_type_supports( get_post_type(), 'author' ) );
-		gp_calls( 'get', array( array( 'get_post_type' ), array( 'get_comments_number' ), array( 'get_the_title' ), array( 'get_permalink' ), array( 'get_the_date', 'c' ), array( 'get_the_date' ), array( 'get_the_author' ), array( 'get_the_category_list', ', ' ), array( 'get_the_tag_list', '', ', ' ), array( 'get_the_post_thumbnail', null, 'full' ) ) );
-		gp_fact( 'get', 'get_author_posts_url', array(), get_author_posts_url( get_the_author_meta( 'ID' ) ) );
-		gp_printed( array( array( 'post_class' ), array( 'the_excerpt' ), array( 'the_content' ), array( 'the_post_thumbnail', 'full' ) ) );
+		gp_fact( 'is', 'post_type_supports', array( get_post_type(), 'comments' ), post_type_supports( get_post_type(), 'comments' ) );
+		gp_calls( 'get', array( array( 'get_the_ID' ), array( 'get_post_type' ), array( 'get_comments_number' ), array( 'get_the_title' ), array( 'get_permalink' ), array( 'get_the_date', 'c' ), array( 'get_the_date' ), array( 'get_the_author' ), array( 'get_the_author_meta', 'ID' ), array( 'get_the_category_list', ', ' ), array( 'get_the_tag_list', '', ', ' ), array( 'get_post_field', 'post_content' ) ) );
+		$id     = get_the_ID();
+		$author = (int) get_the_author_meta( 'ID' );
+		gp_fact( 'get', 'get_author_posts_url', array(), get_author_posts_url( $author ) );
+		gp_fact( 'get', 'get_author_posts_url', array( $author ), get_author_posts_url( $author ) );
+		gp_fact( 'get', 'get_post_field', array( 'post_password', $id ), get_post_field( 'post_password', $id ) );
+		gp_urls( array( get_permalink(), get_author_posts_url( $author ), get_permalink() . '#respond', get_permalink() . '#comments', get_comments_link() ) );
+		// The post's row, its meta the theme reads and the dates of its time tags.
+		$post = get_post();
+		gp_fact( 'printed', 'post', array(), array( $id, $post->post_type, $post->post_status, $post->post_parent, $post->post_title, $post->post_date_gmt, $post->post_modified_gmt ) );
+		foreach ( array( '_generate-footer-widget-meta', '_generate-disable-headline', '_generate-sidebar-layout-meta', '_generate-full-width-content' ) as $key ) {
+			gp_fact( 'meta', $key, array( $id ), get_post_meta( $id, $key, true ) );
+		}
+		foreach ( array( array( $post->post_modified_gmt, 'c' ), array( $post->post_modified_gmt, get_option( 'date_format' ) ), array( $post->post_date_gmt, get_option( 'time_format' ) ) ) as $date ) {
+			gp_fact( 'date', $date[1], array( $date[0] ), get_date_from_gmt( $date[0], $date[1] ) );
+		}
+		$title = generate_get_the_title_parameters();
+		gp_printed( array( array( 'post_class' ), array( 'the_excerpt' ), array( 'the_content' ), array( 'the_title', $title['before'], $title['after'] ) ) );
 		// The theme's filters over fixed input, as the test calls them.
 		gp_fact( 'filter', 'excerpt_more', array(), apply_filters( 'excerpt_more', ' [&hellip;]' ) );
 		gp_fact( 'filter', 'the_content_more_link', array(), apply_filters( 'the_content_more_link', '<a class="more-link">More</a>', 'More' ) );
@@ -126,6 +184,25 @@ add_action(
 	},
 	10,
 	2
+);
+// The featured image as the page printed it: printing it again would
+// count it twice for lazy loading.
+add_filter(
+	'post_thumbnail_html',
+	function ( $html, $post, $thumbnail, $size, $attr ) {
+		gp_fact( 'print', 'the_post_thumbnail', array( $size, is_array( $attr ) ? $attr : array() ), $html );
+		return $html;
+	},
+	PHP_INT_MAX,
+	5
+);
+// have_comments() answers once comments_template() has queried them.
+add_filter(
+	'comments_template',
+	function ( $file ) {
+		gp_calls( 'is', array( array( 'have_comments' ) ) );
+		return $file;
+	}
 );
 add_action(
 	'shutdown',

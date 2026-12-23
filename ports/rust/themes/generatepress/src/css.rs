@@ -39,7 +39,7 @@ impl Css {
             return;
         }
         let (mut value, mut default) = (value, default);
-        if let Some(unit) = unit.filter(|unit| !unit.is_empty())
+        if let Some(unit) = unit.filter(|unit| !unit.is_empty() && *unit != "0")
             && value.is_numeric()
         {
             value = Php::Str(format!("{}{unit}", value.to_php_string()));
@@ -58,20 +58,20 @@ impl Css {
 
     /// `start_media_query()`.
     pub fn media(&mut self, query: &str) {
-        self.flush_selector();
-        if self.media.is_some() {
-            self.flush_media();
-        }
-        self.media = Some(query.into());
+        self.set_media(Some(query.into()));
     }
 
     /// `stop_media_query()`.
     pub fn stop_media(&mut self) {
+        self.set_media(None);
+    }
+
+    /// The rules so far to the output, then `query`'s rules from here on;
+    /// there are media rules only under a media query.
+    fn set_media(&mut self, query: Option<String>) {
         self.flush_selector();
-        if self.media.is_some() {
-            self.flush_media();
-        }
-        self.media = None;
+        self.flush_media();
+        self.media = query;
     }
 
     fn flush_media(&mut self) {

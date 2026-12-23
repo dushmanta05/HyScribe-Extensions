@@ -1,0 +1,104 @@
+unit	decode		
+unit	decode	plain	plain
+unit	decode	a &amp; b	a & b
+unit	decode	&lt;b&gt;	<b>
+unit	decode	&quot;q&quot;	"q"
+unit	decode	&#039;	'
+unit	decode	&#39;	'
+unit	decode	&apos;	&apos;
+unit	decode	&#x41;&#X42;&#67;	ABC
+unit	decode	&#x;	&#x;
+unit	decode	&#;	&#;
+unit	decode	&#0;	&#0;
+unit	decode	&#9;	\t
+unit	decode	&#10;	\n
+unit	decode	&#13;	\r
+unit	decode	&#31;	&#31;
+unit	decode	&#127;	&#127;
+unit	decode	&#128;	&#128;
+unit	decode	&#159;	&#159;
+unit	decode	&#160;	 
+unit	decode	&#xD800;	&#xD800;
+unit	decode	&#xDFFF;	&#xDFFF;
+unit	decode	&#xE000;	
+unit	decode	&#xFDD0;	﷐
+unit	decode	&#xFDEF;	﷯
+unit	decode	&#xFDF0;	ﷰ
+unit	decode	&#xFFFE;	￾
+unit	decode	&#x1FFFF;	🿿
+unit	decode	&#x10FFFF;	􏿿
+unit	decode	&#x110000;	&#x110000;
+unit	decode	&#99999999999999999999;	&#99999999999999999999;
+unit	decode	&#-5;	&#-5;
+unit	decode	&#+5;	&#+5;
+unit	decode	&#x-5;	&#x-5;
+unit	decode	&#65	&#65
+unit	decode	&amp	&amp
+unit	decode	& amp;	& amp;
+unit	decode	&copy; &nbsp; &hellip; &rsquo; &euro; &Alpha; &thetasym;	©   … ’ € Α ϑ
+unit	decode	&COPY;	&COPY;
+unit	decode	&Copy;	&Copy;
+unit	decode	&unknown;	&unknown;
+unit	decode	&amp;lt;	&lt;
+unit	decode	&&amp;;	&&;
+unit	decode	&#8217;s	’s
+unit	decode	&#x263A;	☺
+unit	decode	caf&eacute;	café
+unit	decode	&;	&;
+unit	decode	&1;	&1;
+unit	decode	&a1;	&a1;
+unit	decode	text & more	text & more
+unit	decode	tab\there	tab\there
+unit	decode	é &eacute;	é é
+unit	decode	&lang;&rang;&sup1;&frac12;&szlig;&yuml;&OElig;&Scaron;&fnof;&loz;	〈〉¹½ßÿŒŠƒ◊
+unit	seconds	1970-01-01 00:00:00	0
+unit	seconds	1969-12-31 23:59:59	-1
+unit	seconds	2026-10-27 08:08:15	1793088495
+unit	seconds	2026-02-28 23:30:00	1772321400
+unit	seconds	2024-02-29 12:00:00	1709208000
+unit	seconds	2000-03-01 00:00:00	951868800
+unit	seconds	2100-03-01 00:00:00	4107542400
+unit	seconds	2400-02-29 06:07:08	13574585228
+unit	seconds	1900-01-01 00:00:01	-2208988799
+unit	seconds	1600-12-31 23:59:59	-11644473601
+unit	seconds	2026-03-01 00:00:00	1772323200
+unit	seconds	2026-12-31 23:59:59	1798761599
+unit	seconds	9999-12-31 23:59:59	253402300799
+unit	seconds	1601-01-01 00:00:00	-11644473600
+unit	seconds	2026-01-15 10:20:30	1768472430
+unit	year	0	1970
+unit	year	-1	1969
+unit	year	1	1970
+unit	year	951782400	2000
+unit	year	951868799	2000
+unit	year	1767225599	2025
+unit	year	1767225600	2026
+unit	year	1798761600	2027
+unit	year	4107542400	2100
+unit	year	-2208988800	1900
+unit	year	-62135596800	0001
+unit	year	253402300799	9999
+unit	year	1709251199	2024
+unit	year	1709164800	2024
+unit	year	-62198755200	-0001
+unit	year	-62167219201	-0001
+unit	year	-100000000000	-1199
+unit	bare_number		0
+unit	bare_number	Slabo 27px	0
+unit	bare_number	My 2 Font	1
+unit	bare_number	2	1
+unit	bare_number	27	1
+unit	bare_number	A2 B	0
+unit	bare_number	x 12	1
+unit	bare_number	12 x	1
+unit	bare_number	1.5 Font	0
+unit	bare_number	Font 3a	0
+unit	bare_number	Tab\t5	1
+unit	bare_number	Line\n7	1
+unit	bare_number	Open Sans	0
+unit	bare_number	  	0
+unit	bare_number	 9 	1
+unit	bare_number	-3	0
+unit	bare_number	a9	1
+unit	bare_number	8	1
+unit	bare_number	Ab 1 2	1

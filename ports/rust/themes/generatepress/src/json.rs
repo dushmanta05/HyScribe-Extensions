@@ -54,10 +54,16 @@ impl Reader<'_> {
         }
     }
 
+    /// Whether the text goes on with `word`.
+    fn ahead(&self, word: &[u8]) -> bool {
+        self.bytes
+            .get(self.at..)
+            .is_some_and(|rest| rest.starts_with(word))
+    }
+
     fn literal(&mut self, word: &[u8], value: Json) -> Option<Json> {
-        let end = self.at.checked_add(word.len())?;
-        (self.bytes.get(self.at..end)? == word).then(|| {
-            self.at = end;
+        self.ahead(word).then(|| {
+            self.at += word.len();
             value
         })
     }
@@ -109,19 +115,17 @@ impl Reader<'_> {
                 return None;
             }
         }
-        let text = core::str::from_utf8(self.bytes.get(from..self.at)?).ok()?;
-        Some(Json::Number(text.into()))
+        let text = self.bytes.iter().take(self.at).skip(from);
+        Some(Json::Number(text.map(|&b| char::from(b)).collect()))
     }
 
     fn hex4(&mut self) -> Option<u32> {
-        let end = self.at.checked_add(4)?;
-        let digits = core::str::from_utf8(self.bytes.get(self.at..end)?).ok()?;
-        let code = u32::from_str_radix(digits, 16).ok()?;
-        self.at = end;
-        digits
-            .bytes()
-            .all(|b| b.is_ascii_hexdigit())
-            .then_some(code)
+        let mut code = 0;
+        for _ in 0..4 {
+            code = code * 16 + char::from(self.peek()?).to_digit(16)?;
+            self.at += 1;
+        }
+        Some(code)
     }
 
     fn string(&mut self) -> Option<String> {
@@ -160,7 +164,7 @@ impl Reader<'_> {
         if !(0xd800..0xdc00).contains(&high) {
             return char::from_u32(high);
         }
-        if self.bytes.get(self.at..self.at.checked_add(2)?)? != b"\\u" {
+        if !self.ahead(b"\\u") {
             return None;
         }
         self.at += 2;

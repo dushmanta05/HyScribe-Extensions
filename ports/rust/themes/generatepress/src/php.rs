@@ -173,6 +173,35 @@ impl Php {
     pub fn absint(&self) -> Php {
         Php::Int(self.intval().saturating_abs())
     }
+
+    /// The number PHP's arithmetic takes a value as.
+    fn number(&self) -> Php {
+        match self {
+            Php::Float(_) => self.clone(),
+            Php::Str(text) if text.contains(['.', 'e', 'E']) => Php::Float(self.floatval()),
+            _ => Php::Int(self.intval()),
+        }
+    }
+
+    /// `$a + $b`, a float where the integers overflow.
+    pub fn plus(&self, other: &Php) -> Php {
+        match (self.number(), other.number()) {
+            (Php::Int(a), Php::Int(b)) => a
+                .checked_add(b)
+                .map_or(Php::Float(a as f64 + b as f64), Php::Int),
+            (a, b) => Php::Float(a.floatval() + b.floatval()),
+        }
+    }
+
+    /// `$a - $b`, a float where the integers overflow.
+    pub fn minus(&self, other: &Php) -> Php {
+        match (self.number(), other.number()) {
+            (Php::Int(a), Php::Int(b)) => a
+                .checked_sub(b)
+                .map_or(Php::Float(a as f64 - b as f64), Php::Int),
+            (a, b) => Php::Float(a.floatval() - b.floatval()),
+        }
+    }
 }
 
 /// An integer string's value, saturated as PHP's cast of one too long.

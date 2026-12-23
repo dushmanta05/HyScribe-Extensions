@@ -20,7 +20,7 @@ use crate::site::{Hooked, Site, json_list, php_bool, post_meta, strings};
 use crate::structure::{fire, home};
 use crate::{
     Answer, VERSION, all, bytes, esc_attr, esc_url, filter, filter_text, first, get, is,
-    php_string, served, text, tr, tr_x, why,
+    php_string, served, text, theme_mod, tr, tr_x, why,
 };
 
 /// `generate_get_editor_color_palette()` as JSON.
@@ -179,14 +179,13 @@ pub(crate) fn scripts(_: Vec<Value>) -> Answer {
     let mut done = Vec::new();
     if site.flex {
         let count = php_string(&get("get_comments_number", &[])?);
-        if is("is_singular", &[])? && (is("comments_open", &[])? || count != "0") {
+        if site.tag("is_singular") && (is("comments_open", &[])? || count != "0") {
             done.push(enqueue(&style(
                 "generate-comments",
                 "assets/css/components/comments.min.css",
             )));
         }
-        let mut areas = false;
-        for area in [
+        let areas = [
             "top-bar",
             "footer-bar",
             "footer-1",
@@ -194,10 +193,8 @@ pub(crate) fn scripts(_: Vec<Value>) -> Answer {
             "footer-3",
             "footer-4",
             "footer-5",
-        ] {
-            areas = areas || is("is_active_sidebar", &[text(area)])?;
-        }
-        if areas {
+        ];
+        if areas.iter().any(|area| site.active(area)) {
             done.push(enqueue(&style(
                 "generate-widget-areas",
                 "assets/css/components/widget-areas.min.css",
@@ -307,7 +304,7 @@ pub(crate) fn scripts(_: Vec<Value>) -> Answer {
             "generatepressBackToTop",
         ));
     }
-    if is("is_singular", &[])? && is("comments_open", &[])? {
+    if site.tag("is_singular") && is("comments_open", &[])? {
         let threaded = options::get("thread_comments").map_err(why)?;
         if threaded.as_ref().is_some_and(php_bool) {
             done.push(assets::enqueue(AssetKind::Script, "comment-reply"));
@@ -316,17 +313,18 @@ pub(crate) fn scripts(_: Vec<Value>) -> Answer {
     all(done).map(|()| Value::Null)
 }
 
-/// `get_option( $name )`, false where unset.
-fn option(name: &str) -> Result<Php, String> {
-    let value = options::get(name).map_err(why)?;
-    Ok(value.as_ref().map_or(Php::Bool(false), Php::from_value))
+/// `get_option()` of each name, false where unset.
+fn option<const N: usize>(names: [&str; N]) -> Result<[Php; N], String> {
+    let held = crate::options(names)?;
+    Ok(held.map(|value| value.as_ref().map_or(Php::Bool(false), Php::from_value)))
 }
 
 /// `generate_set_dynamic_css_cache()` on `init`, which the host does not
 /// give extensions, run here first; then `generate_enqueue_dynamic_css()`,
 /// on `wp_enqueue_scripts` at 50.
 pub(crate) fn dynamic_css(_: Vec<Value>) -> Answer {
-    let site = Site::load()?;
+    let mut site = Site::load()?;
+    site.o.font_categories = font_categories()?;
     let page = site.page();
     let cache_off = !site.o.option("dynamic_css_cache").truthy();
     let skip = php_bool(&filter(
@@ -335,8 +333,10 @@ pub(crate) fn dynamic_css(_: Vec<Value>) -> Answer {
         &[],
     ));
     if !skip {
-        let cached = option("generate_dynamic_css_output")?;
-        let version = option("generate_dynamic_css_cached_version")?;
+        let [cached, version] = option([
+            "generate_dynamic_css_output",
+            "generate_dynamic_css_cached_version",
+        ])?;
         if !cached.truthy() || version != Php::Str(VERSION.into()) {
             let css = strip_tags(&dynamic_css::dynamic(&site.o, &page, &Hooked))?;
             // A site that may not write (shadow mode) prints the CSS uncached,
@@ -350,7 +350,7 @@ pub(crate) fn dynamic_css(_: Vec<Value>) -> Answer {
         Value::Bool(false),
         &[],
     ));
-    let cached = option("generate_dynamic_css_output")?;
+    let [cached] = option(["generate_dynamic_css_output"])?;
     let css = if external {
         String::new()
     } else if !cached.truthy() || skip {
@@ -369,9 +369,25 @@ pub(crate) fn dynamic_css(_: Vec<Value>) -> Answer {
     Ok(Value::Null)
 }
 
-/// `wp_strip_all_tags( $text )`.
+/// The `<font>_category` theme mods the legacy typography reads.
+fn font_categories() -> Result<Vec<(String, String)>, String> {
+    let mut found = Vec::new();
+    let keys = crate::defaults::FONTS.iter().map(|(key, _)| *key);
+    for key in keys.filter(|key| key.ends_with("_category")) {
+        if let Some(value) = theme_mod(key)? {
+            found.push((key.into(), php_string(&value)));
+        }
+    }
+    Ok(found)
+}
+
+/// `wp_strip_all_tags( $text )`; the text as it is where the host does
+/// not serve it.
 fn strip_tags(text: &str) -> Result<String, String> {
-    hyscribe_sdk::format::wp_strip_all_tags(text, false).map_err(why)
+    served(
+        hyscribe_sdk::format::wp_strip_all_tags(text, false),
+        text.into(),
+    )
 }
 
 /// Classes added to a filter's list.
@@ -429,7 +445,7 @@ pub(crate) fn body_classes(args: Vec<Value>) -> Answer {
         "click-arrow" => classes.extend(["dropdown-click-arrow".into(), "dropdown-click".into()]),
         _ => classes.push("dropdown-hover".into()),
     }
-    if is("is_singular", &[])? {
+    if site.tag("is_singular") {
         match post_meta("_generate-full-width-content")?.as_str() {
             "true" => classes.push("full-width-content".into()),
             "contained" => classes.push("contained-content".into()),
@@ -465,7 +481,8 @@ pub(crate) fn viewport(_: Vec<Value>) -> Answer {
 
 /// `generate_pingback_header()`, on `wp_head`.
 pub(crate) fn pingback(_: Vec<Value>) -> Answer {
-    if !(is("is_singular", &[])? && is("pings_open", &[])?) {
+    let [singular, pings] = crate::tags(["is_singular", "pings_open"])?;
+    if !(singular && pings) {
         return Ok(Value::Null);
     }
     let url = hyscribe_sdk::site::get_bloginfo("pingback_url").map_err(why)?;
@@ -610,10 +627,16 @@ fn field(value: &Value, name: &str) -> Php {
 
 /// Whether a menu item's classes have `menu-item-has-children`.
 fn has_children(item: &Value) -> bool {
+    children_marks(item) > 0
+}
+
+/// How often a menu item's classes list `menu-item-has-children`.
+fn children_marks(item: &Value) -> usize {
     field(item, "classes")
         .members()
         .into_iter()
-        .any(|(_, class)| class == Php::Str("menu-item-has-children".into()))
+        .filter(|(_, class)| *class == Php::Str("menu-item-has-children".into()))
+        .count()
 }
 
 /// `generate_dropdown_icon_to_menu_link()`, on `nav_menu_item_title`.
@@ -625,7 +648,8 @@ pub(crate) fn menu_item_title(args: Vec<Value>) -> Answer {
         args.next().unwrap_or(Value::Null),
         args.next().unwrap_or(Value::Null),
     );
-    if field(&menu, "container_class") != Php::Str("main-nav".into()) || !has_children(&item) {
+    let marks = children_marks(&item);
+    if field(&menu, "container_class") != Php::Str("main-nav".into()) || marks == 0 {
         return Ok(title);
     }
     let site = Site::load()?;
@@ -676,10 +700,10 @@ pub(crate) fn menu_item_title(args: Vec<Value>) -> Answer {
         other => format!("-{other}"),
     };
     let icon = site.icon(&format!("arrow{suffix}"), false);
-    Ok(Value::Text(format!(
-        "{}<span role=\"{role}\" class=\"dropdown-menu-toggle\"{tabindex}{aria}>{icon}</span>",
-        php_string(&title)
-    )))
+    // A toggle for each time the class is listed, as PHP's loop adds them.
+    let toggle =
+        format!("<span role=\"{role}\" class=\"dropdown-menu-toggle\"{tabindex}{aria}>{icon}</span>");
+    Ok(Value::Text(format!("{}{}", php_string(&title), toggle.repeat(marks))))
 }
 
 /// `generate_set_menu_item_link_attributes()`, on `nav_menu_link_attributes`.
@@ -719,8 +743,8 @@ pub(crate) fn menu_link_attributes(args: Vec<Value>) -> Answer {
 /// category's and a tag's name, an author's avatar and name.
 pub(crate) fn archive_title(args: Vec<Value>) -> Answer {
     let title = first(args);
-    let author = is("is_author", &[])?;
-    if !author && !is("is_category", &[])? && !is("is_tag", &[])? {
+    let [author, category, tag] = crate::tags(["is_author", "is_category", "is_tag"])?;
+    if !author && !category && !tag {
         return Ok(title);
     }
     // The names are what core's title wraps in a span after its prefix;
@@ -756,11 +780,13 @@ fn avatar(id: u64, size: u32) -> Result<String, String> {
             String::new(),
         )
     };
-    let (one, two) = (url(size)?, url(size.saturating_mul(2))?);
+    let mut urls = [String::new(), String::new()];
+    for (slot, size) in urls.iter_mut().zip([size, size.saturating_mul(2)]) {
+        *slot = esc_url(&url(size)?)?;
+    }
+    let [one, two] = urls;
     Ok(format!(
-        "<img alt='' src='{}' srcset='{} 2x' class='avatar avatar-{size} photo' height='{size}' width='{size}' decoding='async'/>",
-        esc_url(&one)?,
-        esc_url(&two)?
+        "<img alt='' src='{one}' srcset='{two} 2x' class='avatar avatar-{size} photo' height='{size}' width='{size}' decoding='async'/>"
     ))
 }
 

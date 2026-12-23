@@ -19,6 +19,8 @@ use hyscribe_sdk::{Plugin, SdkError, Theme, Value, hooks, options, template, the
 mod css;
 mod defaults;
 pub mod dynamic_css;
+mod entities;
+mod fonts;
 mod icons;
 mod json;
 pub mod php;
@@ -122,6 +124,40 @@ pub(crate) fn is(name: &str, args: &[Value]) -> Result<bool, String> {
     served(template::is(name, args), false)
 }
 
+/// Options read together: none where one is unset.
+pub(crate) fn options<const N: usize>(names: [&str; N]) -> Result<[Option<Value>; N], String> {
+    let mut held = [const { None }; N];
+    for (slot, name) in held.iter_mut().zip(names) {
+        *slot = hyscribe_sdk::options::get(name).map_err(why)?;
+    }
+    Ok(held)
+}
+
+/// Conditional tags without arguments, read together.
+pub(crate) fn tags<const N: usize>(names: [&str; N]) -> Result<[bool; N], String> {
+    conditions(names.map(|name| (name, Vec::new())))
+}
+
+/// Conditional tags with their arguments, read together.
+pub(crate) fn conditions<const N: usize>(
+    calls: [(&str, Vec<Value>); N],
+) -> Result<[bool; N], String> {
+    let mut held = [false; N];
+    for (slot, (name, args)) in held.iter_mut().zip(calls) {
+        *slot = is(name, &args)?;
+    }
+    Ok(held)
+}
+
+/// A tag that answers a scalar; an array is an error, as none of these
+/// tags answers one.
+pub(crate) fn scalar(name: &str, args: &[Value]) -> Answer {
+    match get(name, args)? {
+        Value::Json(json) => Err(format!("{name} answered {json}, not a scalar")),
+        value => Ok(value),
+    }
+}
+
 /// A tag that prints markup; nothing where the host does not serve it.
 pub(crate) fn bytes(name: &str, args: &[Value]) -> Made {
     served(template::print(name, args), Vec::new())
@@ -132,22 +168,18 @@ pub(crate) fn get(name: &str, args: &[Value]) -> Answer {
     served(template::get(name, args), Value::Null)
 }
 
-/// `get_theme_mod( $name )`: none where it is unset. A host that does not
-/// serve theme mods has them read from the option PHP keeps them in; a
-/// child theme's option is not in the manifest, so it reads as none.
+/// `get_theme_mod( $name )`: from the option PHP keeps the active
+/// stylesheet's mods in, as hosts that do not serve theme mods yet leave
+/// it to the port; a child theme's option is not in the manifest, so its
+/// mods are the host's. None where it is unset.
 pub(crate) fn theme_mod(name: &str) -> Result<Option<Value>, String> {
-    match theme::get_mod(name, None) {
-        Err(error) if unserved(&error) => {
-            let sheet = options::get("stylesheet").map_err(why)?;
-            let sheet = sheet.as_ref().map(php_string).unwrap_or_default();
-            let mods = options::get(&format!("theme_mods_{sheet}")).ok().flatten();
-            let mods = mods.as_ref().map_or(php::Php::Null, php::Php::from_value);
-            Ok(match mods.key(name) {
-                php::Php::Null => None,
-                found => Some(site::to_value(&found)),
-            })
-        }
-        answer => answer.map_err(why),
+    let sheet = options::get("stylesheet").map_err(why)?;
+    let sheet = sheet.as_ref().map(php_string).unwrap_or_default();
+    let mods = options::get(&format!("theme_mods_{sheet}")).ok().flatten();
+    let mods = mods.as_ref().map_or(php::Php::Null, php::Php::from_value);
+    match mods.key(name) {
+        php::Php::Null => served(theme::get_mod(name, None), None),
+        found => Ok(Some(site::to_value(&found))),
     }
 }
 

@@ -149,13 +149,10 @@ impl Settings {
         self.merged(&NONE, &SPACING)
     }
 
-    /// `generate_get_option( $option )`: null for a name with no default.
+    /// `generate_get_option( $option )`, of an option with a default, as
+    /// every one the theme reads has.
     pub fn option(&self, name: &str) -> Php {
-        let main = self.main();
-        match main.default(name) {
-            Some(_) => main.get(name),
-            None => Php::Null,
-        }
+        self.main().get(name)
     }
 
     /// `generate_get_option( $option )` as a string.

@@ -21,27 +21,23 @@ use hyscribe_sdk::query::Post;
 use hyscribe_sdk::test::Host;
 
 use crate::GeneratePress;
-use crate::dynamic_css::{self, Filters};
 use crate::php::Php;
-use crate::site::Site;
 
-/// The tags the port prints with.
-const PRINTED: [&str; 22] = [
-    "the_title",
+/// The tags the port prints with, each a mark where no fact holds what
+/// PHP printed for the port's arguments; `the_title`, the posts links and
+/// the featured image are always recorded with them.
+const PRINTED: [&str; 18] = [
     "wp_print_inline_script_tag",
     "body_class",
     "bloginfo",
     "comment_form",
     "dynamic_sidebar",
     "language_attributes",
-    "next_posts_link",
     "post_class",
-    "previous_posts_link",
     "the_archive_description",
     "the_archive_title",
     "the_content",
     "the_excerpt",
-    "the_post_thumbnail",
     "the_posts_pagination",
     "wp_body_open",
     "wp_footer",
@@ -52,7 +48,7 @@ const PRINTED: [&str; 22] = [
 ];
 
 /// The tags and host functions the port reads a value of.
-const VALUES: [&str; 19] = [
+const VALUES: [&str; 18] = [
     "get_search_form",
     "admin_url",
     "get_bloginfo",
@@ -71,7 +67,6 @@ const VALUES: [&str; 19] = [
     "get_the_title",
     "home_url",
     "the_title_attribute",
-    "wp_strip_all_tags",
 ];
 
 fn mark(name: &str) -> String {
@@ -79,15 +74,15 @@ fn mark(name: &str) -> String {
 }
 
 /// A recorded page and what its tags answered.
-struct Page {
+pub(super) struct Page {
     options: String,
-    path: String,
+    pub(super) path: String,
     status: String,
     body: Vec<u8>,
     facts: Vec<[String; 4]>,
 }
 
-fn unescape(field: &str) -> Vec<u8> {
+pub(super) fn unescape(field: &str) -> Vec<u8> {
     let mut out = Vec::new();
     let mut chars = field.chars();
     while let Some(c) = chars.next() {
@@ -116,7 +111,7 @@ fn pages() -> Vec<Page> {
                 options: fields[1].into(),
                 path: fields[2].into(),
                 status: fields[3].into(),
-                body: unescape(fields[4]),
+                body: without_adjacent(unescape(fields[4])),
                 facts: Vec::new(),
             }),
             _ => {
@@ -126,6 +121,22 @@ fn pages() -> Vec<Page> {
         }
     }
     pages
+}
+
+/// A page without a single post's links to its adjacent posts, which the
+/// host does not serve (README), so the port prints no navigation there.
+fn without_adjacent(body: Vec<u8>) -> Vec<u8> {
+    let text = String::from_utf8(body).unwrap();
+    let start = "\t\t<nav id=\"nav-below\" class=\"post-navigation\"";
+    let Some(at) = text.find(start) else {
+        return text.into_bytes();
+    };
+    let end = at + text[at..].find("</nav>\n\t\t").unwrap() + "</nav>\n\t\t".len();
+    let nav = &text[at..end];
+    if !nav.contains(" rel=\"prev\">") && !nav.contains(" rel=\"next\">") {
+        return text.into_bytes();
+    }
+    [&text[..at], &text[end..]].concat().into_bytes()
 }
 
 fn hex(digits: &str) -> Vec<u8> {
@@ -142,8 +153,14 @@ fn value(token: &str) -> Value {
         ("b", _) => Value::Bool(false),
         ("n", _) => Value::Null,
         ("i", n) => Value::Int(n.parse().unwrap()),
+        ("j", digits) => Value::Json(String::from_utf8(hex(digits)).unwrap()),
         (_, digits) => Value::Text(String::from_utf8(hex(digits)).unwrap()),
     }
+}
+
+/// A token's text.
+fn text(token: &str) -> String {
+    String::from_utf8(printed(token)).unwrap()
 }
 
 /// A token as the bytes PHP prints for it.
@@ -189,13 +206,20 @@ fn decode(text: &str) -> String {
     String::from_utf8(out).unwrap()
 }
 
-/// The JSON a page's options give `name`, if any.
-fn option_json(page: &Page, name: &str) -> Option<String> {
-    let prefix = format!("{name}=");
+/// The options of a page's query string, decoded, in order.
+fn options(page: &Page) -> Vec<(String, String)> {
     page.options
         .split('&')
-        .find_map(|pair| pair.strip_prefix(prefix.as_str()))
-        .map(decode)
+        .filter_map(|pair| pair.split_once('='))
+        .map(|(name, value)| (decode(name), decode(value)))
+        .collect()
+}
+
+/// The JSON a page's options give `name`, if any.
+fn option_json(page: &Page, name: &str) -> Option<String> {
+    options(page)
+        .into_iter()
+        .find_map(|(key, value)| (key == name).then_some(value))
 }
 
 /// Whether `page` is `port` with each of the port's marks standing for
@@ -280,7 +304,7 @@ fn articles(page: &Page) -> usize {
 
 /// The pages whose loop holds one post at most, which the test host's one
 /// answer for each tag can stand for.
-fn one_post_pages() -> Vec<Page> {
+pub(super) fn one_post_pages() -> Vec<Page> {
     pages()
         .into_iter()
         .filter(|page| articles(page) <= 1)
@@ -288,7 +312,7 @@ fn one_post_pages() -> Vec<Page> {
 }
 
 /// A host answering as PHP did on `page`.
-fn host(page: &Page) -> (Host<GeneratePress>, String) {
+pub(super) fn host(page: &Page) -> (Host<GeneratePress>, String) {
     let host = Host::<GeneratePress>::new();
     host.init().unwrap();
     let fact = |kind: &str, name: &str| {
@@ -330,14 +354,43 @@ fn host(page: &Page) -> (Host<GeneratePress>, String) {
                 state.options.insert(option.into(), Value::Json(json));
             }
         }
+        // The variant's own options, and its theme mods as one level of
+        // `theme_mods_generatepress[...]`, or the content's.
+        let mut mods = Vec::new();
+        for (name, value) in options(page) {
+            match name.strip_prefix("theme_mods_generatepress[") {
+                Some(key) => mods.push((key.trim_end_matches(']').to_string(), value)),
+                None if !name.starts_with('_') && !name.contains('[') => {
+                    state.options.insert(name, Value::Text(value));
+                }
+                None => {}
+            }
+        }
+        if content && mods.is_empty() {
+            mods.push(("custom_logo".into(), "931".into()));
+        }
+        for (name, value) in mods {
+            state.mods.insert(name, Value::Text(value));
+        }
         if content {
-            state.mods.insert("custom_logo".into(), Value::Int(931));
             state.attachments.insert(
                 931,
                 hyscribe_sdk::test::Attachment {
                     url: mark("logo"),
                     metadata: "{\"width\":500,\"height\":150}".into(),
                     sizes: [("full".to_string(), (mark("logo"), 500, 150, false))]
+                        .into_iter()
+                        .collect(),
+                    image: mark("image"),
+                },
+            );
+            // An image uploaded without its metadata.
+            state.attachments.insert(
+                942,
+                hyscribe_sdk::test::Attachment {
+                    url: mark("bare"),
+                    metadata: String::new(),
+                    sizes: [("full".to_string(), (mark("bare"), 0, 0, false))]
                         .into_iter()
                         .collect(),
                     image: mark("image"),
@@ -382,10 +435,56 @@ fn host(page: &Page) -> (Host<GeneratePress>, String) {
                 "check" if name == "time" => {
                     state.now = value(token).int().unwrap();
                 }
+                "printed" if name == "post" => {
+                    let row = Php::from_value(&Value::Json(text(token)));
+                    let field = |at: &str| row.key(at).to_php_string();
+                    let post = Post {
+                        id: row.key("0").intval().unsigned_abs(),
+                        post_type: field("1"),
+                        status: field("2"),
+                        parent: row.key("3").intval().unsigned_abs(),
+                        title: field("4"),
+                        date_gmt: field("5"),
+                        modified_gmt: field("6"),
+                        ..Post::default()
+                    };
+                    state.posts = vec![post; articles(page).max(1)];
+                }
+                "printed" if name == "pages" => {
+                    let rows = Php::from_value(&Value::Json(text(token)));
+                    state.found.posts = rows
+                        .members()
+                        .into_iter()
+                        .map(|(_, row)| Post {
+                            id: row.key("0").intval().unsigned_abs(),
+                            parent: row.key("1").intval().unsigned_abs(),
+                            title: row.key("2").to_php_string(),
+                            post_type: "page".into(),
+                            status: "publish".into(),
+                            ..Post::default()
+                        })
+                        .collect();
+                }
+                "meta" if !text(token).is_empty() => {
+                    let id = value(args).int().unwrap().unsigned_abs();
+                    let key = (hyscribe_sdk::ObjectKind::Post, id, name.clone());
+                    state.meta.insert(key, vec![value(token)]);
+                }
+                "date" => {
+                    let call = format!("get_date_from_gmt({:?}, {name:?})", text(args));
+                    state.dates.insert(call, text(token));
+                }
                 _ => {}
             }
         }
     });
+    if let Some(json) = option_json(page, "_f") {
+        let added = Php::from_value(&Value::Json(json));
+        for (hook, answer) in added.members() {
+            let answer = crate::site::to_value(&answer);
+            host.add(&hook, 1000, move |_| answer.clone());
+        }
+    }
     let template = String::from_utf8(printed(&fact("check", "template"))).unwrap();
     (host, template)
 }
@@ -396,54 +495,54 @@ fn facts(page: &Page, kind: &str, name: &str) -> Vec<u8> {
     found.flat_map(|f| printed(&f[3])).collect()
 }
 
-/// Every filter left as it is, as no plugin is active in the goldens.
-struct Unfiltered;
-
-impl Filters for Unfiltered {
-    fn value(&self, _: &str, value: Php) -> Php {
-        value
-    }
-}
-
 #[test]
 fn the_goldens_hold_every_variant() {
-    assert_eq!(pages().len(), 130);
+    assert_eq!(pages().len(), 208);
 }
 
 #[test]
 fn the_pages_print_as_php_prints_them() {
-    // The floats structure's grid classes are not ported (README); its
-    // pages are checked for their CSS, classes and callbacks only.
-    let pages: Vec<Page> = one_post_pages()
-        .into_iter()
-        .filter(|page| !page.options.contains("%22floats%22"))
+    let pages = one_post_pages();
+    assert_eq!(pages.len(), 206);
+    let differ: Vec<String> = pages
+        .iter()
+        .filter_map(|page| {
+            let (host, template) = host(page);
+            let port = host.render(&template).unwrap();
+            (!matches(&port, &page.body)).then(|| {
+                format!(
+                    "{} {} {} ({template}):\n{}",
+                    page.status,
+                    page.options,
+                    page.path,
+                    first_difference(&port, &page.body),
+                )
+            })
+        })
         .collect();
-    assert_eq!(pages.len(), 125);
-    for page in pages {
-        let (host, template) = host(&page);
-        let port = host.render(&template).unwrap();
-        assert!(
-            matches(&port, &page.body),
-            "{} {} {} ({template}):\n{}",
-            page.status,
-            page.options,
-            page.path,
-            first_difference(&port, &page.body),
-        );
-    }
+    assert!(
+        differ.is_empty(),
+        "{} differ:\n{}",
+        differ.len(),
+        differ.join("\n")
+    );
 }
 
 #[test]
 fn the_dynamic_css_is_php_s() {
     for page in pages() {
-        let (_host, _) = host(&page);
-        let site = Site::load().unwrap();
-        let view = site.page();
-        let port = format!(
-            "{}{}",
-            dynamic_css::dynamic(&site.o, &view, &Unfiltered),
-            dynamic_css::no_cache(&site.o, &view, &Unfiltered)
-        );
+        let (host, _) = host(&page);
+        // PHP's oracle keeps no cached CSS, so the port's cache is not
+        // written either.
+        host.state(|state| state.fails.insert("options.update"));
+        host.action("wp_enqueue_scripts", &[]);
+        let port = host.state(|state| {
+            let style = hyscribe_sdk::assets::AssetKind::Style;
+            let found = state.inline.iter().find(|(kind, handle, _, before)| {
+                *kind == style && handle == "generate-style" && !before
+            });
+            found.map(|(_, _, data, _)| data.clone()).unwrap()
+        });
         let php = String::from_utf8(facts(&page, "printed", "generate-style-inline-css")).unwrap();
         let php = Php::from_value(&Value::Json(php));
         let php = php.key("0").to_php_string();
@@ -578,7 +677,12 @@ fn the_queued_styles_and_scripts_are_php_s() {
 
 #[test]
 fn the_theme_setup_is_php_s() {
-    let page = &pages()[0];
+    for page in &pages() {
+        setup_is_php_s(page);
+    }
+}
+
+fn setup_is_php_s(page: &Page) {
     let (host, _) = host(page);
     host.action("after_setup_theme", &[]);
     host.action("widgets_init", &[]);
@@ -649,10 +753,16 @@ fn the_theme_setup_is_php_s() {
             .iter()
             .map(|s| Php::Str(s.clone()))
             .collect();
+        // Core's add_editor_style() adds the first file's `-rtl.css` on a
+        // right to left site: the host's part, not the theme's.
+        let rtl = Php::Str(styles.first().map_or(String::new(), |first| {
+            first.to_php_string().replace(".css", "-rtl.css")
+        }));
         let php_styles: Vec<Php> = json_fact(page, "editor_styles")
             .members()
             .into_iter()
             .map(|(_, s)| s)
+            .filter(|s| *s != rtl)
             .collect();
         assert_eq!(styles, php_styles);
         let php_sidebars = json_fact(page, "sidebars").members();

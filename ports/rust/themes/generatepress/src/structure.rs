@@ -8,14 +8,13 @@
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
-use core::sync::atomic::{AtomicU8, Ordering};
 
 use hyscribe_sdk::attachments::{self, Size};
 use hyscribe_sdk::query::{Post, Query};
 use hyscribe_sdk::{Value, clock, context, dates, hooks, options, reads, urls};
 
 use crate::php::Php;
-use crate::site::{Site, php_bool};
+use crate::site::{Site, json_list, php_bool, strings};
 use crate::{
     GeneratePress, Made, bytes, esc_attr, esc_html, esc_url, filter, filter_text, get, is,
     php_string, served, text, theme_mod, tr, tr_x, why,
@@ -26,23 +25,11 @@ pub(crate) fn fire(hook: &str, args: &[Value]) {
     hooks::fire::<GeneratePress>(hook, args);
 }
 
-/// The type of the main query's first post, as `generate_add_post_meta()`
-/// reads it on `wp`: 0 unknown, 1 `post`, 2 another.
-static FIRST_TYPE: AtomicU8 = AtomicU8::new(0);
-
-/// Notes the main query's first post's type before its loop.
-pub(crate) fn note_first_type() -> Result<(), String> {
-    let kind = php_string(&get("get_post_type", &[])?);
-    FIRST_TYPE.store(if kind == "post" { 1 } else { 2 }, Ordering::Relaxed);
-    Ok(())
-}
-
-/// Whether the post meta's actions were added on `wp`.
-fn meta_post_type() -> Result<bool, String> {
-    match FIRST_TYPE.load(Ordering::Relaxed) {
-        0 => Ok(php_string(&get("get_post_type", &[])?) == "post"),
-        kind => Ok(kind == 1),
-    }
+/// Whether `generate_add_post_meta()` added the meta of `filter`'s post
+/// types on `wp`, by the main query's first post's type.
+fn meta_on(site: &Site, filter: &str) -> bool {
+    let types = strings(&crate::filter(filter, json_list(&["post".into()]), &[]));
+    types.contains(&site.first_type)
 }
 
 fn s(text: &str) -> Vec<u8> {
@@ -55,10 +42,6 @@ fn sidebar(index: &str) -> Made {
         hyscribe_sdk::widgets::dynamic_sidebar(&text(index)),
         Vec::new(),
     )
-}
-
-fn active(index: &str) -> Result<bool, String> {
-    is("is_active_sidebar", &[text(index)])
 }
 
 /// `home_url( '/' )`.
@@ -84,11 +67,11 @@ fn skip_link() -> String {
 /// `generate_before_header`.
 pub(crate) fn before_header(site: &Site) -> Made {
     let mut out = s(&skip_link());
-    if active("top-bar")? {
+    if site.active("top-bar") {
         out.extend(s(&format!(
             "\t\t<div {}>\n\t\t\t<div {}>\n\t\t\t\t",
-            site.attr("top-bar", &[], None)?,
-            site.attr("inside-top-bar", &[], None)?
+            site.attr("top-bar", &[]),
+            site.attr("inside-top-bar", &[])
         )));
         out.extend(sidebar("top-bar")?);
         out.extend(s("\t\t\t</div>\n\t\t</div>\n\t\t"));
@@ -104,8 +87,8 @@ pub(crate) fn before_header(site: &Site) -> Made {
 pub(crate) fn header(site: &Site) -> Made {
     let mut out = s(&format!(
         "\t\t<header {}>\n\t\t\t<div {}>\n\t\t\t\t",
-        site.attr("header", &[], None)?,
-        site.attr("inside-header", &[], None)?
+        site.attr("header", &[]),
+        site.attr("inside-header", &[])
     ));
     if site.flex && !needs_branding_container(site)? {
         out.extend(logo(site)?);
@@ -115,7 +98,7 @@ pub(crate) fn header(site: &Site) -> Made {
     }
     fire("generate_before_header_content", &[]);
     if !site.flex {
-        out.extend(header_widget()?);
+        out.extend(header_widget(site)?);
         out.extend(site_title(site)?);
         out.extend(logo(site)?);
     }
@@ -123,7 +106,7 @@ pub(crate) fn header(site: &Site) -> Made {
         out.extend(navigation(site)?);
     }
     if site.flex {
-        out.extend(header_widget()?);
+        out.extend(header_widget(site)?);
     }
     fire("generate_after_header_content", &[]);
     out.extend(s("\t\t\t</div>\n\t\t</header>\n\t\t"));
@@ -137,7 +120,7 @@ pub(crate) fn after_header(site: &Site) -> Made {
     if site.location == "nav-below-header" {
         out.extend(navigation(site)?);
     }
-    if is("is_page", &[])? {
+    if site.tag("is_page") {
         out.extend(featured_header(site, "page-header-image")?);
     }
     fire("generate_after_header", &[]);
@@ -234,12 +217,15 @@ fn is_one(value: &Php) -> bool {
 
 /// `generate_construct_site_title()`.
 fn site_title(site: &Site) -> Made {
-    let title = bloginfo("name")?;
-    let tagline = bloginfo("description")?;
+    let mut info = [String::new(), String::new()];
+    for (slot, show) in info.iter_mut().zip(["name", "description"]) {
+        *slot = bloginfo(show)?;
+    }
+    let [title, tagline] = info;
     let hide_title = is_one(&site.o.option("hide_title")) || title.is_empty();
     let hide_tagline = is_one(&site.o.option("hide_tagline")) || tagline.is_empty();
     let micro = site.microdata_on();
-    let tag = if is("is_front_page", &[])? && is("is_home", &[])? {
+    let tag = if site.tag("is_front_page") && site.tag("is_home") {
         "h1"
     } else {
         "p"
@@ -252,7 +238,7 @@ fn site_title(site: &Site) -> Made {
             "<{tag} class=\"main-title\"{headline}>\n\t\t\t\t\t<a href=\"{href}\" rel=\"home\">{title}</a>\n\t\t\t\t</{tag}>"
         ),
     );
-    let description = decode_entities(&bloginfo_display("description")?);
+    let description = crate::entities::decode(&bloginfo_display("description")?);
     let itemprop = if micro {
         " itemprop=\"description\""
     } else {
@@ -287,51 +273,9 @@ fn bloginfo_display(show: &str) -> Result<String, String> {
     hyscribe_sdk::site::get_bloginfo_display(show).map_err(why)
 }
 
-/// `html_entity_decode()` of the entities `get_bloginfo( ..., 'display' )`
-/// writes: numeric ones and HTML's own five.
-pub(crate) fn decode_entities(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut rest = text;
-    while let Some(at) = rest.find('&') {
-        let (before, after) = rest.split_at(at);
-        out.push_str(before);
-        let decoded = after.find(';').and_then(|end| {
-            let name = after.get(1..end)?;
-            let c = match name {
-                "amp" => Some('&'),
-                "lt" => Some('<'),
-                "gt" => Some('>'),
-                "quot" => Some('"'),
-                "#039" | "apos" => Some('\''),
-                name => {
-                    let number = name.strip_prefix('#')?;
-                    let code = match number.strip_prefix(['x', 'X']) {
-                        Some(hex) => u32::from_str_radix(hex, 16).ok()?,
-                        None => number.parse().ok()?,
-                    };
-                    char::from_u32(code)
-                }
-            }?;
-            Some((c, end))
-        });
-        match decoded {
-            Some((c, end)) => {
-                out.push(c);
-                rest = after.get(end + 1..).unwrap_or_default();
-            }
-            None => {
-                out.push('&');
-                rest = after.get(1..).unwrap_or_default();
-            }
-        }
-    }
-    out.push_str(rest);
-    out
-}
-
 /// `generate_construct_header_widget()`.
-fn header_widget() -> Made {
-    if !active("header")? {
+fn header_widget(site: &Site) -> Made {
+    if !site.active("header") {
         return Ok(Vec::new());
     }
     let mut out = s("\t\t\t<div class=\"header-widget\">\n\t\t\t\t");
@@ -356,13 +300,13 @@ fn menu_label(label: String) -> String {
 pub(crate) fn navigation(site: &Site) -> Made {
     let mut out = Vec::new();
     if site.flex && site.inline_toggle() {
-        out.extend(mobile_toggle(site)?);
+        out.extend(mobile_toggle(site));
     }
     fire("generate_before_navigation", &[]);
     out.extend(s(&format!(
         "\t\t<nav {}>\n\t\t\t<div {}>\n\t\t\t\t",
-        site.attr("navigation", &[], None)?,
-        site.attr("inside-navigation", &[], None)?
+        site.attr("navigation", &[]),
+        site.attr("inside-navigation", &[])
     )));
     out.extend(navigation_search(site)?);
     if !site.flex && site.is("nav_search", "enable") {
@@ -377,7 +321,7 @@ pub(crate) fn navigation(site: &Site) -> Made {
     fire("generate_inside_navigation", &[]);
     out.extend(s(&format!(
         "\t\t\t\t<button {}>\n\t\t\t\t\t",
-        site.attr("menu-toggle", &[], None)?
+        site.attr("menu-toggle", &[])
     )));
     fire("generate_inside_mobile_menu", &[]);
     out.extend(s(&site.icon("menu-bars", true)));
@@ -385,7 +329,7 @@ pub(crate) fn navigation(site: &Site) -> Made {
     out.extend(s("\t\t\t\t</button>\n\t\t\t\t"));
     fire("generate_after_mobile_menu_button", &[]);
     out.extend(nav_menu(site)?);
-    out.extend(menu_bar_items(site)?);
+    out.extend(menu_bar_items(site));
     fire("generate_after_primary_menu", &[]);
     out.extend(s("\t\t\t</div>\n\t\t</nav>\n\t\t"));
     fire("generate_after_navigation", &[]);
@@ -393,14 +337,14 @@ pub(crate) fn navigation(site: &Site) -> Made {
 }
 
 /// `generate_do_header_mobile_menu_toggle()`.
-fn mobile_toggle(site: &Site) -> Made {
+fn mobile_toggle(site: &Site) -> Vec<u8> {
     let mut out = s(&format!(
         "\t<nav {}>\n\t\t",
-        site.attr("mobile-menu-control-wrapper", &[], None)?
+        site.attr("mobile-menu-control-wrapper", &[])
     ));
-    out.extend(menu_bar_items(site)?);
+    out.extend(menu_bar_items(site));
     fire("generate_inside_mobile_menu_control_wrapper", &[]);
-    let toggle = site.attr("menu-toggle", &[("data-nav", "site-navigation")], None)?;
+    let toggle = site.attr("menu-toggle", &[("data-nav", "site-navigation")]);
     out.extend(s(&format!("\t\t<button {toggle}>\n\t\t\t")));
     fire("generate_inside_mobile_menu", &[]);
     out.extend(s(&site.icon("menu-bars", true)));
@@ -411,13 +355,13 @@ fn mobile_toggle(site: &Site) -> Made {
     };
     out.extend(s(&menu_label(label)));
     out.extend(s("\t\t</button>\n\t</nav>\n\t"));
-    Ok(out)
+    out
 }
 
 /// `generate_do_menu_bar_item_container()`.
-fn menu_bar_items(site: &Site) -> Made {
+fn menu_bar_items(site: &Site) -> Vec<u8> {
     if !site.flex || !site.menu_bar_items() {
-        return Ok(Vec::new());
+        return Vec::new();
     }
     let mut out = s("<div class=\"menu-bar-items\">");
     if site.is("nav_search", "enable") {
@@ -440,7 +384,7 @@ fn menu_bar_items(site: &Site) -> Made {
     }
     fire("generate_menu_bar_items", &[]);
     out.extend(s("</div>"));
-    Ok(out)
+    out
 }
 
 /// `generate_navigation_search()`.
@@ -461,7 +405,7 @@ fn navigation_search(site: &Site) -> Made {
 /// The primary menu: `wp_nav_menu()`, or `generate_menu_fallback()` when
 /// the location has no menu.
 fn nav_menu(site: &Site) -> Made {
-    let menu_classes = site.classes("menu")?.join(" ");
+    let menu_classes = site.classes("menu").join(" ");
     if is("has_nav_menu", &[text("primary")])? {
         let wrap = format!("<ul id=\"%1$s\" class=\"%2$s {menu_classes}\">%3$s</ul>");
         let args = hyscribe_sdk::json::object(&[
@@ -477,7 +421,7 @@ fn nav_menu(site: &Site) -> Made {
     }
     let mut out = s(&format!(
         "\t\t<div id=\"primary-menu\" class=\"main-nav\">\n\t\t\t<ul {}>\n\t\t\t\t",
-        site.element_classes("menu")?
+        site.element_classes("menu")
     ));
     out.extend(s(&list_pages(site)?));
     if !site.flex && site.is("nav_search", "enable") {
@@ -507,9 +451,9 @@ fn list_pages(site: &Site) -> Result<String, String> {
         .posts()
         .map_err(why)?;
     let pages = found.posts;
-    let current = match is("is_page", &[])?
-        || is("is_attachment", &[])?
-        || is("is_home", &[])? && !is("is_front_page", &[])?
+    let current = match site.tag("is_page")
+        || site.tag("is_attachment")
+        || site.tag("is_home") && !site.tag("is_front_page")
     {
         true => served(context::get_queried_object_id(), 0)?,
         false => 0,
@@ -619,7 +563,7 @@ impl Walker<'_> {
 
 /// `generate_after_primary_content_area` and the sidebars:
 /// `generate_construct_sidebars()`.
-pub(crate) fn sidebars(site: &Site) -> Result<(bool, bool), String> {
+pub(crate) fn sidebars(site: &Site) -> (bool, bool) {
     fire("generate_after_primary_content_area", &[]);
     let layout = site.layout.as_str();
     let left = matches!(
@@ -630,7 +574,7 @@ pub(crate) fn sidebars(site: &Site) -> Result<(bool, bool), String> {
         layout,
         "right-sidebar" | "both-sidebars" | "both-right" | "both-left"
     );
-    Ok((left, right))
+    (left, right)
 }
 
 /// `sidebar.php` or `sidebar-left.php`.
@@ -641,7 +585,7 @@ pub(crate) fn sidebar_file(site: &Site, side: &str) -> Made {
     };
     let mut out = s(&format!(
         "<div {}>\n\t<div class=\"inside-{context}\">\n\t\t",
-        site.attr(context, &[], None)?
+        site.attr(context, &[])
     ));
     if site.location == format!("nav-{context}") {
         out.extend(s("<div class=\"gen-sidebar-nav\">"));
@@ -660,10 +604,10 @@ pub(crate) fn footer(site: &Site) -> Made {
     let mut out = footer_widgets(site)?;
     out.extend(s(&format!(
         "\t\t<footer {}>\n\t\t\t<div {}>\n\t\t\t\t",
-        site.attr("site-info", &[], None)?,
-        site.attr("inside-site-info", &[], None)?
+        site.attr("site-info", &[]),
+        site.attr("inside-site-info", &[])
     )));
-    if active("footer-bar")? {
+    if site.active("footer-bar") {
         out.extend(s("\t\t<div class=\"footer-bar\">\n\t\t\t"));
         out.extend(sidebar("footer-bar")?);
         out.extend(s("\t\t</div>\n\t\t"));
@@ -677,17 +621,19 @@ pub(crate) fn footer(site: &Site) -> Made {
     Ok(out)
 }
 
-/// `date( 'Y' )` in UTC, as WordPress sets PHP's zone.
-fn year() -> Result<i64, String> {
-    let days = clock::time().map_err(why)?.div_euclid(86_400);
-    let z = days + 719_468;
+/// `date( 'Y' )` of a time in UTC, as WordPress sets PHP's zone.
+pub(crate) fn year(time: i64) -> String {
+    let z = time.div_euclid(86_400) + 719_468;
     let era = z.div_euclid(146_097);
     let doe = z - era * 146_097;
     let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
     let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
     let mp = (5 * doy + 2) / 153;
-    let year = yoe + era * 400;
-    Ok(if mp >= 10 { year + 1 } else { year })
+    let year = yoe + era * 400 + i64::from(mp >= 10);
+    match year < 0 {
+        true => format!("-{:04}", -year),
+        false => format!("{year:04}"),
+    }
 }
 
 /// `generate_add_footer_info()`.
@@ -699,7 +645,7 @@ fn credits(site: &Site) -> Result<String, String> {
     };
     let copyright = format!(
         "<span class=\"copyright\">&copy; {} {}</span> &bull; {} <a href=\"{}\"{itemprop}>{}</a>",
-        year()?,
+        year(clock::time().map_err(why)?),
         bloginfo("name")?,
         tr_x("Built with", "GeneratePress"),
         esc_url("https://generatepress.com")?,
@@ -711,7 +657,7 @@ fn credits(site: &Site) -> Result<String, String> {
 /// `generate_construct_footer_widgets()`.
 fn footer_widgets(site: &Site) -> Made {
     let mut widgets = site.o.option("footer_widget_setting");
-    if is("is_singular", &[])? {
+    if site.tag("is_singular") {
         let meta = crate::site::post_meta("_generate-footer-widget-meta")?;
         if Php::Str(meta.clone()).truthy() || meta == "0" {
             widgets = Php::Str(meta);
@@ -728,19 +674,37 @@ fn footer_widgets(site: &Site) -> Made {
     }
     let mut any = false;
     for n in 1..=5 {
-        any = any || active(&format!("footer-{n}"))?;
+        any = any || site.active(&format!("footer-{n}"));
     }
     if !any {
         return Ok(Vec::new());
     }
     let mut out = s(&format!(
         "\t\t\t<div id=\"footer-widgets\" class=\"site footer-widgets\">\n\t\t\t\t<div {}>\n\t\t\t\t\t<div class=\"inside-footer-widgets\">\n\t\t\t\t\t\t",
-        site.attr("footer-widgets-container", &[], None)?
+        site.attr("footer-widgets-container", &[])
     ));
     let count = widgets.floatval();
+    let width = match widgets.intval() {
+        1 => "100",
+        2 => "50",
+        3 => "33",
+        4 => "25",
+        5 => "20",
+        _ => "",
+    };
     for n in 1..=5 {
         if count >= f64::from(n) {
-            out.extend(s(&format!("\t<div class=\"footer-widget-{n}\">\n\t\t")));
+            let mut classes = format!("footer-widget-{n}");
+            if !site.flex {
+                let width = filter_text(&format!("generate_footer_widget_{n}_width"), width);
+                let tablet = filter_text(&format!("generate_footer_widget_{n}_tablet_width"), "50");
+                classes = format!(
+                    "{classes} grid-parent grid-{} tablet-grid-{} mobile-grid-100",
+                    Php::Str(width).absint().to_php_string(),
+                    Php::Str(tablet).absint().to_php_string()
+                );
+            }
+            out.extend(s(&format!("\t<div class=\"{classes}\">\n\t\t")));
             out.extend(sidebar(&format!("footer-{n}"))?);
             out.extend(s("\t</div>\n\t"));
         }
@@ -751,7 +715,7 @@ fn footer_widgets(site: &Site) -> Made {
 }
 
 /// `generate_after_footer`: `generate_back_to_top()`.
-pub(crate) fn after_footer(site: &Site) -> Made {
+pub(crate) fn after_footer(site: &Site) -> Vec<u8> {
     let mut out = Vec::new();
     if site.is("back_to_top", "enable") {
         let speed = Php::from_value(&filter(
@@ -776,7 +740,7 @@ pub(crate) fn after_footer(site: &Site) -> Made {
         out.extend(s(&filter_text("generate_back_to_top_output", &link)));
     }
     fire("generate_after_footer", &[]);
-    Ok(out)
+    out
 }
 
 /// The attributes of a featured image: `itemprop` under microdata.
@@ -789,7 +753,7 @@ fn image_attrs(site: &Site) -> Value {
 
 /// `generate_featured_page_header_area( $class )`.
 fn featured_header(site: &Site, class: &str) -> Made {
-    if !is("is_singular", &[])? || !is("has_post_thumbnail", &[])? {
+    if !site.tag("is_singular") || !is("has_post_thumbnail", &[])? {
         return Ok(Vec::new());
     }
     let mut out = s(&format!(
@@ -808,7 +772,7 @@ fn featured_header(site: &Site, class: &str) -> Made {
 /// `generate_before_content`.
 pub(crate) fn before_content(site: &Site) -> Made {
     let mut out = Vec::new();
-    if is("is_single", &[])? {
+    if site.tag("is_single") {
         out.extend(featured_header(site, "page-header-image-single")?);
     }
     fire("generate_before_content", &[]);
@@ -818,7 +782,7 @@ pub(crate) fn before_content(site: &Site) -> Made {
 /// `generate_after_entry_header`: `generate_post_image()`.
 pub(crate) fn after_entry_header(site: &Site) -> Made {
     let mut out = Vec::new();
-    if is("has_post_thumbnail", &[])? && !is("is_singular", &[])? && !is("is_404", &[])? {
+    if is("has_post_thumbnail", &[])? && !site.tag("is_singular") && !site.tag("is_404") {
         let size = filter_text("generate_page_header_default_size", "full");
         // the_post_thumbnail() prints what get_the_post_thumbnail() answers,
         // which the host serves without attributes.
@@ -848,7 +812,7 @@ pub(crate) fn title_parameters(site: &Site) -> Result<(String, String), String> 
     } else {
         ""
     };
-    if is("is_singular", &[])? {
+    if site.tag("is_singular") {
         return Ok((
             format!("<h1 class=\"entry-title\"{headline}>"),
             "</h1>".into(),
@@ -864,9 +828,9 @@ pub(crate) fn title_parameters(site: &Site) -> Result<(String, String), String> 
 }
 
 /// `generate_show_title()`.
-pub(crate) fn show_title() -> Result<bool, String> {
+pub(crate) fn show_title(site: &Site) -> Result<bool, String> {
     let mut show = true;
-    if is("is_singular", &[])?
+    if site.tag("is_singular")
         && Php::Str(crate::site::post_meta("_generate-disable-headline")?).truthy()
     {
         show = false;
@@ -881,7 +845,7 @@ pub(crate) fn show_title() -> Result<bool, String> {
 /// `generate_show_entry_header()`: the theme's own actions are the post
 /// meta's on `generate_after_entry_title`.
 pub(crate) fn show_entry_header(site: &Site, page: bool) -> Result<bool, String> {
-    let shown = show_title()? || (!page && header_meta_on(site)?);
+    let shown = show_title(site)? || (!page && header_meta_on(site));
     Ok(php_bool(&filter(
         "generate_show_entry_header",
         Value::Bool(shown),
@@ -890,7 +854,7 @@ pub(crate) fn show_entry_header(site: &Site, page: bool) -> Result<bool, String>
 }
 
 /// A post meta item's filter of `generate_disable_post_meta_items()`.
-fn item_shown(item: &str, singular: bool) -> Result<bool, String> {
+fn item_shown(item: &str, singular: bool) -> bool {
     let hook = match item {
         "date" => "generate_post_date",
         "author" => "generate_post_author",
@@ -900,53 +864,52 @@ fn item_shown(item: &str, singular: bool) -> Result<bool, String> {
         _ => "generate_show_post_navigation",
     };
     let default = !(item == "comments-link" && singular);
-    Ok(php_bool(&filter(hook, Value::Bool(default), &[])))
+    php_bool(&filter(hook, Value::Bool(default), &[]))
 }
 
 /// The items of a meta list, filtered by name and then each by its own
 /// filter.
-fn meta_items(hook: &str, items: &[&str], singular: bool) -> Result<Vec<String>, String> {
+fn meta_items(hook: &str, items: &[&str], singular: bool) -> Vec<String> {
     let own: Vec<String> = items.iter().map(|item| (*item).into()).collect();
-    let mut listed = crate::site::strings(&filter(hook, crate::site::json_list(&own), &[]));
+    let mut listed = strings(&filter(hook, json_list(&own), &[]));
     if hook == "generate_footer_entry_meta_items" && !singular {
         listed.retain(|item| item != "post-navigation");
     }
     let mut kept = Vec::new();
     for item in listed {
-        if item_shown(&item, singular)? {
+        if item_shown(&item, singular) {
             kept.push(item);
         }
     }
-    Ok(kept)
+    kept
 }
 
-fn header_items() -> Result<Vec<String>, String> {
+fn header_items(site: &Site) -> Vec<String> {
     meta_items(
         "generate_header_entry_meta_items",
         &["date", "author"],
-        is("is_singular", &[])?,
+        site.tag("is_singular"),
     )
 }
 
-fn footer_items() -> Result<Vec<String>, String> {
-    let singular = is("is_singular", &[])?;
+fn footer_items(site: &Site) -> Vec<String> {
     meta_items(
         "generate_footer_entry_meta_items",
         &["categories", "tags", "comments-link", "post-navigation"],
-        singular,
+        site.tag("is_singular"),
     )
 }
 
-fn header_meta_on(_site: &Site) -> Result<bool, String> {
-    Ok(meta_post_type()? && !header_items()?.is_empty())
+fn header_meta_on(site: &Site) -> bool {
+    meta_on(site, "generate_entry_meta_post_types") && !header_items(site).is_empty()
 }
 
 /// `generate_after_entry_title`: `generate_post_meta()`.
 pub(crate) fn after_entry_title(site: &Site) -> Made {
     let mut out = Vec::new();
-    if header_meta_on(site)? {
+    if header_meta_on(site) {
         out.extend(s("\t\t<div class=\"entry-meta\">\n\t\t\t"));
-        for item in header_items()? {
+        for item in header_items(site) {
             out.extend(meta_item(site, &item)?);
         }
         out.extend(s("\t\t</div>\n\t\t"));
@@ -958,11 +921,11 @@ pub(crate) fn after_entry_title(site: &Site) -> Made {
 /// `generate_after_entry_content`: `generate_footer_meta()`.
 pub(crate) fn after_entry_content(site: &Site) -> Made {
     let mut out = Vec::new();
-    let items = footer_items()?;
-    if meta_post_type()? && !items.is_empty() {
+    let items = footer_items(site);
+    if meta_on(site, "generate_footer_meta_post_types") && !items.is_empty() {
         out.extend(s(&format!(
             "\t\t<footer {}>\n\t\t\t",
-            site.attr("footer-entry-meta", &[], None)?
+            site.attr("footer-entry-meta", &[])
         )));
         for item in items {
             out.extend(meta_item(site, &item)?);
@@ -998,7 +961,7 @@ fn current_post() -> Result<Option<Post>, String> {
 }
 
 /// Seconds since the epoch of a `Y-m-d H:i:s` date.
-fn seconds(date: &str) -> i64 {
+pub(crate) fn seconds(date: &str) -> i64 {
     let number = |from: usize, to: usize| {
         date.get(from..to)
             .and_then(|n| n.parse::<i64>().ok())
@@ -1052,17 +1015,19 @@ fn meta_item(site: &Site, item: &str) -> Made {
                 .map_err(why)?
                 .map(|f| php_string(&f))
                 .unwrap_or_default();
-            let modified_c = served(dates::get_date_from_gmt(&modified, "c"), String::new())?;
-            let modified_date = served(
-                dates::get_date_from_gmt(&modified, &date_format),
-                String::new(),
-            )?;
+            let mut modified_dates = [String::new(), String::new()];
+            for (slot, format) in modified_dates.iter_mut().zip(["c", &date_format]) {
+                *slot = served(dates::get_date_from_gmt(&modified, format), String::new())?;
+            }
+            let [modified_c, modified_date] = modified_dates;
+            let mut dates = [String::new(), String::new()];
+            for (slot, args) in dates.iter_mut().zip([alloc::vec![text("c")], Vec::new()]) {
+                *slot = php_string(&crate::scalar("get_the_date", &args)?);
+            }
+            let [shown_c, shown] = dates;
             let time = time
-                .replace(
-                    "%1$s",
-                    &esc_attr(&php_string(&get("get_the_date", &[text("c")])?)),
-                )
-                .replace("%2$s", &esc_html(&php_string(&get("get_the_date", &[])?)))
+                .replace("%1$s", &esc_attr(&shown_c))
+                .replace("%2$s", &esc_html(&shown))
                 .replace("%3$s", &esc_attr(&modified_c))
                 .replace("%4$s", &esc_html(&modified_date))
                 .replace(
@@ -1109,11 +1074,12 @@ fn meta_item(site: &Site, item: &str) -> Made {
         }
         "author" => {
             let author = php_string(&get("get_the_author", &[])?);
-            let id = get("get_the_author_meta", &[text("ID")])?;
-            let url = php_string(&get("get_author_posts_url", &[id])?);
+            let id = Php::from_value(&crate::scalar("get_the_author_meta", &[text("ID")])?);
+            let id = u64::try_from(id.intval()).unwrap_or(0);
+            let url = served(reads::get_author_posts_url(id), String::new())?;
             let title = esc_attr(&tr("View all posts by %s").replacen("%s", &author, 1));
             let linked = php_bool(&filter("generate_post_author_link", Value::Bool(true), &[]));
-            let person = site.microdata("post-author")?.unwrap_or_default();
+            let person = site.microdata("post-author").unwrap_or_default();
             let url_prop = if micro { " itemprop=\"url\"" } else { "" };
             let name_prop = if micro { " itemprop=\"name\"" } else { "" };
             let vcard = if site.hatom() { " vcard" } else { "" };
@@ -1168,23 +1134,25 @@ fn meta_item(site: &Site, item: &str) -> Made {
             }
         }
         "comments-link" => {
-            let count = Php::from_value(&get("get_comments_number", &[])?).intval();
-            if !password_required()? && (is("comments_open", &[])? || count != 0) {
-                out = format!(
-                    "<span class=\"comments-link\">{}{}</span> ",
-                    prefix(site, item),
-                    comments_popup_link(count)?
-                );
+            // In PHP's order: the password, then whether comments are open.
+            if !password_required()? {
+                let open = is("comments_open", &[])?;
+                let count = Php::from_value(&get("get_comments_number", &[])?).intval();
+                if open || count != 0 {
+                    out = format!(
+                        "<span class=\"comments-link\">{}{}</span> ",
+                        prefix(site, item),
+                        comments_popup_link(count)?
+                    );
+                }
             }
         }
         _ => {}
     }
-    let mut out = s(&out);
-    if item == "post-navigation" && is("is_single", &[])? {
-        out.extend(content_nav(site, "nav-below")?);
-    }
+    // A single post's `post-navigation` item prints nothing: the host does
+    // not serve its adjacent posts.
     fire("generate_post_meta_items", &[text(item)]);
-    Ok(out)
+    Ok(s(&out))
 }
 
 /// `post_password_required()` for a visitor: whether the post has a
@@ -1228,17 +1196,17 @@ fn comments_popup_link(count: i64) -> Result<String, String> {
 /// `generate_content_nav( $nav_id )`; the adjacent posts of a single post
 /// are not served, so a single post's navigation prints nothing.
 pub(crate) fn content_nav(site: &Site, id: &str) -> Made {
-    if is("is_single", &[])? {
+    if site.tag("is_single") {
         return Ok(Vec::new());
     }
-    let listing = is("is_home", &[])? || is("is_archive", &[])? || is("is_search", &[])?;
+    let listing = site.tag("is_home") || site.tag("is_archive") || site.tag("is_search");
     let pages = Php::from_value(&get("max_num_pages", &[])?).intval();
     if pages < 2 && listing {
         return Ok(Vec::new());
     }
     let mut out = s(&format!(
         "\t\t<nav {}>\n\t\t\t",
-        site.attr("post-navigation", &[("id", &esc_attr(id))], None)?
+        site.attr("post-navigation", &[("id", &esc_attr(id))])
     ));
     if listing {
         let older = bytes("next_posts_link", &[text(&tr("Older posts"))])?;
@@ -1294,7 +1262,7 @@ pub(crate) fn content_nav(site: &Site, id: &str) -> Made {
 pub(crate) fn archive_title(site: &Site) -> Made {
     let mut out = s(&format!(
         "\t\t<header {}>\n\t\t\t",
-        site.attr("page-header", &[], None)?
+        site.attr("page-header", &[])
     ));
     fire("generate_before_archive_title", &[]);
     out.extend(s("\n\t\t\t<h1 class=\"page-title\">\n\t\t\t\t"));
@@ -1305,7 +1273,7 @@ pub(crate) fn archive_title(site: &Site) -> Made {
     out.extend(s("\t\t\t</h1>\n\n\t\t\t"));
     let description = bytes("the_archive_description", &[])?;
     if !description.is_empty() {
-        let class = if is("is_author", &[])? {
+        let class = if site.tag("is_author") {
             "author-info"
         } else {
             "taxonomy-description"
@@ -1330,7 +1298,7 @@ pub(crate) fn before_loop(site: &Site, template: &str) -> Made {
             tr("Search Results for: %s").replacen("%s", &format!("<span>{query}</span>"), 1);
         let html = format!(
             "<header {}><h1 class=\"page-title\">{title}</h1></header>",
-            site.attr("page-header", &[], None)?
+            site.attr("page-header", &[])
         );
         out.extend(s(&filter_text("generate_search_title_output", &html)));
     }
@@ -1342,9 +1310,9 @@ pub(crate) fn before_loop(site: &Site, template: &str) -> Made {
 pub(crate) fn after_loop(site: &Site, template: &str) -> Made {
     let mut out = Vec::new();
     let own: Vec<String> = ["index", "archive", "search"].map(String::from).to_vec();
-    let templates = crate::site::strings(&filter(
+    let templates = strings(&filter(
         "generate_post_navigation_templates",
-        crate::site::json_list(&own),
+        json_list(&own),
         &[],
     ));
     if templates.iter().any(|name| name == template)

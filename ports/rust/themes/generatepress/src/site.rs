@@ -9,7 +9,7 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
-use hyscribe_sdk::{ObjectKind, Value, context, json, meta, options};
+use hyscribe_sdk::{ObjectKind, Value, context, json, meta};
 
 use crate::dynamic_css::{Filters, Page};
 use crate::json::Json;
@@ -88,12 +88,6 @@ pub(crate) fn strings(value: &Value) -> Vec<String> {
         .collect()
 }
 
-/// An option as stored, null where it is not.
-fn stored(name: &str) -> Result<Php, String> {
-    let value = options::get(name).map_err(why)?;
-    Ok(value.as_ref().map_or(Php::Null, Php::from_value))
-}
-
 /// `get_post_meta( get_the_ID(), $key, true )` as a string.
 pub(crate) fn post_meta(key: &str) -> Result<String, String> {
     let Some(id) = served(context::get_the_id(), None)? else {
@@ -102,6 +96,38 @@ pub(crate) fn post_meta(key: &str) -> Result<String, String> {
     let values = meta::get(ObjectKind::Post, id, key).map_err(why)?;
     Ok(values.first().map(php_string).unwrap_or_default())
 }
+
+/// The main query's conditional tags the theme reads.
+const TAGS: [&str; 14] = [
+    "is_single",
+    "is_singular",
+    "is_page",
+    "is_front_page",
+    "is_home",
+    "is_archive",
+    "is_search",
+    "is_category",
+    "is_tag",
+    "is_author",
+    "is_attachment",
+    "is_404",
+    "is_tax",
+    "is_rtl",
+];
+
+/// The theme's widget areas.
+pub(crate) const AREAS: [&str; 10] = [
+    "sidebar-1",
+    "sidebar-2",
+    "header",
+    "footer-1",
+    "footer-2",
+    "footer-3",
+    "footer-4",
+    "footer-5",
+    "footer-bar",
+    "top-bar",
+];
 
 /// The settings of the page being rendered and what follows from them.
 pub(crate) struct Site {
@@ -113,36 +139,87 @@ pub(crate) struct Site {
     pub location: String,
     /// `generate_get_layout()`.
     pub layout: String,
+    /// The answers of `TAGS`, which hold for the whole page, then whether
+    /// each of `AREAS` has widgets.
+    held: Vec<bool>,
+    /// `get_post_type()` before the loop: the main query's first post's.
+    pub first_type: String,
 }
 
 impl Site {
-    /// Reads the settings and the page's layout.
+    /// Reads the settings, the page's conditional tags and its layout.
     pub fn load() -> Result<Site, String> {
-        let o = Settings {
-            rtl: is("is_rtl", &[])?,
-            ..Site::settings()?
+        let tags = TAGS.iter().map(|tag| (*tag, Vec::new()));
+        let areas = AREAS.iter().map(|area| ("is_active_sidebar", alloc::vec![text(area)]));
+        let mut held = Vec::new();
+        for (name, args) in tags.chain(areas) {
+            held.push(is(name, &args)?);
+        }
+        let mut site = Site {
+            o: Site::settings()?,
+            flex: false,
+            location: String::new(),
+            layout: String::new(),
+            held,
+            first_type: php_string(&crate::get("get_post_type", &[])?),
         };
-        let flex = o.flexbox();
-        let location = filter_text(
+        site.o.rtl = site.tag("is_rtl");
+        site.flex = site.o.flexbox();
+        site.location = filter_text(
             "generate_navigation_location",
-            &o.text("nav_position_setting"),
+            &site.o.text("nav_position_setting"),
         );
-        let layout = layout(&o)?;
-        Ok(Site {
-            o,
-            flex,
-            location,
-            layout,
-        })
+        site.layout = site.layout()?;
+        Ok(site)
+    }
+
+    /// The main query's conditional tag `name`, one of `TAGS`.
+    pub fn tag(&self, name: &str) -> bool {
+        TAGS.iter()
+            .zip(&self.held)
+            .any(|(tag, held)| *tag == name && *held)
+    }
+
+    /// `is_active_sidebar( $index )` of one of `AREAS`.
+    pub fn active(&self, index: &str) -> bool {
+        let areas = self.held.iter().skip(TAGS.len());
+        AREAS
+            .iter()
+            .zip(areas)
+            .any(|(area, held)| *area == index && *held)
+    }
+
+    /// `generate_get_layout()`.
+    fn layout(&self) -> Result<String, String> {
+        let o = &self.o;
+        let mut layout = o.text("layout_setting");
+        if self.tag("is_single") {
+            layout = o.text("single_layout_setting");
+        }
+        if self.tag("is_singular") {
+            let meta = post_meta("_generate-sidebar-layout-meta")?;
+            if t(&meta).truthy() {
+                layout = meta;
+            }
+        }
+        if ["is_home", "is_archive", "is_search", "is_tax"]
+            .iter()
+            .any(|tag| self.tag(tag))
+        {
+            layout = o.text("blog_layout_setting");
+        }
+        Ok(filter_text("generate_sidebar_layout", &layout))
     }
 
     /// The stored settings alone, for callbacks that run before a page
     /// renders.
     pub fn settings() -> Result<Settings, String> {
         let names = ["Contrast", "Contrast %s", "Base", "Base %s", "Accent"].map(tr);
+        let [stored, spacing] = crate::options(["generate_settings", "generate_spacing_settings"])?
+            .map(|value| value.as_ref().map_or(Php::Null, Php::from_value));
         Ok(Settings {
-            stored: stored("generate_settings")?,
-            spacing: stored("generate_spacing_settings")?,
+            stored,
+            spacing,
             rtl: false,
             color_names: Some(names),
             font_categories: Vec::new(),
@@ -216,26 +293,25 @@ impl Site {
     }
 
     /// `generate_get_microdata( $context )`.
-    pub fn microdata(&self, context: &str) -> Result<Option<String>, String> {
+    pub fn microdata(&self, context: &str) -> Option<String> {
         if !self.microdata_on() {
-            return Ok(None);
+            return None;
         }
         let typed = |kind: &str| format!("itemtype=\"https://schema.org/{kind}\" itemscope");
         let data = match context {
             "body" => {
                 let mut kind = "WebPage";
-                for tag in [
+                let blog = [
                     "is_home",
                     "is_archive",
                     "is_attachment",
                     "is_tax",
                     "is_single",
-                ] {
-                    if is(tag, &[])? {
-                        kind = "Blog";
-                    }
+                ];
+                if blog.iter().any(|tag| self.tag(tag)) {
+                    kind = "Blog";
                 }
-                if is("is_search", &[])? {
+                if self.tag("is_search") {
                     kind = "SearchResultsPage";
                 }
                 typed(&crate::esc_html(&filter_text(
@@ -249,32 +325,27 @@ impl Site {
                 "generate_article_itemtype",
                 "CreativeWork",
             ))),
-            "post-author" | "comment-author" => format!("itemprop=\"author\" {}", typed("Person")),
-            "comment-body" => typed("Comment"),
-            "sidebar" => typed("WPSideBar"),
+            "post-author" => format!("itemprop=\"author\" {}", typed("Person")),
             "footer" => typed("WPFooter"),
-            _ => return Ok(None),
+            _ => return None,
         };
-        Ok(Some(filter_text(
-            &format!("generate_{context}_microdata"),
-            &data,
-        )))
+        Some(filter_text(&format!("generate_{context}_microdata"), &data))
     }
 
     /// `generate_do_microdata( $context )`.
-    pub fn do_microdata(&self, context: &str) -> Result<String, String> {
-        Ok(self.microdata(context)?.unwrap_or_default())
+    pub fn do_microdata(&self, context: &str) -> String {
+        self.microdata(context).unwrap_or_default()
     }
 
     /// `generate_get_element_classes( $context )`.
-    pub fn classes(&self, context: &str) -> Result<Vec<String>, String> {
-        let own = self.own_classes(context)?;
+    pub fn classes(&self, context: &str) -> Vec<String> {
+        let own = self.own_classes(context);
         let hook = format!("generate_{context}_class");
-        Ok(strings(&filter(&hook, json_list(&own), &[text("")])))
+        strings(&filter(&hook, json_list(&own), &[text("")]))
     }
 
     /// GeneratePress's own callbacks on `generate_{$context}_class`.
-    fn own_classes(&self, context: &str) -> Result<Vec<String>, String> {
+    fn own_classes(&self, context: &str) -> Vec<String> {
         let o = &self.o;
         let mut classes: Vec<String> = Vec::new();
         let mut push = |class: &str| classes.push(class.into());
@@ -299,8 +370,12 @@ impl Site {
                 } else {
                     "is-left-sidebar"
                 });
+                self.grid(context).iter().for_each(|class| push(class));
             }
-            "content" => push("content-area"),
+            "content" => {
+                push("content-area");
+                self.grid(context).iter().for_each(|class| push(class));
+            }
             "header" => {
                 push("site-header");
                 if contained("header_layout_setting", "contained-header") {
@@ -334,7 +409,7 @@ impl Site {
                     push("grid-container");
                     self.grid_parent(&mut push);
                 }
-                if is("is_active_sidebar", &[text("footer-bar")])? {
+                if self.active("footer-bar") {
                     push("footer-bar-active");
                     push(&format!(
                         "footer-bar-align-{}",
@@ -352,15 +427,103 @@ impl Site {
                 }
                 self.grid_parent(&mut push);
             }
-            "comment-author" => {
-                push("comment-author");
-                if self.hatom() {
-                    push("vcard");
-                }
-            }
             _ => {}
         }
-        Ok(classes)
+        classes
+    }
+
+    /// The floats structure's grid classes of the content and the
+    /// sidebars, from `generate_content_classes()` and the sidebars' own.
+    fn grid(&self, context: &str) -> Vec<String> {
+        if self.flex {
+            return Vec::new();
+        }
+        let width =
+            |hook: &str, default: Php| Php::from_value(&filter(hook, to_value(&default), &[]));
+        let right = width("generate_right_sidebar_width", t("25"));
+        let left = width("generate_left_sidebar_width", t("25"));
+        let right_tablet = width("generate_right_sidebar_tablet_width", right.clone());
+        let left_tablet = width("generate_left_sidebar_tablet_width", left.clone());
+        let total = left.plus(&right);
+        let total_tablet = left_tablet.plus(&right_tablet);
+        let rest = |used: &Php| Php::Int(100).minus(used);
+        let class = |prefix: &str, value: &Php| format!("{prefix}{}", value.to_php_string());
+        let layout = self.layout.as_str();
+        match context {
+            "right_sidebar" => {
+                let mut classes = alloc::vec![
+                    class("grid-", &right),
+                    class("tablet-grid-", &right_tablet),
+                    "grid-parent".into(),
+                ];
+                if layout == "both-left" {
+                    classes.push(class("pull-", &rest(&total)));
+                    classes.push(class("tablet-pull-", &rest(&total_tablet)));
+                }
+                classes
+            }
+            "left_sidebar" => {
+                let mut classes = alloc::vec![
+                    class("grid-", &left),
+                    class("tablet-grid-", &left_tablet),
+                    "mobile-grid-100".into(),
+                    "grid-parent".into(),
+                ];
+                match layout {
+                    "left-sidebar" => {
+                        classes.push(class("pull-", &rest(&left)));
+                        classes.push(class("tablet-pull-", &rest(&left_tablet)));
+                    }
+                    "both-sidebars" | "both-left" => {
+                        classes.push(class("pull-", &rest(&total)));
+                        classes.push(class("tablet-pull-", &rest(&total_tablet)));
+                    }
+                    _ => {}
+                }
+                classes
+            }
+            _ => {
+                let mut classes: Vec<String> =
+                    alloc::vec!["grid-parent".into(), "mobile-grid-100".into()];
+                let more = match layout {
+                    "right-sidebar" => [
+                        class("grid-", &rest(&right)),
+                        class("tablet-grid-", &rest(&right_tablet)),
+                    ]
+                    .to_vec(),
+                    "left-sidebar" => [
+                        class("push-", &left),
+                        class("grid-", &rest(&left)),
+                        class("tablet-push-", &left_tablet),
+                        class("tablet-grid-", &rest(&left_tablet)),
+                    ]
+                    .to_vec(),
+                    "no-sidebar" => ["grid-100".into(), "tablet-grid-100".into()].to_vec(),
+                    "both-sidebars" => [
+                        class("push-", &left),
+                        class("grid-", &rest(&total)),
+                        class("tablet-push-", &left_tablet),
+                        class("tablet-grid-", &rest(&total_tablet)),
+                    ]
+                    .to_vec(),
+                    "both-right" => [
+                        class("grid-", &rest(&total)),
+                        class("tablet-grid-", &rest(&total_tablet)),
+                    ]
+                    .to_vec(),
+                    "both-left" => [
+                        class("push-", &total),
+                        class("grid-", &rest(&total)),
+                        class("tablet-push-", &total_tablet),
+                        class("tablet-grid-", &rest(&total_tablet)),
+                    ]
+                    .to_vec(),
+                    _ => Vec::new(),
+                };
+                classes.extend(more);
+                classes
+            }
+        }
     }
 
     fn grid_parent(&self, push: &mut impl FnMut(&str)) {
@@ -422,19 +585,18 @@ impl Site {
     }
 
     /// `generate_do_element_classes( $context )`.
-    pub fn element_classes(&self, context: &str) -> Result<String, String> {
-        let classes = self.classes(context)?;
-        let after = self.after_class(context)?;
-        Ok(format!("class=\"{}\"{after}", classes.join(" ")))
+    pub fn element_classes(&self, context: &str) -> String {
+        let classes = self.classes(context);
+        let after = self.after_class(context);
+        format!("class=\"{}\"{after}", classes.join(" "))
     }
 
     /// `generate_after_element_class_attribute`, a space before it if any.
-    fn after_class(&self, context: &str) -> Result<String, String> {
+    fn after_class(&self, context: &str) -> String {
         let own = match context {
             "footer" => None,
-            "left_sidebar" | "right_sidebar" => self.microdata("sidebar")?,
-            "site-info" => self.microdata("footer")?,
-            context => self.microdata(context)?,
+            "site-info" => self.microdata("footer"),
+            context => self.microdata(context),
         };
         let own = Value::Text(own.unwrap_or_default());
         let after = php_string(&filter(
@@ -442,29 +604,21 @@ impl Site {
             own,
             &[text(context)],
         ));
-        Ok(match after.is_empty() {
+        match after.is_empty() {
             true => after,
             false => format!(" {after}"),
-        })
+        }
     }
 
     /// `generate_get_attr( $context, $attributes, $settings )`.
-    pub fn attr(
-        &self,
-        context: &str,
-        given: &[(&str, &str)],
-        comment: Option<&str>,
-    ) -> Result<String, String> {
+    pub fn attr(&self, context: &str, given: &[(&str, &str)]) -> String {
         let mut attributes: Vec<(String, String)> = given
             .iter()
             .map(|(name, value)| ((*name).into(), (*value).into()))
             .collect();
-        if !attributes.iter().any(|(name, _)| name == "class") {
-            attributes.push(("class".into(), String::new()));
-        }
-        let joined = self.classes(context)?.join(" ");
-        self.add(&mut attributes, "class", &joined, true);
-        self.parse_attributes(context, &mut attributes, comment)?;
+        let mut class = self.classes(context).join(" ");
+        self.parse_attributes(context, &mut attributes, &mut class);
+        attributes.insert(given.len(), ("class".into(), class));
         let mut output = String::new();
         for (name, value) in &attributes {
             let value = if name == "class" {
@@ -481,32 +635,27 @@ impl Site {
                 esc_attr(value)
             ));
         }
-        output.push_str(&self.after_class(context)?);
+        output.push_str(&self.after_class(context));
         let object: Vec<String> = attributes
             .iter()
             .map(|(name, value)| format!("{}:{}", json::string(name), json::string(value)))
             .collect();
-        let settings = match comment {
-            Some(id) => format!("{{\"comment-id\":{}}}", json::string(id)),
-            None => "[]".into(),
-        };
         let args = [
             Value::Json(format!("{{{}}}", object.join(","))),
             text(context),
-            Value::Json(settings),
+            Value::Json("[]".into()),
         ];
         let output = php_string(&filter(
             "generate_get_attr_output",
             Value::Text(output),
             &args,
         ));
-        Ok(output.trim().into())
+        output.trim().into()
     }
 
-    /// Appends to an attribute, or sets it.
-    fn add(&self, attributes: &mut Vec<(String, String)>, name: &str, value: &str, append: bool) {
+    /// Sets an attribute.
+    fn set(attributes: &mut Vec<(String, String)>, name: &str, value: &str) {
         match attributes.iter_mut().find(|(key, _)| key == name) {
-            Some((_, held)) if append => held.push_str(value),
             Some((_, held)) => *held = value.into(),
             None => attributes.push((name.into(), value.into())),
         }
@@ -517,13 +666,13 @@ impl Site {
         &self,
         context: &str,
         attributes: &mut Vec<(String, String)>,
-        comment: Option<&str>,
-    ) -> Result<(), String> {
-        let mut set = |name: &str, value: &str| self.add(attributes, name, value, false);
+        class: &mut String,
+    ) {
+        let mut set = |name: &str, value: &str| Self::set(attributes, name, value);
         let mut classes: Vec<String> = Vec::new();
         let mut label: Option<String> = None;
         match context {
-            "top-bar" => classes = self.classes("top_bar")?,
+            "top-bar" => classes = self.classes("top_bar"),
             "inside-top-bar" => {
                 classes.push("inside-top-bar".into());
                 if self.is("top_bar_inner_width", "contained") {
@@ -537,7 +686,7 @@ impl Site {
                 set("id", "masthead");
                 label = Some(esc_attr(&tr("Site")));
             }
-            "inside-header" => classes = self.classes("inside_header")?,
+            "inside-header" => classes = self.classes("inside_header"),
             "menu-toggle" => {
                 classes.push("menu-toggle".into());
                 set("aria-controls", "primary-menu");
@@ -547,7 +696,7 @@ impl Site {
                 set("id", "site-navigation");
                 label = Some(esc_attr(&tr("Primary")));
             }
-            "inside-navigation" => classes = self.classes("inside_navigation")?,
+            "inside-navigation" => classes = self.classes("inside_navigation"),
             "mobile-menu-control-wrapper" => {
                 set("id", "mobile-menu-control-wrapper");
                 classes.push("main-navigation mobile-menu-control-wrapper".into());
@@ -571,16 +720,12 @@ impl Site {
                 classes.push("page-header".into());
                 label = Some(esc_attr(&tr("Page")));
             }
-            "post-navigation" => match is("is_single", &[])? {
-                true => {
-                    classes.push("post-navigation".into());
-                    label = Some(esc_attr(&tr("Posts")));
-                }
-                false => {
-                    classes.push("paging-navigation".into());
-                    label = Some(esc_attr(&tr("Archive Page")));
-                }
-            },
+            // A single post's (`post-navigation`, "Posts") is not printed:
+            // the host does not serve the adjacent posts.
+            "post-navigation" => {
+                classes.push("paging-navigation".into());
+                label = Some(esc_attr(&tr("Archive Page")));
+            }
             "page" => set("id", "page"),
             "site-content" => {
                 set("id", "content");
@@ -594,21 +739,10 @@ impl Site {
                 } else {
                     "right_sidebar"
                 };
-                classes = self.classes(side)?;
+                classes = self.classes(side);
                 set("id", context);
             }
-            "footer-widgets-container" => classes = self.classes("inside_footer")?,
-            "comment-body" => {
-                classes.push("comment-body".into());
-                set(
-                    "id",
-                    &format!("div-comment-{}", comment.unwrap_or_default()),
-                );
-            }
-            "comment-meta" => {
-                classes.push("comment-meta".into());
-                label = Some(esc_attr(&tr("Comment meta")));
-            }
+            "footer-widgets-container" => classes = self.classes("inside_footer"),
             "footer-entry-meta" => {
                 classes.push("entry-meta".into());
                 label = Some(esc_attr(&tr("Entry meta")));
@@ -616,42 +750,15 @@ impl Site {
             _ => {}
         }
         if !classes.is_empty() {
-            self.add(
-                attributes,
-                "class",
-                &format!(" {}", classes.join(" ")),
-                true,
-            );
+            class.push_str(&format!(" {}", classes.join(" ")));
         }
         if let Some(label) = label {
-            self.add(attributes, "aria-label", &label, false);
+            Self::set(attributes, "aria-label", &label);
         }
-        Ok(())
     }
 }
 
 /// PHP's truthiness of a value that crossed.
 pub(crate) fn php_bool(value: &Value) -> bool {
     Php::from_value(value).truthy()
-}
-
-/// `generate_get_layout()`.
-fn layout(o: &Settings) -> Result<String, String> {
-    let mut layout = o.text("layout_setting");
-    if is("is_single", &[])? {
-        layout = o.text("single_layout_setting");
-    }
-    if is("is_singular", &[])? {
-        let meta = post_meta("_generate-sidebar-layout-meta")?;
-        if t(&meta).truthy() {
-            layout = meta;
-        }
-    }
-    for tag in ["is_home", "is_archive", "is_search", "is_tax"] {
-        if is(tag, &[])? {
-            layout = o.text("blog_layout_setting");
-            break;
-        }
-    }
-    Ok(filter_text("generate_sidebar_layout", &layout))
 }
