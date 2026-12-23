@@ -1073,9 +1073,9 @@ fn meta_item(site: &Site, item: &str) -> Made {
         }
         "author" => {
             let author = php_string(&get("get_the_author", &[])?);
-            let id = Php::from_value(&crate::scalar("get_the_author_meta", &[text("ID")])?);
-            let id = u64::try_from(id.intval()).unwrap_or(0);
-            let url = served(reads::get_author_posts_url(id), String::new())?;
+            // Through the template tag, which needs no users grant.
+            let id = crate::scalar("get_the_author_meta", &[text("ID")])?;
+            let url = php_string(&crate::scalar("get_author_posts_url", &[id])?);
             let title = esc_attr(&tr("View all posts by %s").replacen("%s", &author, 1));
             let linked = php_bool(&filter("generate_post_author_link", Value::Bool(true), &[]));
             let person = site.microdata("post-author").unwrap_or_default();

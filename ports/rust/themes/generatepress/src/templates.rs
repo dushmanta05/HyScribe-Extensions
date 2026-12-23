@@ -250,7 +250,12 @@ fn post_class() -> Made {
 
 /// `generate_show_excerpt()`.
 fn show_excerpt(site: &Site) -> Result<bool, String> {
-    let content = php_string(&get("get_post_field", &[text("post_content")])?);
+    // The host serves a post's fields to extensions through reads, not
+    // the template tag.
+    let content = match crate::served(hyscribe_sdk::context::get_the_id(), None)? {
+        Some(id) => crate::served(hyscribe_sdk::reads::get_post_field("post_content", id), String::new())?,
+        None => String::new(),
+    };
     let more = content
         .find("<!--more-->")
         .map_or(Php::Bool(false), |at| Php::Int(at as i64));

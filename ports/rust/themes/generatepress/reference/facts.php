@@ -145,12 +145,13 @@ add_action(
 		gp_calls( 'is', array( array( 'has_post_thumbnail' ), array( 'comments_open' ), array( 'pings_open' ), array( 'have_comments' ) ) );
 		gp_fact( 'is', 'post_type_supports', array(), post_type_supports( get_post_type(), 'author' ) );
 		gp_fact( 'is', 'post_type_supports', array( get_post_type(), 'comments' ), post_type_supports( get_post_type(), 'comments' ) );
-		gp_calls( 'get', array( array( 'get_the_ID' ), array( 'get_post_type' ), array( 'get_comments_number' ), array( 'get_the_title' ), array( 'get_permalink' ), array( 'get_the_date', 'c' ), array( 'get_the_date' ), array( 'get_the_author' ), array( 'get_the_author_meta', 'ID' ), array( 'get_the_category_list', ', ' ), array( 'get_the_tag_list', '', ', ' ), array( 'get_post_field', 'post_content' ) ) );
+		gp_calls( 'get', array( array( 'get_the_ID' ), array( 'get_post_type' ), array( 'get_comments_number' ), array( 'get_the_title' ), array( 'get_permalink' ), array( 'get_the_date', 'c' ), array( 'get_the_date' ), array( 'get_the_author' ), array( 'get_the_author_meta', 'ID' ), array( 'get_the_category_list', ', ' ), array( 'get_the_tag_list', '', ', ' ) ) );
 		$id     = get_the_ID();
 		$author = (int) get_the_author_meta( 'ID' );
 		gp_fact( 'get', 'get_author_posts_url', array(), get_author_posts_url( $author ) );
 		gp_fact( 'get', 'get_author_posts_url', array( $author ), get_author_posts_url( $author ) );
 		gp_fact( 'get', 'get_post_field', array( 'post_password', $id ), get_post_field( 'post_password', $id ) );
+		gp_fact( 'get', 'get_post_field', array( 'post_content', $id ), get_post_field( 'post_content', $id ) );
 		gp_urls( array( get_permalink(), get_author_posts_url( $author ), get_permalink() . '#respond', get_permalink() . '#comments', get_comments_link() ) );
 		// The post's row, its meta the theme reads and the dates of its time tags.
 		$post = get_post();
