@@ -324,6 +324,12 @@ pub(super) fn host(page: &Page) -> (Host<GeneratePress>, String) {
         for name in PRINTED {
             state.printed.insert(name.into(), mark(name).into_bytes());
         }
+        // reference/cut.py leaves what these print as a fixed mark, which
+        // must stand where the port prints them.
+        for name in ["wp_head", "wp_footer"] {
+            let cut = format!("<!--gp:{name}-->").into_bytes();
+            state.printed.insert(name.into(), cut);
+        }
         for name in VALUES {
             state.values.insert(name.into(), Value::Text(mark(name)));
         }
@@ -497,13 +503,13 @@ fn facts(page: &Page, kind: &str, name: &str) -> Vec<u8> {
 
 #[test]
 fn the_goldens_hold_every_variant() {
-    assert_eq!(pages().len(), 210);
+    assert_eq!(pages().len(), 211);
 }
 
 #[test]
 fn the_pages_print_as_php_prints_them() {
     let pages = one_post_pages();
-    assert_eq!(pages.len(), 208);
+    assert_eq!(pages.len(), 209);
     let differ: Vec<String> = pages
         .iter()
         .filter_map(|page| {

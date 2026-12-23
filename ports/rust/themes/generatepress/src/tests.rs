@@ -240,6 +240,24 @@ fn a_single_post_listed_prints_no_navigation() {
 }
 
 #[test]
+fn a_css_cache_of_another_version_is_written_again() {
+    let host = fresh();
+    set(&host, |state| {
+        for (name, value) in [
+            ("generate_dynamic_css_output", "kept"),
+            ("generate_dynamic_css_cached_version", "1.0"),
+        ] {
+            state.options.insert(name.into(), Value::Text(value.into()));
+        }
+    });
+    host.action("wp_enqueue_scripts", &[]);
+    let [output, version] = ["generate_dynamic_css_output", "generate_dynamic_css_cached_version"]
+        .map(|name| host.state(|state| state.options.get(name).cloned()));
+    assert_ne!(output, Some(Value::Text("kept".into())));
+    assert_eq!(version, Some(Value::Text(VERSION.into())));
+}
+
+#[test]
 fn a_current_css_cache_is_kept_and_printed_unless_caching_is_off() {
     for off in [false, true] {
         let host = fresh();
