@@ -250,6 +250,43 @@ fn the_comments_link_shows_where_comments_are_open_or_made_and_unlocked() {
 }
 
 #[test]
+fn the_comments_link_follows_its_own_filter() {
+    for (hook, shown) in [
+        ("generate_show_comments", false),
+        ("generate_show_post_navigation", true),
+    ] {
+        let host = fresh();
+        set(&host, |state| {
+            state.conditionals.insert("is_home".into());
+            state
+                .values
+                .insert("get_post_type".into(), Value::Text("post".into()));
+            state
+                .values
+                .insert("get_comments_number".into(), Value::Int(2));
+        });
+        host.add(hook, 1000, |_| Value::Bool(false));
+        let page = page(&host, "index.php");
+        assert_eq!(page.contains("class=\"comments-link\""), shown, "{hook}");
+    }
+}
+
+#[test]
+fn closed_comments_are_said_where_some_were_made() {
+    for (count, said) in [("0", false), ("2", true)] {
+        let host = fresh();
+        set(&host, |state| {
+            state.conditionals.insert("post_type_supports".into());
+            state
+                .values
+                .insert("get_comments_number".into(), Value::Text(count.into()));
+        });
+        let comments = page(&host, "comments.php");
+        assert_eq!(comments.contains("no-comments"), said, "{count}");
+    }
+}
+
+#[test]
 fn a_single_post_listed_prints_no_navigation() {
     // index.php over a single post, as a child theme without single.php
     // would have it.
