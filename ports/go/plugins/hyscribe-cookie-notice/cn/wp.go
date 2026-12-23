@@ -119,7 +119,7 @@ func EscURLRaw(url string) string {
 	var b strings.Builder
 	for i := 0; i < len(url); i++ {
 		c := url[i]
-		if c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c >= 0x80 || strings.IndexByte("-~+_.?#=!&;,/:%@$|*'()[]\\", c) >= 0 {
+		if c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c >= 0x80 || strings.IndexByte("-~+_.?#=!&;,/:%@$|*'()[]", c) >= 0 {
 			b.WriteByte(c)
 		}
 	}

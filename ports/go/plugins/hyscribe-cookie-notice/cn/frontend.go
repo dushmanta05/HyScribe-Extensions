@@ -276,7 +276,7 @@ func Banner(o *Array, r *Request, position string, h Host) string {
 	if !(css.K == String && css.S == "") {
 		custom = " cn-button-custom " + EscAttr(css.String())
 	}
-	if EqS(css, "") {
+	if LooseEmpty(css) {
 		style = ` style="background-color: ` + EscAttr(color("button")) + `"`
 	}
 	button := "cn-button" + custom

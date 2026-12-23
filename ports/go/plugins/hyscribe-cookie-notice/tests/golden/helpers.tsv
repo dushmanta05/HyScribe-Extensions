@@ -1,0 +1,284 @@
+"esc_url_raw"	"http:\/\/example.com\/a b"	"http:\/\/example.com\/a%20b"
+"esc_url_raw"	" https:\/\/example.com\/x?a=1&b=2"	"https:\/\/example.com\/x?a=1&b=2"
+"esc_url_raw"	"javascript:alert(1)"	""
+"esc_url_raw"	"jAvAsCript:"	""
+"esc_url_raw"	"java&#115;cript:x"	""
+"esc_url_raw"	"javascript&#58;x"	"http:\/\/javascript&#58;x"
+"esc_url_raw"	"javascript&#x3A;x"	"http:\/\/javascript&#x3A;x"
+"esc_url_raw"	"javascript&#0000058;x"	"http:\/\/javascript&#0000058;x"
+"esc_url_raw"	"javascript&colon;x"	"http:\/\/javascript&colon;x"
+"esc_url_raw"	"javascript&COLON;x"	"http:\/\/javascript&COLON;x"
+"esc_url_raw"	"jav&#x09;ascript:x"	""
+"esc_url_raw"	"jav\tascript:x"	""
+"esc_url_raw"	"\u0000javascript:x"	""
+"esc_url_raw"	"java%00script:x"	""
+"esc_url_raw"	"feed:http:\/\/example.com\/"	"feed:http:\/\/example.com\/"
+"esc_url_raw"	"feed:javascript:x"	""
+"esc_url_raw"	"feed:feed:feed:http:\/\/x\/"	""
+"esc_url_raw"	"feed:"	""
+"esc_url_raw"	"http:\/\/[::1]:8080\/a[b]"	"http:\/\/[::1]:8080\/a%5Bb%5D"
+"esc_url_raw"	"\/\/example.com\/x[1]"	"\/\/example.com\/x%5B1%5D"
+"esc_url_raw"	"ex[am]ple.com\/a"	"http:\/\/ex[am]ple.com\/a"
+"esc_url_raw"	"a b.php?x"	"http:\/\/a%20b.php?x"
+"esc_url_raw"	"index.php"	"index.php"
+"esc_url_raw"	"mailto:a@b.c%0Dx"	"mailto:a@b.c%0Dx"
+"esc_url_raw"	"mailto:a@b.c"	"mailto:a@b.c"
+"esc_url_raw"	"http:\/\/a.com\/%0a%0Dx"	"http:\/\/a.com\/x"
+"esc_url_raw"	"%0A"	"http:\/\/"
+"esc_url_raw"	"%0%0a0a"	"http:\/\/%00a"
+"esc_url_raw"	"http:\/\/a.com\/?q=a;\/\/b"	"http:\/\/a.com\/?q=a:\/\/b"
+"esc_url_raw"	"http;\/\/a.com\/"	"http:\/\/a.com\/"
+"esc_url_raw"	"ftp:\/\/x\/y"	"ftp:\/\/x\/y"
+"esc_url_raw"	"irc:\/\/x"	"irc:\/\/x"
+"esc_url_raw"	"HTTPS:\/\/X\/Y"	"https:\/\/X\/Y"
+"esc_url_raw"	"http:\/x"	"http:\/x"
+"esc_url_raw"	":foo"	""
+"esc_url_raw"	"?a=1"	"?a=1"
+"esc_url_raw"	"#x"	"#x"
+"esc_url_raw"	"\/x\/y"	"\/x\/y"
+"esc_url_raw"	"example.com"	"http:\/\/example.com"
+"esc_url_raw"	"data:text\/html,x"	""
+"esc_url_raw"	"tel:+123"	"tel:+123"
+"esc_url_raw"	"sms:1"	"sms:1"
+"esc_url_raw"	"svn+ssh:\/\/x"	""
+"esc_url_raw"	"git:\/\/x"	""
+"esc_url_raw"	"x\/?:y"	"x\/?:y"
+"esc_url_raw"	"a\/?b:c"	"a\/?b:c"
+"esc_url_raw"	"&#58;x"	"http:\/\/&#58;x"
+"esc_url_raw"	"https:\/\/ex\u00e4mple.com\/\u00fc"	"https:\/\/ex\u00e4mple.com\/\u00fc"
+"esc_url_raw"	"http:\/\/a.com\/<b>\"x\""	"http:\/\/a.com\/bx"
+"esc_url_raw"	"http:\/\/a.com\/{x}^`"	"http:\/\/a.com\/x"
+"esc_url_raw"	""	""
+"esc_url_raw"	" "	""
+"esc_url_raw"	"0"	"http:\/\/0"
+"esc_url_raw"	"http:\/\/"	"http:\/\/"
+"esc_url_raw"	"https:\/\/a.com:"	"https:\/\/a.com:"
+"esc_url_raw"	"webcal:\/\/x"	"webcal:\/\/x"
+"esc_url_raw"	"urn:x"	"urn:x"
+"esc_url_raw"	"news:x"	"news:x"
+"esc_url_raw"	"HTTP:\/\/a.com\/x"	"http:\/\/a.com\/x"
+"esc_url_raw"	"feed:hTtP:\/\/x"	"feed:http:\/\/x"
+"esc_url_raw"	"javascript :x"	""
+"esc_url_raw"	" javascript:x"	""
+"esc_url_raw"	"java script:x"	""
+"esc_url_raw"	"java\u0001script:x"	""
+"esc_url_raw"	"\u000bjavascript:x"	""
+"esc_url_raw"	"java\\0script:x"	""
+"esc_url_raw"	"java\\\\00script:x"	""
+"esc_url_raw"	"a\\0"	"http:\/\/a0"
+"esc_url_raw"	"javascript&#x3a ;x"	"http:\/\/javascript&#x3a%20;x"
+"esc_url_raw"	"javascript&#X3A;x"	"http:\/\/javascript&#X3A;x"
+"esc_url_raw"	"javascript&#x00003a;x"	"http:\/\/javascript&#x00003a;x"
+"esc_url_raw"	"javascript&#59;x"	"http:\/\/javascript&#59;x"
+"esc_url_raw"	"javascript&#0058x"	"http:\/\/javascript&#0058x"
+"esc_url_raw"	"java&amp;script:x"	""
+"esc_url_raw"	"http:\/\/a.com\/&#58;&#x3a;&colon;"	"http:\/\/a.com\/&#58;&#x3a;&colon;"
+"esc_url_raw"	"9http:\/\/x"	""
+"esc_url_raw"	"a+b:\/\/x"	""
+"esc_url_raw"	"-a:\/\/x"	""
+"esc_url_raw"	"a.b-c:\/\/x\/[y]"	""
+"esc_url_raw"	"http:\/\/[x]\/[y]"	"http:\/\/[x]\/%5By%5D"
+"esc_url_raw"	"\/[a]"	"\/%5Ba%5D"
+"esc_url_raw"	"h@x:\/\/y"	""
+"esc_url_raw"	"java&#92;0script:x"	""
+"esc_url_raw"	"java&#92;&#92;00script:x"	""
+"esc_url_raw"	"a&#92;b:c"	""
+"esc_url_raw"	"a&#1;b:c"	""
+"json"	"{\"a\":1,\"b\":[true,false,null],\"c\":{\"d\":\"e\"}}"	"{\"a\":1,\"b\":[true,false,null],\"c\":{\"d\":\"e\"}}"
+"json"	"[]"	"[]"
+"json"	"{}"	"[]"
+"json"	"[1,2,3]"	"[1,2,3]"
+"json"	"{\"0\":\"a\",\"1\":\"b\"}"	"[\"a\",\"b\"]"
+"json"	"{\"1\":\"a\",\"0\":\"b\"}"	"{\"1\":\"a\",\"0\":\"b\"}"
+"json"	"{\"a\":{}}"	"{\"a\":[]}"
+"json"	"[[],{}]"	"[[],[]]"
+"json"	"\"\\u00e9\\u20ac\\ud83d\\ude00\""	"\"\\u00e9\\u20ac\\ud83d\\ude00\""
+"json"	"\"\\ud83d\""	false
+"json"	"\"\\ude00\""	false
+"json"	"\"\\ud83dx\""	false
+"json"	"\"\\u12\""	false
+"json"	"\"\\uZZZZ\""	false
+"json"	"\"a\\\/b\\\\c\\\"d\\b\\f\\n\\r\\t\""	"\"a\\\/b\\\\c\\\"d\\b\\f\\n\\r\\t\""
+"json"	"\"\\x\""	false
+"json"	"\"tab\tin\""	false
+"json"	"1"	"1"
+"json"	"-1"	"-1"
+"json"	"1.5"	"1.5"
+"json"	"1e3"	"1000"
+"json"	"1E-2"	"0.01"
+"json"	"-0"	"0"
+"json"	"-0.0"	"-0"
+"json"	"0.1"	"0.1"
+"json"	"12345678901234567890"	"1.2345678901234567e+19"
+"json"	"-12345678901234567890"	"-1.2345678901234567e+19"
+"json"	"1.0"	"1"
+"json"	"01"	false
+"json"	"1."	false
+"json"	".5"	false
+"json"	"-"	false
+"json"	"1e"	false
+"json"	"+1"	false
+"json"	"true"	"true"
+"json"	"false"	"false"
+"json"	"null"	"null"
+"json"	"tru"	false
+"json"	"nul"	false
+"json"	" [ 1 , 2 ] "	"[1,2]"
+"json"	"\t{\n\"a\"\r:1}"	"{\"a\":1}"
+"json"	"[1,]"	false
+"json"	"{\"a\":1,}"	false
+"json"	"{\"a\" 1}"	false
+"json"	"{a:1}"	false
+"json"	"[1 2]"	false
+"json"	"\"unterminated"	false
+"json"	""	false
+"json"	"{\"a\":1}x"	false
+"json"	"\"\u00e9\""	"\"\\u00e9\""
+"json"	"{\"\":1}"	"{\"\":1}"
+"json"	"{\"a\":1,\"a\":2}"	"{\"a\":2}"
+"json"	"{\"-5\":1,\"05\":2,\"9223372036854775808\":3}"	"{\"-5\":1,\"05\":2,\"9223372036854775808\":3}"
+"json"	"[0.30000000000000004,1e300,5e-324]"	"[0.30000000000000004,1.0e+300,5.0e-324]"
+"json"	"[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"	false
+"json"	"\"\\u0000\""	"\"\\u0000\""
+"json"	"\"<>&'\""	"\"<>&'\""
+"json"	"\"\\ud83d\\u0041\""	false
+"json"	"{\"a\""	false
+"json"	"["	false
+"json"	"{"	false
+"json"	"[\"a\""	false
+"json"	"{\"a\":"	false
+"json"	"\"\\ud83d\\"	false
+"json"	"[1,2"	false
+"json"	"1e400"	false
+"strval"	"0.1"	"0.1"
+"strval"	"0.75"	"0.75"
+"strval"	"1.0"	"1"
+"strval"	"-0.0"	"-0"
+"strval"	"1.0e+20"	"1.0E+20"
+"strval"	"1.5e-7"	"1.5E-7"
+"strval"	"123456789012345.67"	"1.2345678901235E+14"
+"strval"	"0.30000000000000004"	"0.3"
+"strval"	"1000000000000000.0"	"1.0E+15"
+"strval"	"100000000000000.0"	"1.0E+14"
+"strval"	"100.0"	"100"
+"strval"	"2.5e+25"	"2.5E+25"
+"strval"	"-1.5e-10"	"-1.5E-10"
+"strval"	"0.5"	"0.5"
+"strval"	"1.0e+100"	"1.0E+100"
+"strval"	"1e400"	"INF"
+"strval"	"-1e400"	"-INF"
+"intval"	"\" 12abc\""	12
+"intval"	"\"+5\""	5
+"intval"	"\"--5\""	0
+"intval"	"\"1e3\""	1000
+"intval"	"\"1.9e2x\""	190
+"intval"	"\"9223372036854775807\""	9223372036854775807
+"intval"	"\"9223372036854775808\""	9223372036854775807
+"intval"	"\"-9223372036854775809\""	-9223372036854775808
+"intval"	"\"1e30\""	9223372036854775807
+"intval"	"\"-1e30\""	-9223372036854775808
+"intval"	"\"0x1A\""	0
+"intval"	"\"\""	0
+"intval"	"\".5\""	0
+"intval"	"\"5.\""	5
+"intval"	"\"abc\""	0
+"intval"	"\"\\n7\""	7
+"intval"	"\"\\u000b7\""	7
+"intval"	"\"1e\""	1
+"intval"	"\"1e+\""	1
+"intval"	"\"-\""	0
+"intval"	"\"- 1\""	0
+"intval"	"\"3.99\""	3
+"intval"	"\"-3.99\""	-3
+"intval"	"\"1e-3\""	0
+"intval"	"\"00012\""	12
+"intval"	"\"1_000\""	1
+"intval"	"\" \""	0
+"intval"	"\"9.9e18\""	9223372036854775807
+"intval"	"\"-9.9e18\""	-9223372036854775808
+"intval"	"\"1.5e400\""	0
+"intval"	"true"	1
+"intval"	"false"	0
+"intval"	"null"	0
+"intval"	"[]"	0
+"intval"	"[1]"	1
+"intval"	"1.9"	1
+"intval"	"-1.9"	-1
+"intval"	"1e19"	-8446744073709551616
+"intval"	"-1e19"	8446744073709551616
+"intval"	"3e30"	-3216133083895955456
+"intval"	"1.8446744073709552e19"	0
+"intval"	"-2.5e19"	-6553255926290448384
+"intval"	"1e400"	0
+"intval"	"-1e400"	0
+"truthy"	"\"0\""	false
+"truthy"	"\"\""	false
+"truthy"	"\"0.0\""	true
+"truthy"	"\"00\""	true
+"truthy"	"\" \""	true
+"truthy"	"\"a\""	true
+"truthy"	"0"	false
+"truthy"	"[]"	false
+"truthy"	"[0]"	true
+"truthy"	"null"	false
+"truthy"	"0.0"	false
+"truthy"	"-0.0"	false
+"truthy"	"false"	false
+"truthy"	"1"	true
+"stripcslashes"	"\\n\\t\\x41\\101\\\\\\q\\a\\v\\f\\e\\0"	"\n\tAA\\q\u0007\u000b\fe\u0000"
+"stripcslashes"	"end\\"	"end\\"
+"stripcslashes"	"\\x"	"x"
+"stripcslashes"	"\\xZ"	"xZ"
+"stripcslashes"	"\\x4"	"\u0004"
+"stripcslashes"	"\\x414"	"A4"
+"stripcslashes"	"\\400"	"\u0000"
+"stripcslashes"	"\\08"	"\u00008"
+"stripcslashes"	"\\r\\b"	"\r\b"
+"stripcslashes"	"\\x4a\\x4A\\x6f"	"JJo"
+"stripcslashes"	"plain"	"plain"
+"stripcslashes"	"\\"	"\\"
+"stripcslashes"	"\\\\\\"	"\\\\"
+"sanitize_html_class"	"%20a b"	"ab"
+"sanitize_html_class"	"a%2Fb"	"ab"
+"sanitize_html_class"	"-_"	"-_"
+"sanitize_html_class"	"\u00fcn\u00ef"	"n"
+"sanitize_html_class"	"Ab-9_c"	"Ab-9_c"
+"sanitize_html_class"	"%zz"	"zz"
+"sanitize_html_class"	"%"	""
+"sanitize_html_class"	"a%41b"	"ab"
+"sanitize_html_class"	""	""
+"sanitize_html_class"	"<x>"	"x"
+"esc_textarea"	"a&amp;b<c>\"'"	"a&amp;amp;b&lt;c&gt;&quot;&#039;"
+"esc_textarea"	"&#65; &lt; &bogus; &"	"&amp;#65; &amp;lt; &amp;bogus; &amp;"
+"esc_textarea"	"\u00e9"	"\u00e9"
+"esc_textarea"	""	""
+"esc_attr"	"&amp; &#x41; &#65; &bogus; & &#xZZ; &#; &#1114112; &#x110000; &AMP; &aMp; &nbsp; &#0; &#x0; &apos; &APOS;"	"&amp; &#x41; &#065; &amp;bogus; &amp; &amp;#xZZ; &amp;#; &amp;#1114112; &amp;#x110000; &amp;AMP; &amp;aMp; &nbsp; &amp;#0; &amp;#x0; &amp;apos; &amp;APOS;"
+"esc_attr"	"a<b>'\""	"a&lt;b&gt;&#039;&quot;"
+"esc_attr"	"plain"	"plain"
+"shortcode_parse_atts"	"a=1 b='2' c=\"3\" 4 \"5\" '6'"	{"a":"1","b":"2","c":"3","0":"4","1":"5","2":"6"}
+"shortcode_parse_atts"	"a = \"x\""	{"a":"x"}
+"shortcode_parse_atts"	"a=b=c"	{"a":"b=c"}
+"shortcode_parse_atts"	"x=\"unclosed"	["x=\"unclosed"]
+"shortcode_parse_atts"	"  "	[]
+"shortcode_parse_atts"	""	[]
+"shortcode_parse_atts"	"[]"	["[]"]
+"shortcode_parse_atts"	"\"a\" b"	["a","b"]
+"shortcode_parse_atts"	"<x>"	["<x>"]
+"shortcode_parse_atts"	"a=\"1\" a=\"2\""	{"a":"2"}
+"shortcode_parse_atts"	"A=\"B\""	{"a":"B"}
+"shortcode_parse_atts"	"a=1\/"	{"a":"1\/"}
+"shortcode_parse_atts"	"\u00e9=\"\u00fc\""	["\u00e9=\"\u00fc\""]
+"shortcode_parse_atts"	"a=\"x\\\"y\""	["a=\"x\"y\""]
+"shortcode_parse_atts"	"a='x\\'y'"	["a='x'y'"]
+"shortcode_parse_atts"	"a=\"<b>\""	{"a":"<b>"}
+"shortcode_parse_atts"	"a=\"1\" b"	{"a":"1","0":"b"}
+"shortcode_parse_atts"	"a-b=\"1\" c_d=2 e:f=3"	{"a-b":"1","c_d":"2","0":"e:f=3"}
+"shortcode_parse_atts"	"a=\u00a0x"	{"a":"x"}
+"shortcode_parse_atts"	"title=\"x\" link=\"\/p\/\" class=\"a b\""	{"title":"x","link":"\/p\/","class":"a b"}
+"shortcode_parse_atts"	"\"x\" = \"y\""	["x","=","y"]
+"shortcode_parse_atts"	"0"	["0"]
+"shortcode_parse_atts"	"a=\"1\" \""	{"a":"1","0":"\""}
+"shortcode_parse_atts"	"a=\"1\"\nb=\"2\""	{"a":"1","b":"2"}
+"shortcode_parse_atts"	"a="	["a="]
+"shortcode_parse_atts"	"=x"	["=x"]
+"shortcode_parse_atts"	"a=\"1\"b=\"2\""	["a=\"1\"b=\"2\""]

@@ -210,9 +210,8 @@ func (v Value) String() string {
 }
 
 func floatString(f float64, format byte, precision int) string {
+	// JSON gives no NAN, but 1e400 is INF.
 	switch {
-	case math.IsNaN(f):
-		return "NAN"
 	case math.IsInf(f, 1):
 		return "INF"
 	case math.IsInf(f, -1):
@@ -233,73 +232,11 @@ func floatString(f float64, format byte, precision int) string {
 	return s
 }
 
-// numeric is PHP 8's numeric string test: the number and whether s is one.
-func numeric(s string) (float64, bool) {
-	t := strings.Trim(s, " \t\n\r\v\f")
-	if t == "" {
-		return 0, false
-	}
-	body := strings.TrimLeft(t, "+-")
-	if len(t)-len(body) > 1 || body == "" || strings.ContainsAny(body, "xXnN_iI") {
-		return 0, false
-	}
-	f, err := strconv.ParseFloat(t, 64)
-	if err != nil {
-		if ne, ok := err.(*strconv.NumError); !ok || ne.Err != strconv.ErrRange {
-			return 0, false
-		}
-	}
-	return f, true
+// LooseEmpty is PHP 8's loose comparison with the empty string: true for
+// null, false and "" only.
+func LooseEmpty(v Value) bool {
+	return v.K == Null || v.K == Bool && !v.B || v.K == String && v.S == ""
 }
-
-// Eq is PHP 8's loose comparison $v == $w of scalars; arrays equal nothing here.
-func Eq(v, w Value) bool {
-	if v.K == Arr || w.K == Arr {
-		return false
-	}
-	if v.K == Bool || w.K == Bool {
-		return v.Truthy() == w.Truthy()
-	}
-	if v.K == Null || w.K == Null {
-		other := w
-		if w.K == Null {
-			other = v
-		}
-		// null against a string compares with ""; against a number, as booleans.
-		if other.K == String {
-			return other.S == ""
-		}
-		return !other.Truthy()
-	}
-	if v.K == String && w.K == String {
-		a, an := numeric(v.S)
-		b, bn := numeric(w.S)
-		if an && bn {
-			return a == b
-		}
-		return v.S == w.S
-	}
-	if v.K == String {
-		v, w = w, v
-	}
-	if w.K == String {
-		if n, ok := numeric(w.S); ok {
-			return num(v) == n
-		}
-		return v.String() == w.S
-	}
-	return num(v) == num(w)
-}
-
-func num(v Value) float64 {
-	if v.K == Float {
-		return v.F
-	}
-	return float64(v.I)
-}
-
-// EqS is $v == 'literal'.
-func EqS(v Value, s string) bool { return Eq(v, Str(s)) }
 
 // Intval is intval() of a value.
 func Intval(v Value) int64 {

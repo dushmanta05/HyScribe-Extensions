@@ -18,7 +18,7 @@ HyScribe Cookie Notice is an independent port. It is not made, endorsed, sponsor
 
 ## What is ported
 
-The banner as the plugin shows it when it is not connected to the vendor's Cookie Compliance service, as a Go plugin component built with TinyGo (SDK 0.8), matched against PHP Cookie Notice 3.1.22 on WordPress 7.2 over 29 option states, 744 recorded rows (591 function rows, 121 pages, 29 states, 3 settings screens):
+The banner as the plugin shows it when it is not connected to the vendor's Cookie Compliance service, as a Go plugin component built with TinyGo (SDK 0.8), matched against PHP Cookie Notice 3.1.22 on WordPress 7.2 over 29 option states, 744 recorded rows (591 function rows, 121 pages, 29 states, 3 settings screens), and its own copies of PHP and WordPress functions (`esc_url_raw()`, `json_decode()` and `json_encode()`, `intval()`, string conversion, `stripcslashes()`, `sanitize_html_class()`, `esc_attr()`, `esc_textarea()`, `shortcode_parse_atts()`) against 284 more:
 
 - The banner on `wp_footer` and `login_footer` at priority 1000: its markup, text, buttons, privacy policy link, revoke button, position, colours and opacity, its classes and effects, through `wp_kses_post()` as PHP prints it.
 - When it shows: the consent cookie `cookie_notice_accepted` and the `hu-consent` cookie, the bot detection (its crawler pattern), the preview and page builder parameters, the logged in and conditional display rules (pages, page types, post types and taxonomies).
@@ -45,6 +45,7 @@ Everything tied to the vendor's Cookie Compliance service is left out, and the p
 - The shortcodes' content runs through the port's own `do_shortcode()` over the plugin's three shortcodes only: other shortcodes inside `[cookies_accepted]` are left as written, and a shortcode inside an HTML attribute is not run.
 - A save posted without the Save or Reset button is taken as a save of the form.
 - The menu position is 100: the host takes an integer, where PHP's is the string `99.300`.
+- A site stored as connected to the Cookie Compliance service (status `active`) shows no banner and no blocking code, where PHP loads the service's banner script.
 - The `hu-consent` cookie is read as sent, as the host does not add slashes to cookies.
 
 ## Waits on the host
@@ -56,7 +57,7 @@ Everything tied to the vendor's Cookie Compliance service is left out, and the p
 ## Testing
 
 - `go test -cover ./cn/` runs every golden row against the port's code natively, with the host's answers PHP recorded; `go vet ./cn/` and `gofmt -l .` are clean.
-- `reference/golden.sh` records the goldens in HyScribe's PHP oracle (see its header); `reference/e2e.sh` installs the package into a HyScribe release over a fresh fixture database and compares the pages of every state, the settings screen as the administrator and an editor, and three saves through `options.php` with the goldens.
+- `reference/helpers-golden.php` records `tests/golden/helpers.tsv` (see its header). `reference/golden.sh` records the other goldens in HyScribe's PHP oracle (see its header); `reference/e2e.sh` installs the package into a HyScribe release over a fresh fixture database and compares the pages of every state, the settings screen as the administrator and an editor, and three saves through `options.php` with the goldens.
 
 ## Release notes
 
