@@ -611,7 +611,12 @@ fn the_head_and_footer_callbacks_print_as_php_prints_them() {
         // A mark of another callback's tag matches anything, so the clone
         // is checked on its own.
         let clone = !facts(&page, "printed", "generate_clone_sidebar_navigation").is_empty();
-        assert_eq!(footer.contains("sidebar-nav-mobile"), clone, "{}", page.options);
+        assert_eq!(
+            footer.contains("sidebar-nav-mobile"),
+            clone,
+            "{}",
+            page.options
+        );
     }
 }
 
@@ -937,7 +942,10 @@ fn the_theme_s_filters_answer_as_php_s() {
             Php::from_value(&php).intval()
         );
         // Recorded on single posts and pages, whose type the host answers.
-        let classes = page.facts.iter().find(|f| f[0] == "filter" && f[1] == "post_class");
+        let classes = page
+            .facts
+            .iter()
+            .find(|f| f[0] == "filter" && f[1] == "post_class");
         if let Some(fact) = classes {
             let ours = host.filter(
                 "post_class",

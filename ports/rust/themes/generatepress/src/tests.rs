@@ -106,7 +106,10 @@ fn values_cross_as_php_casts_and_encodes_them() {
     }
     assert!(strings(&Value::Text("a".into())).is_empty());
     assert!(strings(&Value::Json("7".into())).is_empty());
-    assert_eq!(strings(&Value::Json("{\"x\":\"a\",\"y\":2}".into())), ["a", "2"]);
+    assert_eq!(
+        strings(&Value::Json("{\"x\":\"a\",\"y\":2}".into())),
+        ["a", "2"]
+    );
 }
 
 #[test]
@@ -118,7 +121,10 @@ fn an_unserved_call_answers_its_default_whatever_its_kind() {
     assert_eq!(served(unserved(), Value::Int(1)), Ok(Value::Int(1)));
     assert_eq!(served(unserved(), alloc::vec![1u8]), Ok(alloc::vec![1u8]));
     assert_eq!(served(unserved(), String::from("x")), Ok(String::from("x")));
-    assert_eq!(served(unserved(), Some(String::from("x"))), Ok(Some(String::from("x"))));
+    assert_eq!(
+        served(unserved(), Some(String::from("x"))),
+        Ok(Some(String::from("x")))
+    );
     assert_eq!(served(unserved(), Some(2u64)), Ok(Some(2u64)));
     assert_eq!(served(unserved(), Some(Value::Null)), Ok(Some(Value::Null)));
     assert_eq!(served(unserved(), 3u64), Ok(3u64));
@@ -130,7 +136,10 @@ fn an_unserved_call_answers_its_default_whatever_its_kind() {
 fn a_setting_with_no_default_is_null() {
     let _host = fresh();
     let settings = crate::site::Site::settings().unwrap();
-    assert_eq!(settings.main().get("no_such_setting"), crate::php::Php::Null);
+    assert_eq!(
+        settings.main().get("no_such_setting"),
+        crate::php::Php::Null
+    );
 }
 
 #[test]
@@ -139,13 +148,18 @@ fn a_localized_object_filtered_to_other_than_an_array_is_the_theme_s() {
     set(&host, |state| {
         state.conditionals.insert("is_singular".into());
     });
-    host.add("generate_back_to_top_js_args", 1000, |_| Value::Text("x".into()));
+    host.add("generate_back_to_top_js_args", 1000, |_| {
+        Value::Text("x".into())
+    });
     let mut settings = crate::php::Php::Arr(alloc::vec![]);
     if let crate::php::Php::Arr(members) = &mut settings {
         members.push(("back_to_top".into(), crate::php::Php::Str("enable".into())));
     }
     set(&host, |state| {
-        state.options.insert("generate_settings".into(), Value::Json(crate::site::to_json(&settings)));
+        state.options.insert(
+            "generate_settings".into(),
+            Value::Json(crate::site::to_json(&settings)),
+        );
     });
     host.action("wp_enqueue_scripts", &[]);
     let script = "var generatepressBackToTop = {\"smooth\":true};";
@@ -162,7 +176,10 @@ fn the_floats_search_form_submits_with_an_input() {
         );
     });
     let form = page(&host, "searchform.php");
-    assert!(form.contains("<input type=\"submit\" class=\"search-submit\" value=\"Search\">"), "{form}");
+    assert!(
+        form.contains("<input type=\"submit\" class=\"search-submit\" value=\"Search\">"),
+        "{form}"
+    );
 }
 
 /// Asserts `file` fails to render on an empty blog its visitor may publish
@@ -191,7 +208,9 @@ fn the_search_form_and_the_empty_blog_fail_with_their_calls() {
         });
     }
     fails_with("searchform.php", |state| {
-        state.values.insert("get_search_query".into(), Value::Json("[]".into()));
+        state
+            .values
+            .insert("get_search_query".into(), Value::Json("[]".into()));
     });
 }
 
@@ -209,7 +228,9 @@ fn the_comments_link_shows_where_comments_are_open_or_made_and_unlocked() {
         let host = fresh();
         set(&host, |state| {
             state.conditionals.insert("is_home".into());
-            state.values.insert("get_post_type".into(), Value::Text("post".into()));
+            state
+                .values
+                .insert("get_post_type".into(), Value::Text("post".into()));
             if let Some(count) = count {
                 state.values.insert("get_comments_number".into(), count);
             }
@@ -218,7 +239,9 @@ fn the_comments_link_shows_where_comments_are_open_or_made_and_unlocked() {
             }
             if locked {
                 state.values.insert("get_the_ID".into(), Value::Int(5));
-                state.values.insert("get_post_field".into(), Value::Text("secret".into()));
+                state
+                    .values
+                    .insert("get_post_field".into(), Value::Text("secret".into()));
             }
         });
         let shown = page(&host, "index.php").contains("class=\"comments-link\"");
@@ -251,8 +274,11 @@ fn a_css_cache_of_another_version_is_written_again() {
         }
     });
     host.action("wp_enqueue_scripts", &[]);
-    let [output, version] = ["generate_dynamic_css_output", "generate_dynamic_css_cached_version"]
-        .map(|name| host.state(|state| state.options.get(name).cloned()));
+    let [output, version] = [
+        "generate_dynamic_css_output",
+        "generate_dynamic_css_cached_version",
+    ]
+    .map(|name| host.state(|state| state.options.get(name).cloned()));
     assert_ne!(output, Some(Value::Text("kept".into())));
     assert_eq!(version, Some(Value::Text(VERSION.into())));
 }
@@ -286,7 +312,10 @@ fn a_current_css_cache_is_kept_and_printed_unless_caching_is_off() {
 fn a_number_setting_that_is_no_number_is_0_where_php_8_fails() {
     // A difference by choice (README): PHP 8 throws a TypeError here.
     let empty = crate::php::Php::Str(String::new());
-    assert_eq!(empty.plus(&crate::php::Php::Int(20)), crate::php::Php::Int(20));
+    assert_eq!(
+        empty.plus(&crate::php::Php::Int(20)),
+        crate::php::Php::Int(20)
+    );
     let host = fresh();
     set(&host, |state| {
         let settings = Value::Json("{\"container_width\":\"\"}".into());
@@ -294,23 +323,37 @@ fn a_number_setting_that_is_no_number_is_0_where_php_8_fails() {
     });
     host.action("wp_enqueue_scripts", &[]);
     let inline = host.state(|state| state.inline.clone());
-    assert!(inline.iter().any(|entry| entry.2.contains("max-width:0px")), "{inline:?}");
+    assert!(
+        inline.iter().any(|entry| entry.2.contains("max-width:0px")),
+        "{inline:?}"
+    );
 }
 
 #[test]
 fn a_post_s_meta_is_empty_outside_the_loop() {
     let _host = Host::<GeneratePress>::new();
-    assert_eq!(crate::site::post_meta("_generate-sidebar-layout-meta"), Ok(String::new()));
+    assert_eq!(
+        crate::site::post_meta("_generate-sidebar-layout-meta"),
+        Ok(String::new())
+    );
 }
 
 #[test]
 fn an_attribute_the_theme_sets_replaces_the_one_given() {
     let _host = fresh();
     let site = crate::site::Site::load().unwrap();
-    let given = [("id", "given"), ("data-x", "1"), ("data-zero", "0"), ("data-empty", "")];
+    let given = [
+        ("id", "given"),
+        ("data-x", "1"),
+        ("data-zero", "0"),
+        ("data-empty", ""),
+    ];
     let attributes = site.attr("header", &given);
     assert!(!attributes.contains("data-zero") && !attributes.contains("data-empty"));
-    assert!(attributes.starts_with("id=\"masthead\" data-x=\"1\" class=\"site-header"), "{attributes}");
+    assert!(
+        attributes.starts_with("id=\"masthead\" data-x=\"1\" class=\"site-header"),
+        "{attributes}"
+    );
 }
 
 #[test]

@@ -284,7 +284,20 @@ macro_rules! shards {
 }
 
 shards!(
-    shard_00 = 0, shard_01 = 1, shard_02 = 2, shard_03 = 3, shard_04 = 4, shard_05 = 5,
-    shard_06 = 6, shard_07 = 7, shard_08 = 8, shard_09 = 9, shard_10 = 10, shard_11 = 11,
-    shard_12 = 12, shard_13 = 13, shard_14 = 14, shard_15 = 15
+    shard_00 = 0,
+    shard_01 = 1,
+    shard_02 = 2,
+    shard_03 = 3,
+    shard_04 = 4,
+    shard_05 = 5,
+    shard_06 = 6,
+    shard_07 = 7,
+    shard_08 = 8,
+    shard_09 = 9,
+    shard_10 = 10,
+    shard_11 = 11,
+    shard_12 = 12,
+    shard_13 = 13,
+    shard_14 = 14,
+    shard_15 = 15
 );

@@ -24,8 +24,12 @@ fn each_unit_answers_as_php_does() {
             "intval" => Php::Str(input.clone()).intval().to_string(),
             "floatval" => Php::Float(Php::Str(input.clone()).floatval()).to_php_string(),
             "plus" => Php::Str(input.clone()).plus(&Php::Int(20)).to_php_string(),
-            "minus" => Php::Int(100).minus(&Php::Str(input.clone())).to_php_string(),
-            "double" => Php::Str(input.clone()).plus(&Php::Str(input.clone())).to_php_string(),
+            "minus" => Php::Int(100)
+                .minus(&Php::Str(input.clone()))
+                .to_php_string(),
+            "double" => Php::Str(input.clone())
+                .plus(&Php::Str(input.clone()))
+                .to_php_string(),
             // PHP 8 refuses arithmetic over a string with no number; the
             // port reads it as 0, as PHP 7 did.
             "refused" => match Php::Str(input.clone()).plus(&Php::Int(20)) {

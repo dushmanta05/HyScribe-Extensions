@@ -472,7 +472,9 @@ fn list_pages(site: &Site) -> Result<String, String> {
     // Walker::walk(): the top level, then the pages whose parent is not
     // listed.
     let top = pages.iter().filter(|page| page.parent == 0);
-    let orphans = pages.iter().filter(|page| page.parent != 0 && !ids.contains(&page.parent));
+    let orphans = pages
+        .iter()
+        .filter(|page| page.parent != 0 && !ids.contains(&page.parent));
     for page in top.chain(orphans) {
         walker.element(page, 0, &mut output)?;
     }

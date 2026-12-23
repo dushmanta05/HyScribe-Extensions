@@ -150,7 +150,9 @@ impl Site {
     /// Reads the settings, the page's conditional tags and its layout.
     pub fn load() -> Result<Site, String> {
         let tags = TAGS.iter().map(|tag| (*tag, Vec::new()));
-        let areas = AREAS.iter().map(|area| ("is_active_sidebar", alloc::vec![text(area)]));
+        let areas = AREAS
+            .iter()
+            .map(|area| ("is_active_sidebar", alloc::vec![text(area)]));
         let mut held = Vec::new();
         for (name, args) in tags.chain(areas) {
             held.push(is(name, &args)?);

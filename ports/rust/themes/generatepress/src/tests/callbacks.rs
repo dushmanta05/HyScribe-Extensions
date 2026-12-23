@@ -44,11 +44,9 @@ fn port(filter: &str, case: &Php) -> String {
     let menu = Value::Json(to_json(&case.key("menu")));
     let depth = to_value(&case.key("depth"));
     let answer = match filter {
-        "nav_menu_item_title" => host.filter(
-            filter,
-            to_value(&case.key("title")),
-            &[item, menu, depth],
-        ),
+        "nav_menu_item_title" => {
+            host.filter(filter, to_value(&case.key("title")), &[item, menu, depth])
+        }
         "nav_menu_link_attributes" => host.filter(
             filter,
             Value::Json(to_json(&case.key("atts"))),

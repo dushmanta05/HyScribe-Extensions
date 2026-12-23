@@ -700,9 +700,14 @@ pub(crate) fn menu_item_title(args: Vec<Value>) -> Answer {
     };
     let icon = site.icon(&format!("arrow{suffix}"), false);
     // A toggle for each time the class is listed, as PHP's loop adds them.
-    let toggle =
-        format!("<span role=\"{role}\" class=\"dropdown-menu-toggle\"{tabindex}{aria}>{icon}</span>");
-    Ok(Value::Text(format!("{}{}", php_string(&title), toggle.repeat(marks))))
+    let toggle = format!(
+        "<span role=\"{role}\" class=\"dropdown-menu-toggle\"{tabindex}{aria}>{icon}</span>"
+    );
+    Ok(Value::Text(format!(
+        "{}{}",
+        php_string(&title),
+        toggle.repeat(marks)
+    )))
 }
 
 /// `generate_set_menu_item_link_attributes()`, on `nav_menu_link_attributes`.
