@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# GTranslate's manifest (HyScribe's ADR 0022): its option, the hooks it adds
+# to, its shortcodes and its block.
+
+[extension]
+kind = "plugin"
+id = "hyscribe-gtranslate"
+version = "5.0.2"
+sdk = "0.8"
+replaces = "gtranslate/gtranslate.php"
+replaces_versions = "=5.0.2"
+compatibility = "partial"
+license = "AGPL-3.0-or-later"
+name = "HyScribe GTranslate"
+description = "Drop-in port for GTranslate. A language switcher for Google Translate: the floating and inline selectors, its shortcodes, block and menu items, and its settings page."
+author = "HyScaler"
+author_uri = "https://hyscaler.com/"
+plugin_uri = "https://hyscribe.com/"
+
+[capabilities]
+options = ["GTranslate"]
+
+[hooks]
+actions = ["wp_head", "wp_footer", "load-settings_page_gtranslate_options"]
+filters = ["wp_nav_menu_items", "walker_nav_menu_start_el", "plugin_action_links_gtranslate/gtranslate.php"]
+shortcodes = ["GTranslate", "gtranslate", "gt-link"]

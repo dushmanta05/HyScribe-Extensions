@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gtranslate/language-switcher",
+	"title": "GTranslate Language Switcher",
+	"description": "Render GTranslate langauge switcher",
+	"keywords": [ "gtranslate", "translate", "language", "translation", "switcher", "flag", "flags", "dropdown" ],
+	"icon": "translation",
+	"category": "widgets",
+	"attributes": {
+		"widget_look": {
+			"type": "string",
+			"default": "float",
+			"enum": [ "float", "dropdown_with_flags", "dropdown", "flags_dropdown", "popup", "popup_search", "flags", "globe", "flags_code", "flags_name", "lang_names", "lang_codes" ]
+		}
+	}
+}

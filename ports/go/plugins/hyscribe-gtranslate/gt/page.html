@@ -1,0 +1,902 @@
+        <div class="wrap">
+        <div id="icon-options-general" class="icon32"><br/></div>
+        <h2><img src="@@logo@@" border="0" title="GTranslate - your window to the world" alt="G|translate" height="70"></h2>
+        @@saved@@
+        <form id="gtranslate" name="form1" method="post" class="notranslate" action="@@action@@">
+
+        <div class="postbox-container og_left_col">
+
+        <div id="poststuff">
+            <div class="postbox">
+                <h3 id="settings">Widget options</h3>
+                <div class="inside">
+                    <table style="width:100%;" cellpadding="4">
+                    <tr>
+                        <td class="option_name">Widget look:</td>
+                        <td>
+                            <select id="widget_look" name="widget_look" onChange="RefreshDoWidgetCode()">
+                                <option value="float">Float</option>
+                                <option value="dropdown_with_flags">Nice dropdown with flags</option>
+                                <option value="popup">Popup</option>
+                                <option value="popup_search">Popup with search</option>
+                                <option value="dropdown">Dropdown</option>
+                                <option value="flags">Flags</option>
+                                <option value="flags_dropdown">Flags and dropdown</option>
+                                <option value="flags_name">Flags with language name</option>
+                                <option value="flags_code">Flags with language code</option>
+                                <option value="lang_names">Language names</option>
+                                <option value="lang_codes">Language codes</option>
+                                <option value="globe">Globe</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="option_name">Translate from:</td>
+                        <td>
+                            <select id="default_language" name="default_language" onChange="RefreshDoWidgetCode()">
+                                @@default_language@@                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="option_name">* Sub-directory URL structure:<br><code><small>https://example.com/<b>es</b>/</small></code></td>
+                        <td><input id="pro_version" name="pro_version" value="1" type="checkbox" onclick="if(jQuery('#pro_version').is(':checked') && jQuery('#enterprise_version').is(':checked'))jQuery('#enterprise_version').prop('checked', false);RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/> <a href="https://gtranslate.io/?xyz=998#pricing" target="_blank" title="If you already have a subscription, you can enable this." rel="noreferrer">* for paid plans only</a></td>
+                    </tr>
+                    <tr>
+                        <td class="option_name">* Sub-domain URL structure:<br><code><small>https://<b>es</b>.example.com/</small></code></td>
+                        <td><input id="enterprise_version" name="enterprise_version" value="1" type="checkbox" onclick="if(jQuery('#pro_version').is(':checked') && jQuery('#enterprise_version').is(':checked'))jQuery('#pro_version').prop('checked', false);RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/> <a href="https://gtranslate.io/?xyz=998#pricing" target="_blank" title="If you already have a subscription, you can enable this." rel="noreferrer">* for paid plans only</a></td>
+                    </tr>
+                    <tr id="custom_domains_option" style="display:none;">
+                        <td class="option_name">Custom domains:<br><code><small>https://example.<b>es</b>/</small></code></td>
+                        <td><input id="custom_domains" name="custom_domains" value="1" type="checkbox" onclick="if(jQuery('#custom_domains').is(':checked'))SyncCustomDomains();RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/> <span id="custom_domains_status_sync" style="display:none;"><span class="dashicons dashicons-update gt-icon-spin"></span> Synchronizing...</span> <input type="hidden" id="custom_domains_data" name="custom_domains_data" value="@@domains_data@@"></td>
+                    </tr>
+                    <tr id="url_translation_option" style="display:none;">
+                        <td class="option_name">Enable URL Translation:</td>
+                        <td><input id="url_translation" name="url_translation" value="1" type="checkbox"/></td>
+                    </tr>
+                    <tr id="hreflang_tags_option" style="display:none;">
+                        <td class="option_name">Add hreflang tags:</td>
+                        <td><input id="add_hreflang_tags" name="add_hreflang_tags" value="1" type="checkbox"/></td>
+                    </tr>
+                    <tr id="email_translation_option" style="display:none;">
+                        <td class="option_name">Enable WooCommerce Email Translation:</td>
+                        <td><input id="email_translation" name="email_translation" value="1" type="checkbox"/></td>
+                    </tr>
+                    <tr id="email_translation_debug_option" style="display:none;">
+                        <td class="option_name">Debug Email Translation:</td>
+                        <td><input id="email_translation_debug" name="email_translation_debug" value="1" type="checkbox"/></td>
+                    </tr>
+                    <tr>
+                        <td class="option_name">Native language names:</td>
+                        <td><input id="native_language_names" name="native_language_names" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
+                    </tr>
+                    <tr>
+                        <td class="option_name">Auto switch to browser language:</td>
+                        <td><input id="detect_browser_language" name="detect_browser_language" value="1" type="checkbox"/></td>
+                    </tr>
+                    <tr>
+                        <td class="option_name">Enable CDN:</td>
+                        <td><input id="enable_cdn" name="enable_cdn" value="1" type="checkbox" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
+                    </tr>
+                    <tr id="select_language_label_option" style="display:none">
+                        <td class="option_name">Select language label:</td>
+                        <td><input id="select_language_label" name="select_language_label" type="text" onchange="RefreshDoWidgetCode()"/></td>
+                    </tr>
+                    <tr>
+                        <td class="option_name">Show in menu: <a href="#TB_inline?width=700&height=150&inlineId=show-in-menu-option-description" title="Learn more" class="thickbox" style="text-decoration:none"><span class="dashicons dashicons-editor-help"></span></a><div id="show-in-menu-option-description" style="display:none"><p>Show in menu option is best for <b>Flags</b>, <b>Flags with language name</b>, <b>Flags with language code</b>, <b>Language names</b>, <b>Language codes</b> widget looks.</p><p>Other looks most likely will require additional CSS rules to match your theme design.</p></div></td>
+                        <td>
+                            <select id="show_in_menu" name="show_in_menu">
+                                <option value="" selected> - None - </option>
+@@menus@@</select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="option_name">Show floating language selector: <a href="#TB_inline?width=700&height=150&inlineId=show-floating-language-selector-option-description" title="Learn more" class="thickbox" style="text-decoration:none"><span class="dashicons dashicons-editor-help"></span></a><div id="show-floating-language-selector-option-description" style="display:none"><p>Show floating language selector option is the easiest and suitable for most websites. It is best for <b>Float</b>, <b>Nice dropdown with flags</b>, <b>Popup</b>, <b>Popup with search</b>, <b>Globe</b> widget looks.</p></div></td>
+                        <td>
+                            <select id="floating_language_selector" name="floating_language_selector">
+                                <option value="no">No</option>
+                                <option value="bottom_left">Bottom left</option>
+                                <option value="bottom_right">Bottom right</option>
+                                <option value="top_left">Top left</option>
+                                <option value="top_right">Top right</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="option_name">Wrapper selector CSS: <a href="#TB_inline?width=700&height=170&inlineId=wrapper-selector-option-description" title="Learn more" class="thickbox" style="text-decoration:none"><span class="dashicons dashicons-editor-help"></span></a><div id="wrapper-selector-option-description" style="display:none"><p>If you want the language selector to appear inside a particular HTML element on your page then this option is for you. You simply need to write a CSS selector to point to that HTML element and GTranslate will appear inside of it.</p><p>If you are not using this option make sure it is empty or has the default value to not have additional unused code on your front-end. Default value for Wrapper Selector is <code>.gtranslate_wrapper</code>.</p></div></td>
+                        <td><input id="wrapper_selector" name="wrapper_selector" type="text" placeholder=".gtranslate_wrapper" onchange="RefreshDoWidgetCode()"/></td>
+                    </tr>
+                    <tr id="float_switcher_open_direction_option" style="display:none">
+                        <td class="option_name">Open direction:</td>
+                        <td>
+                            <select id="float_switcher_open_direction" name="float_switcher_open_direction" onchange="RefreshDoWidgetCode()">
+                                <option value="left">Left</option>
+                                <option value="right">Right</option>
+                                <option value="top">Up</option>
+                                <option value="bottom">Down</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr id="switcher_open_direction_option" style="display:none">
+                        <td class="option_name">Open direction:</td>
+                        <td>
+                            <select id="switcher_open_direction" name="switcher_open_direction" onchange="RefreshDoWidgetCode()">
+                                <option value="top">Up</option>
+                                <option value="bottom">Down</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr id="flag_size_option">
+                        <td class="option_name">Flag size:</td>
+                        <td>
+                        <select id="flag_size"  name="flag_size" onchange="RefreshDoWidgetCode()">
+                            <option value="16" selected>16px</option>
+                            <option value="24">24px</option>
+                            <option value="32">32px</option>
+                            <option value="48">48px</option>
+                        </select>
+                        </td>
+                    </tr>
+                    <tr id="flag_style_option">
+                        <td class="option_name">Flag style:</td>
+                        <td>
+                        <select id="flag_style"  name="flag_style" onchange="RefreshDoWidgetCode()">
+                            <option value="3d">3D (.png)</option>
+                            <option value="2d">2D (.svg)</option>
+                        </select>
+                        </td>
+                    </tr>
+                    <tr id="globe_size_option">
+                        <td class="option_name">Globe size:</td>
+                        <td>
+                        <select id="globe_size"  name="globe_size" onchange="RefreshDoWidgetCode()">
+                            <option value="20">20px</option>
+                            <option value="40">40px</option>
+                            <option value="60">60px</option>
+                        </select>
+                        </td>
+                    </tr>
+                    <tr id="flag_languages_option" style="display:none;">
+                        <td class="option_name" colspan="2"><div>Flag languages: <a onclick="jQuery('.connectedSortable1 input').attr('checked', true);RefreshDoWidgetCode()" style="cursor:pointer;text-decoration:underline;">Check All</a> | <a onclick="jQuery('.connectedSortable1 input').attr('checked', false);RefreshDoWidgetCode()" style="cursor:pointer;text-decoration:underline;">Uncheck All</a> <span style="float:right;"><b>HINT</b>: To reorder the languages simply drag and drop them in the list below.</span></div><br />
+                        <div>
+@@fincl@@                        </div>
+                        </td>
+                    </tr>
+                    <tr id="line_break_option" style="display:none;">
+                        <td class="option_name">Line break after flags:</td>
+                        <td><input id="add_new_line" name="add_new_line" value="1" type="checkbox" checked="checked" onclick="RefreshDoWidgetCode()" onchange="RefreshDoWidgetCode()"/></td>
+                    </tr>
+                    <tr id="dropdown_languages_option" style="display:none;">
+                        <td class="option_name" colspan="2"><div>Languages: <a onclick="jQuery('.connectedSortable2 input').attr('checked', true);RefreshDoWidgetCode()" style="cursor:pointer;text-decoration:underline;">Check All</a> | <a onclick="jQuery('.connectedSortable2 input').attr('checked', false);RefreshDoWidgetCode()" style="cursor:pointer;text-decoration:underline;">Uncheck All</a> <span style="float:right;"><b>HINT</b>: To reorder the languages simply drag and drop them in the list below.</span></div><br />
+                        <div>
+@@incl@@                        </div>
+                        </td>
+                    </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="poststuff">
+            <div class="postbox">
+                <h3 id="settings">Custom CSS <a href="#TB_inline?width=700&height=170&inlineId=common-customization-tips-description" title="Common customizations tips" class="thickbox" style="text-decoration:none"><span class="dashicons dashicons-editor-help"></span></a></h3>
+                <div class="inside">
+                    <textarea id="custom_css" name="custom_css" onchange="RefreshDoWidgetCode()" style="font-family:Monospace;font-size:11px;height:150px;width:565px;">@@custom_css@@</textarea><br />
+                    <div id="common-customization-tips-description" style="display:none">
+                        <p>Hide current language: <code>a.gt-current-lang{display:none}</code></p>
+                        <p>Monochrome flags: <code>a[data-gt-lang] img{filter:grayscale(1)}</code></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <input type="hidden" name="switcher_text_color" id="switcher_text_color_hidden" value="@@h_switcher_text_color@@" />
+        <input type="hidden" name="switcher_arrow_color" id="switcher_arrow_color_hidden" value="@@h_switcher_arrow_color@@" />
+        <input type="hidden" name="switcher_border_color" id="switcher_border_color_hidden" value="@@h_switcher_border_color@@" />
+        <input type="hidden" name="switcher_background_color" id="switcher_background_color_hidden" value="@@h_switcher_background_color@@" />
+        <input type="hidden" name="switcher_background_shadow_color" id="switcher_background_shadow_color_hidden" value="@@h_switcher_background_shadow_color@@" />
+        <input type="hidden" name="switcher_background_hover_color" id="switcher_background_hover_color_hidden" value="@@h_switcher_background_hover_color@@" />
+        <input type="hidden" name="dropdown_text_color" id="dropdown_text_color_hidden" value="@@h_dropdown_text_color@@" />
+        <input type="hidden" name="dropdown_hover_color" id="dropdown_hover_color_hidden" value="@@h_dropdown_hover_color@@" />
+        <input type="hidden" name="dropdown_background_color" id="dropdown_background_color_hidden" value="@@h_dropdown_background_color@@" />
+
+        <input type="hidden" name="globe_color" id="globe_color_hidden" value="@@h_globe_color@@" />
+
+        <div style="display:none">
+            <input type="checkbox" name="alt_flags[]" id="alt_us_hidden" value="us" @@alt_us@@ />
+            <input type="checkbox" name="alt_flags[]" id="alt_ca_hidden" value="ca" @@alt_ca@@ />
+            <input type="checkbox" name="alt_flags[]" id="alt_br_hidden" value="br" @@alt_br@@ />
+            <input type="checkbox" name="alt_flags[]" id="alt_mx_hidden" value="mx" @@alt_mx@@ />
+            <input type="checkbox" name="alt_flags[]" id="alt_ar_hidden" value="ar" @@alt_ar@@ />
+            <input type="checkbox" name="alt_flags[]" id="alt_co_hidden" value="co" @@alt_co@@ />
+            <input type="checkbox" name="alt_flags[]" id="alt_qc_hidden" value="qc" @@alt_qc@@ />
+        </div>
+
+        <input type="hidden" id="language_codes_order" name="language_codes" value="@@codes@@" />
+        <input type="hidden" id="language_codes_order2" name="language_codes2" value="@@codes2@@" />
+        @@nonce@@
+        <p class="submit"><input type="submit" class="button-primary" name="save" value="Save Changes" /></p>
+
+        <p style="margin-top:-10px;"><a target="_blank" href="https://wordpress.org/support/plugin/gtranslate/reviews/" rel="noreferrer">Love GTranslate? Give us 5 stars on WordPress.org :)</a></p>
+
+        </div>
+
+        </form>
+
+        <div class="postbox-container og_right_col">
+            <div id="poststuff">
+                <div class="postbox">
+                    <h3 id="settings">Widget preview</h3>
+                    <div class="inside">
+                        <div id="widget_preview"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="poststuff" class="custom_domains_list" style="display:none;">
+                <div class="postbox">
+                    <h3 id="settings">Language hosting</h3>
+                    <div class="inside">
+                        <table id="custom_domains_list_tbl" style="width:100%;" cellpadding="0">
+                            <tr>
+                                <th>Language</th>
+                                <th>Domain</th>
+                            </tr>
+                            @@domains@@                        </table>
+                        <br>
+                        <input type="button" class="button-secondary" value="Synchronize" onclick="SyncCustomDomains();RefreshDoWidgetCode();" title="Synchronize custom domains with GTranslate dashboard: https://my.gtranslate.io">
+                    </div>
+                </div>
+            </div>
+
+            <div id="poststuff" class="switcher_color_options" style="display:none">
+                <div class="postbox">
+                    <h3 id="settings">Color options ( <a href="#" onclick="return light_color_scheme()">light</a> | <a href="#" onclick="return dark_color_scheme()">dark</a> )</h3>
+                    <div class="inside">
+                        <table style="width:100%;" cellpadding="0">
+                            <tr>
+                                <td class="option_name">Switcher text color:</td>
+                                <td><input type="text" name="switcher_text_color" id="switcher_text_color" class="color-field" value="#666" data-default-color="#666" /></td>
+                            </tr>
+                            <tr>
+                                <td class="option_name">Switcher arrow color:</td>
+                                <td><input type="text" name="switcher_arrow_color" id="switcher_arrow_color" class="color-field" value="#666" data-default-color="#666" /></td>
+                            </tr>
+                            <tr>
+                                <td class="option_name">Switcher border color:</td>
+                                <td><input type="text" name="switcher_border_color" id="switcher_border_color" class="color-field" value="#ccc" data-default-color="#ccc" /></td>
+                            </tr>
+                            <tr>
+                                <td class="option_name">Switcher background color:</td>
+                                <td><input type="text" name="switcher_background_color" id="switcher_background_color" class="color-field" value="#fff" data-default-color="#fff" /></td>
+                            </tr>
+                            <tr>
+                                <td class="option_name">Switcher background shadow color:</td>
+                                <td><input type="text" name="switcher_background_shadow_color" id="switcher_background_shadow_color" class="color-field" value="#fff" data-default-color="#efefef" /></td>
+                            </tr>
+                            <tr>
+                                <td class="option_name">Switcher background hover color:</td>
+                                <td><input type="text" name="switcher_background_hover_color" id="switcher_background_hover_color" class="color-field" value="#f0f0f0" data-default-color="#f0f0f0" /></td>
+                            </tr>
+
+                            <tr>
+                                <td class="option_name">Dropdown text color:</td>
+                                <td><input type="text" name="dropdown_text_color" id="dropdown_text_color" class="color-field" value="#000" data-default-color="#000" /></td>
+                            </tr>
+                            <tr>
+                                <td class="option_name">Dropdown hover color:</td>
+                                <td><input type="text" name="dropdown_hover_color" id="dropdown_hover_color" class="color-field" value="#fff" data-default-color="#fff" /></td>
+                            </tr>
+                            <tr>
+                                <td class="option_name">Dropdown background color:</td>
+                                <td><input type="text" name="dropdown_background_color" id="dropdown_background_color" class="color-field" value="#eee" data-default-color="#eee" /></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="poststuff" class="globe_color_options" style="display:none">
+                <div class="postbox">
+                    <h3 id="settings">Color options</h3>
+                    <div class="inside">
+                        <table style="width:100%;" cellpadding="0">
+                            <tr>
+                                <td class="option_name">Globe color:</td>
+                                <td><input type="text" name="globe_color" id="globe_color" class="color-field" value="#66aaff" data-default-color="#66aaff" /></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="poststuff" class="alternative_flags_option">
+                <div class="postbox">
+                    <h3 id="settings">Alternative flags</h3>
+                    <div class="inside">
+                        <input type="checkbox" id="alt_us" name="alt_flags2[]" value="us" data-lang-group="en"><label for="alt_us">USA flag (English)</label><br />
+                        <input type="checkbox" id="alt_ca" name="alt_flags2[]" value="ca" data-lang-group="en"><label for="alt_ca">Canada flag (English)</label><br />
+                        <input type="checkbox" id="alt_br" name="alt_flags2[]" value="br" data-lang-group="pt"><label for="alt_br">Brazil flag (Portuguese)</label><br />
+                        <input type="checkbox" id="alt_mx" name="alt_flags2[]" value="mx" data-lang-group="es"><label for="alt_mx">Mexico flag (Spanish)</label><br />
+                        <input type="checkbox" id="alt_ar" name="alt_flags2[]" value="ar" data-lang-group="es"><label for="alt_ar">Argentina flag (Spanish)</label><br />
+                        <input type="checkbox" id="alt_co" name="alt_flags2[]" value="co" data-lang-group="es"><label for="alt_co">Colombia flag (Spanish)</label><br />
+                        <input type="checkbox" id="alt_qc" name="alt_flags2[]" value="qc" data-lang-group="fr"><label for="alt_qc">Quebec flag (French)</label><br />
+                    </div>
+                </div>
+            </div>
+
+            <div id="poststuff">
+                <div class="postbox">
+                    <h3 id="settings">Language selector positioning tips</h3>
+                    <div class="inside">
+                        <ul style="list-style-type:square;padding-left:20px;">
+                            <li style="margin:0;">Show floating language selector option is the easiest and suitable for most websites.</li>
+                            <li style="margin:0;">Show in menu option is best for <b>Flags</b>, <b>Flags with language name</b>, <b>Flags with language code</b>, <b>Language names</b>, <b>Language codes</b> widget looks.</li>
+                            <li style="margin:0;">You can use GTranslate Widget in any pre-defined widget locations.</li>
+                            <li style="margin:0;"><code>[gtranslate]</code> shortcode can be used anywhere on your website. <a href="#TB_inline?width=700&height=170&inlineId=gtranslate-shortcode-description" title="Learn more" class="thickbox" style="text-decoration:none"><span class="dashicons dashicons-welcome-learn-more"></span></a><div id="gtranslate-shortcode-description" style="display:none"><p>You can use <code>[gtranslate]</code> inside posts, menu items or anywhere else. In theme files you can call <code>echo do_shortcode(&#039;[gtranslate]&#039;);</code> in PHP context.</p><p>You can use additional <code>widget_look</code> attribute to place a specific selector, for example <code>[gtranslate widget_look=&quot;popup&quot;]</code>. Valid values are <b>float</b>, <b>dropdown_with_flags</b>, <b>popup</b>, <b>popup_search</b>, <b>dropdown</b>, <b>flags</b>, <b>flags_dropdown</b>, <b>flags_name</b>, <b>flags_code</b>, <b>lang_names</b>, <b>lang_codes</b>, <b>globe</b>.</p></div></li>
+                            <li style="margin:0;"><code>[gt-link lang=&quot;en&quot; label=&quot;English&quot; widget_look=&quot;flags_name&quot;]</code> shortcode can be used to render individual language links. <a href="#TB_inline?width=700&height=240&inlineId=gt-link-shortcode-description" title="Learn more" class="thickbox" style="text-decoration:none"><span class="dashicons dashicons-welcome-learn-more"></span></a><div id="gt-link-shortcode-description" style="display:none"><p>It is mainly used to easily place individual language links inside menu items. For example you can create a menu item with URL = #, Navigation Label = Spanish and Description = <code>[gt-link lang=&quot;es&quot; label=&quot;Spanish&quot; widget_look=&quot;flags_name&quot;]</code> and a single menu item will appear to change the language to Spanish.</p><p>Valid values for <code>widget_look</code> attribute are <b>flags</b>, <b>flags_code</b>, <b>flags_name</b>, <b>lang_codes</b>, <b>lang_names</b>.</p><p>Language codes for <code>lang</code> attribute are case sensitive. The full list can be found on <a href="https://gtranslate.io/supported-languages" target="_blank" rel="noreferrer">https://gtranslate.io/supported-languages</a>.</p></div></li>
+                            <li style="margin:0;">Wrapper selector CSS can be used to render the language selector inside matching elements.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="poststuff">
+                <div class="postbox">
+                    <h3 id="settings">Paid version advantages</h3>
+                    <div class="inside">
+                        <ul style="list-style-type:square;padding-left:20px;">
+                            <li style="margin:0;">Search engine indexing</li>
+                            <li style="margin:0;">Search engine friendly (SEF) URLs</li>
+                            <li style="margin:0;">Human level neural translations</li>
+                            <li style="margin:0;">Edit translations manually</li>
+                            <li style="margin:0;"><a href="https://gtranslate.io/website-translation-quote" title="Website Translation Price Calculator" target="_blank" rel="noreferrer">Automatic translation post-editing service and professional translations</a></li>
+                            <li style="margin:0;">Meta data translation (keywords, page description, etc...)</li>
+                            <li style="margin:0;">URL/slug translation</li>
+                            <li style="margin:0;">Language hosting (custom domain like example.fr, example.es)</li>
+                            <li style="margin:0;">Seamless updates</li>
+                            <li style="margin:0;">Increased international traffic and AdSense revenue</li>
+                            <li style="margin:0;">Works in China</li>
+                            <li style="margin:0;">Priority Live Chat support</li>
+                        </ul>
+
+                        <a href="https://gtranslate.io/?xyz=998#pricing" target="_blank" class="button" rel="noreferrer">Try Now (15 days free)</a> <a href="https://gtranslate.io/?xyz=998#faq" target="_blank" class="button" rel="noreferrer">FAQ</a> <a href="https://gtranslate.io/website-translation-quote" target="_blank" class="button" rel="noreferrer">Website Translation Quote</a> <a href="https://gtranslate.io/?xyz=998#contact" target="_blank" class="button" rel="noreferrer">Live Chat</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="poststuff">
+                <div class="postbox">
+                    <h3 id="settings">Useful links</h3>
+                    <div class="inside">
+                        <style>
+                        ul.useful_links_list {list-style-type:square;padding-left:20px;margin:0;}
+                        ul.useful_links_list li {margin:0;}
+                        ul.useful_links_list li a {text-decoration:none;}
+                        .inside .button {margin-top:10px;}
+                        </style>
+                        <table style="width:100%;" cellpadding="4">
+                            <tr>
+                                <td>
+                                    <ul class="useful_links_list">
+                                        <li><a href="https://translatex.com" target="_blank" rel="noreferrer">TranslateX - Translation API</a></li>
+                                        <li><a href="https://gtranslate.io/videos" target="_blank" rel="noreferrer">Videos</a></li>
+                                        <li><a href="https://docs.gtranslate.io/how-tos" target="_blank" rel="noreferrer">How-tos</a></li>
+                                        <li><a href="https://gtranslate.io/blog" target="_blank" rel="noreferrer">Blog</a></li>
+                                        <li><a href="https://gtranslate.io/?xyz=998#faq" target="_blank" rel="noreferrer">FAQ</a></li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul class="useful_links_list">
+                                        <li><a href="https://gtranslate.io/about-us" target="_blank" rel="noreferrer">About GTranslate team</a></li>
+                                        <li><a href="https://my.gtranslate.io/" target="_blank" rel="noreferrer">User dashboard</a></li>
+                                        <li><a href="https://gtranslate.io/?xyz=998#pricing" target="_blank" rel="noreferrer">Compare plans</a></li>
+                                        <li><a href="https://gtranslate.io/website-translation-quote" target="_blank" rel="noreferrer">Website Translation Quote</a></li>
+                                        <li><a href="https://gtranslate.io/detect-browser-language" target="_blank" rel="noreferrer">Detect browser language</a></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="poststuff">
+                <div class="postbox">
+                    <h3 id="settings">Live Chat (for paid plans and pre-sales questions)</h3>
+                    <div class="inside">
+                        <p>2am - 6pm (Mon - Fri) UTC-4</p>
+                        <p>We are here to make your experience with GTranslate more convenient.</p>
+                    </div>
+                    <h3 id="settings">Forum Support (free)</h3>
+                    <div class="inside">
+                        <p><a href="https://wordpress.org/support/plugin/gtranslate/" target="_blank" rel="noreferrer">WordPress Forum Support</a></p>
+                        <p>We try to help everyone as time permits.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+jQuery(document).ready(function($){
+    jQuery('input[name="alt_flags2[]"]').change(function() {
+        if($(this).prop('checked')) {
+            var lang_group = $(this).attr('data-lang-group');
+
+            // uncheck other items from lang group
+            $('input[name="alt_flags2[]"][data-lang-group="'+lang_group+'"]').prop('checked', false);
+            $(this).prop('checked', true);
+        }
+
+        $('#alt_us_hidden').prop('checked', $('#alt_us').prop('checked'));
+        $('#alt_ca_hidden').prop('checked', $('#alt_ca').prop('checked'));
+        $('#alt_br_hidden').prop('checked', $('#alt_br').prop('checked'));
+        $('#alt_mx_hidden').prop('checked', $('#alt_mx').prop('checked'));
+        $('#alt_ar_hidden').prop('checked', $('#alt_ar').prop('checked'));
+        $('#alt_co_hidden').prop('checked', $('#alt_co').prop('checked'));
+        $('#alt_qc_hidden').prop('checked', $('#alt_qc').prop('checked'));
+
+        RefreshDoWidgetCode();
+    });
+});
+
+var gt_lang_array = {"en":"English","ar":"Arabic","bg":"Bulgarian","zh-CN":"Chinese (Simplified)","zh-TW":"Chinese (Traditional)","hr":"Croatian","cs":"Czech","da":"Danish","nl":"Dutch","fi":"Finnish","fr":"French","de":"German","el":"Greek","hi":"Hindi","it":"Italian","ja":"Japanese","ko":"Korean","no":"Norwegian","pl":"Polish","pt":"Portuguese","ro":"Romanian","ru":"Russian","es":"Spanish","sv":"Swedish","ca":"Catalan","tl":"Filipino","iw":"Hebrew","id":"Indonesian","lv":"Latvian","lt":"Lithuanian","sr":"Serbian","sk":"Slovak","sl":"Slovenian","uk":"Ukrainian","vi":"Vietnamese","sq":"Albanian","et":"Estonian","gl":"Galician","hu":"Hungarian","mt":"Maltese","th":"Thai","tr":"Turkish","fa":"Persian","af":"Afrikaans","ms":"Malay","sw":"Swahili","ga":"Irish","cy":"Welsh","be":"Belarusian","is":"Icelandic","mk":"Macedonian","yi":"Yiddish","hy":"Armenian","az":"Azerbaijani","eu":"Basque","ka":"Georgian","ht":"Haitian Creole","ur":"Urdu","bn":"Bengali","bs":"Bosnian","ceb":"Cebuano","eo":"Esperanto","gu":"Gujarati","ha":"Hausa","hmn":"Hmong","ig":"Igbo","jw":"Javanese","kn":"Kannada","km":"Khmer","lo":"Lao","la":"Latin","mi":"Maori","mr":"Marathi","mn":"Mongolian","ne":"Nepali","pa":"Punjabi","so":"Somali","ta":"Tamil","te":"Telugu","yo":"Yoruba","zu":"Zulu","my":"Myanmar (Burmese)","ny":"Chichewa","kk":"Kazakh","mg":"Malagasy","ml":"Malayalam","si":"Sinhala","st":"Sesotho","su":"Sundanese","tg":"Tajik","uz":"Uzbek","am":"Amharic","co":"Corsican","haw":"Hawaiian","ku":"Kurdish (Kurmanji)","ky":"Kyrgyz","lb":"Luxembourgish","ps":"Pashto","sm":"Samoan","gd":"Scottish Gaelic","sn":"Shona","sd":"Sindhi","fy":"Frisian","xh":"Xhosa"};
+var languages = [];
+var language_codes = @@js_codes@@;
+var language_codes2 = @@js_codes2@@;
+
+if(language_codes.length == 0)
+    for(var key in gt_lang_array)
+        language_codes.push(key);
+if(language_codes2.length == 0)
+    for(var key in gt_lang_array)
+        language_codes2.push(key);
+
+function SyncCustomDomains() {
+    jQuery('#custom_domains_status_sync').show();
+
+    jQuery.ajax({
+        url: 'https://tdns.gtranslate.net/tdn-bin/load-custom-domains',
+        type: 'GET',
+        dataType: 'json',
+        headers: {"X-GT-Domain": window.gt_debug_main_domain||location.hostname},
+        success: function(data) {
+            jQuery('#custom_domains_status_sync').hide();
+
+            if(data.err) { // todo: nice alert box
+                if(data.err == 'no license')
+                    alert('No subscription found for "' + (window.gt_debug_main_domain||location.hostname) + '". Please subscribe at https://gtranslate.io/');
+                else if(data.err == 'no settings')
+                    alert('Make sure your subscription for "' + (window.gt_debug_main_domain||location.hostname) + '" has Language Hosting feature and Custom domains are configured in your GTranslate dashboard: https://my.gtranslate.io/settings#advanced');
+                else
+                    alert(data.err);
+
+                jQuery('#custom_domains').prop('checked', false);
+                RefreshDoWidgetCode();
+
+                return;
+            }
+
+            jQuery('#custom_domains_data').val(JSON.stringify(data));
+            jQuery('#custom_domains_list_tbl tr.lang_domain_row').remove();
+            for(l in data)
+                jQuery('#custom_domains_list_tbl tr:last').after('<tr class="lang_domain_row"><td>'+l+'</td><td>'+data[l]+'</td></tr>');
+            jQuery('.custom_domains_list').show();
+        },
+        error: function(e) {
+            alert('Something strange happened, please try again later.');
+
+            jQuery('#custom_domains').prop('checked', false);
+            RefreshDoWidgetCode();
+
+            jQuery('#custom_domains_status_sync').hide();
+            jQuery('.custom_domains_list').hide();
+        }
+    });
+}
+
+function RefreshDoWidgetCode() {
+    var widget_look = jQuery('#widget_look').val();
+
+    var switcher_horizontal_position = jQuery('#floating_language_selector').val().split('_').pop();
+    var switcher_vertical_position = jQuery('#floating_language_selector').val().split('_').shift();
+    var horizontal_position = jQuery('#floating_language_selector').val().split('_').pop();
+    var vertical_position = jQuery('#floating_language_selector').val().split('_').shift();
+
+    var float_switcher_open_direction = jQuery('#float_switcher_open_direction').val();
+    var switcher_open_direction = jQuery('#switcher_open_direction').val();
+
+    var default_language = jQuery('#default_language').val();
+    var native_language_names = jQuery('#native_language_names').prop('checked');
+    var detect_browser_language = jQuery('#detect_browser_language').prop('checked');
+    var add_new_line = jQuery('#add_new_line').prop('checked');
+    var select_language_label = jQuery('#select_language_label').val();
+    var flag_size = parseInt(jQuery('#flag_size').val());
+    var flag_style = jQuery('#flag_style').val();
+    var globe_size = parseInt(jQuery('#globe_size').val());
+    var globe_color = jQuery('#globe_color').val();
+
+    var pro_version = jQuery('#pro_version').prop('checked');
+    var enterprise_version = jQuery('#enterprise_version').prop('checked');
+
+    var url_structure = 'none';
+    if(pro_version)
+        url_structure = 'sub_directory';
+    else if(enterprise_version)
+        url_structure = 'sub_domain';
+
+    var wrapper_selector = jQuery('#wrapper_selector').val();
+
+    var dropdown_languages = jQuery('input[name="incl_langs[]"]:checked').map(function(){return jQuery(this).val()}).get();
+    var languages = jQuery('input[name="fincl_langs[]"]:checked').map(function(){return jQuery(this).val()}).get();
+    if(widget_look == 'dropdown' || widget_look == 'globe' || widget_look == 'lang_names' || widget_look == 'lang_codes')
+        languages = dropdown_languages;
+
+    var custom_domains = jQuery('#custom_domains:checked').length > 0 ? true : false;
+    var custom_domains_data = JSON.parse(jQuery('#custom_domains_data').val()||'{}');
+    var enable_cdn = jQuery('#enable_cdn:checked').length > 0 ? true : false;
+    var show_in_menu = jQuery('#show_in_menu').val();
+    var floating_language_selector = jQuery('#floating_language_selector').val();
+
+    var email_translation = jQuery('#email_translation').prop('checked');
+
+    var switcher_text_color = jQuery('#switcher_text_color').val();
+    var switcher_arrow_color = jQuery('#switcher_arrow_color').val();
+    var switcher_border_color = jQuery('#switcher_border_color').val();
+    var switcher_background_color = jQuery('#switcher_background_color').val();
+    var switcher_background_shadow_color = jQuery('#switcher_background_shadow_color').val();
+    var switcher_background_hover_color = jQuery('#switcher_background_hover_color').val();
+    var dropdown_text_color = jQuery('#dropdown_text_color').val();
+    var dropdown_hover_color = jQuery('#dropdown_hover_color').val();
+    var dropdown_background_color = jQuery('#dropdown_background_color').val();
+
+    var alt_flags = {};
+    jQuery('input[name="alt_flags[]"]:checked').map(function(){return jQuery(this).val()}).get().forEach(function(country_code) {
+        switch(country_code) {
+            case 'us': alt_flags['en'] = 'usa'; break;
+            case 'ca': alt_flags['en'] = 'canada'; break;
+            case 'br': alt_flags['pt'] = 'brazil'; break;
+            case 'mx': alt_flags['es'] = 'mexico'; break;
+            case 'ar': alt_flags['es'] = 'argentina'; break;
+            case 'co': alt_flags['es'] = 'colombia'; break;
+            case 'qc': alt_flags['fr'] = 'quebec'; break;
+            default: break;
+        }
+    });
+
+    var custom_css = jQuery('#custom_css').val();
+
+    var gt_settings = {
+        default_language: default_language,
+        url_structure: url_structure,
+        switcher_horizontal_position: 'inline',
+        horizontal_position: 'inline',
+        float_switcher_open_direction: float_switcher_open_direction,
+        switcher_open_direction: switcher_open_direction,
+        native_language_names: native_language_names,
+        add_new_line: add_new_line,
+        select_language_label: select_language_label,
+        flag_size: flag_size,
+        flag_style: flag_style,
+        globe_size: globe_size,
+        globe_color: globe_color,
+        languages: languages,
+        dropdown_languages: dropdown_languages,
+        custom_domains: custom_domains ? custom_domains_data : null,
+        alt_flags: alt_flags,
+
+        switcher_text_color: switcher_text_color,
+        switcher_arrow_color: switcher_arrow_color,
+        switcher_border_color: switcher_border_color,
+        switcher_background_color: switcher_background_color,
+        switcher_background_shadow_color: switcher_background_shadow_color,
+        switcher_background_hover_color: switcher_background_hover_color,
+        dropdown_text_color: dropdown_text_color,
+        dropdown_hover_color: dropdown_hover_color,
+        dropdown_background_color: dropdown_background_color,
+
+        custom_css: custom_css,
+    };
+
+    // disable loading on hover
+    window.gt_translate_script = true;
+
+    // make sure default language is on
+    if(widget_look == 'flags_dropdown' || widget_look == 'float' || widget_look == 'dropdown_with_flags' || widget_look == 'flags' || widget_look == 'flags_name' || widget_look == 'flags_code' || widget_look == 'popup' || widget_look == 'popup_search')
+        jQuery('#fincl_langs'+default_language).prop('checked', true);
+    if(widget_look == 'dropdown' || widget_look == 'globe' || widget_look == 'lang_names' || widget_look == 'lang_codes')
+        jQuery('#incl_langs'+default_language).prop('checked', true);
+
+    if(pro_version || enterprise_version) {
+        if(enterprise_version) {
+            jQuery('#custom_domains_option').show();
+            if(custom_domains)
+                jQuery('.custom_domains_list').show();
+            else
+                jQuery('.custom_domains_list').hide();
+        } else {
+            jQuery('#custom_domains_option').hide();
+            jQuery('.custom_domains_list').hide();
+        }
+
+        jQuery('#url_translation_option').show();
+        jQuery('#hreflang_tags_option').show();
+        jQuery('#email_translation_option').show();
+        if(email_translation)
+            jQuery('#email_translation_debug_option').show();
+        else
+            jQuery('#email_translation_debug_option').hide();
+    } else {
+        jQuery('#custom_domains_option').hide();
+        jQuery('#url_translation_option').hide();
+        jQuery('#hreflang_tags_option').hide();
+        jQuery('#email_translation_option').hide();
+        jQuery('#email_translation_debug_option').hide();
+    }
+
+    if(widget_look == 'dropdown' || widget_look == 'flags_dropdown' || widget_look == 'globe' || widget_look == 'lang_names' || widget_look == 'lang_codes') {
+        jQuery('#dropdown_languages_option').show();
+    } else {
+        jQuery('#dropdown_languages_option').hide();
+    }
+
+    if(widget_look == 'globe') {
+        jQuery('#alternative_flags_option').show();
+    } else {
+        jQuery('#alternative_flags_option').hide();
+    }
+
+    if(widget_look == 'flags' || widget_look == 'flags_dropdown' || widget_look == 'float' || widget_look == 'dropdown_with_flags' || widget_look == 'flags_name' || widget_look == 'flags_code' || widget_look == 'popup' || widget_look == 'popup_search') {
+        jQuery('#flag_languages_option').show();
+        jQuery('#alternative_flags_option').show();
+    } else {
+        jQuery('#flag_languages_option').hide();
+        if(widget_look != 'globe')
+            jQuery('#alternative_flags_option').hide();
+    }
+
+    if(widget_look == 'flags_dropdown') {
+        jQuery('#line_break_option').show();
+    } else {
+        jQuery('#line_break_option').hide();
+    }
+
+    if(widget_look == 'dropdown' || widget_look == 'lang_names' || widget_look == 'lang_codes' || widget_look == 'globe') {
+        jQuery('#flag_style_option').hide();
+
+        if(widget_look == 'globe')
+            jQuery('#flag_size_option').show();
+        else
+            jQuery('#flag_size_option').hide();
+    } else {
+        jQuery('#flag_style_option').show();
+
+        if(widget_look == 'float')
+            jQuery('#flag_size_option').hide();
+        else
+            jQuery('#flag_size_option').show();
+    }
+
+    if(widget_look == 'dropdown_with_flags') {
+        jQuery('.switcher_color_options').show();
+        jQuery('#switcher_open_direction_option').show();
+    } else {
+        jQuery('.switcher_color_options').hide();
+        jQuery('#switcher_open_direction_option').hide();
+    }
+
+    if(widget_look == 'globe') {
+        jQuery('#globe_size_option').show();
+        jQuery('.globe_color_options').show();
+    } else {
+        jQuery('#globe_size_option').hide();
+        jQuery('.globe_color_options').hide();
+    }
+
+    if(widget_look == 'dropdown') {
+        jQuery('#select_language_label_option').show();
+    } else {
+        jQuery('#select_language_label_option').hide();
+    }
+
+    if(widget_look == 'float') {
+        jQuery('#float_switcher_open_direction_option').show();
+    } else {
+        jQuery('#float_switcher_open_direction_option').hide();
+    }
+
+    var init_widget_code = '<div class="gtranslate_wrapper"></div>';
+    init_widget_code += '<script>window.gtranslateSettings = ' + JSON.stringify(gt_settings) + '<\/script>';
+    var widget_short_name = widget_look.split('_').map(function(el){return el.charAt(0)}).join('');
+    var widgets_location = '@@widgets_location@@';
+    if(widget_short_name.length == 1)
+        widget_short_name = widget_look;
+    init_widget_code += '<s'+'cript src="'+widgets_location+widget_short_name+'.js" defer><\/script>';
+
+    jQuery('html').attr('lang', gt_settings.default_language);
+
+    ShowWidgetPreview(init_widget_code);
+}
+
+function ShowWidgetPreview(widget_preview) {
+    jQuery('#widget_preview').html('');
+    jQuery('style.gtranslate_css').remove();
+    jQuery('#widget_preview').html(widget_preview);
+
+    setTimeout(function(){
+        jQuery('a[data-gt-lang]').attr('onclick', 'return false;');
+        jQuery('select.gt_selector option').removeAttr('data-gt-href');
+    }, 1000);
+}
+
+@@values@@
+
+if(jQuery('#pro_version:checked').length || jQuery('#enterprise_version:checked').length) {
+    if(jQuery('#enterprise_version:checked').length) {
+        jQuery('#custom_domains_option').show();
+        if(jQuery('#custom_domains:checked').length)
+            jQuery('.custom_domains_list').show();
+        else
+            jQuery('.custom_domains_list').hide();
+    } else {
+        jQuery('#custom_domains_option').hide();
+        jQuery('.custom_domains_list').hide();
+    }
+
+    jQuery('#url_translation_option').show();
+    jQuery('#hreflang_tags_option').show();
+    jQuery('#email_translation_option').show();
+    if(jQuery('#email_translation:checked').length)
+        jQuery('#email_translation_debug_option').show();
+    else
+        jQuery('#email_translation_debug_option').hide();
+}
+
+if(gt_widget_look == 'dropdown' || gt_widget_look == 'flags_dropdown' || gt_widget_look == 'globe' || gt_widget_look == 'lang_names' || gt_widget_look == 'lang_codes') {
+    jQuery('#dropdown_languages_option').show();
+} else {
+    jQuery('#dropdown_languages_option').hide();
+}
+
+if(gt_widget_look == 'dropdown_with_flags') {
+    jQuery('.switcher_color_options').show();
+    jQuery('#switcher_open_direction_option').show();
+} else {
+    jQuery('.switcher_color_options').hide();
+    jQuery('#switcher_open_direction_option').hide();
+}
+
+if(gt_widget_look == 'float') {
+    jQuery('#float_switcher_open_direction_option').show();
+} else {
+    jQuery('#float_switcher_open_direction_option').hide();
+}
+
+if(gt_widget_look == 'globe') {
+    jQuery('#alternative_flags_option').show();
+    jQuery('#globe_size_option').show();
+    jQuery('.globe_color_options').show();
+} else {
+    jQuery('#alternative_flags_option').hide();
+    jQuery('#globe_size_option').hide();
+    jQuery('.globe_color_options').hide();
+}
+
+if(gt_widget_look == 'flags' || gt_widget_look == 'flags_dropdown' || gt_widget_look == 'float' || gt_widget_look == 'dropdown_with_flags' || gt_widget_look == 'flags_name' || gt_widget_look == 'flags_code' || gt_widget_look == 'popup' || gt_widget_look == 'popup_search') {
+    jQuery('#flag_languages_option').show();
+    jQuery('#alternative_flags_option').show();
+} else {
+    jQuery('#flag_languages_option').hide();
+    if(gt_widget_look != 'globe')
+        jQuery('#alternative_flags_option').hide();
+}
+
+if(gt_widget_look == 'flags_dropdown') {
+    jQuery('#line_break_option').show();
+} else {
+    jQuery('#line_break_option').hide();
+}
+
+if(gt_widget_look == 'dropdown' || gt_widget_look == 'lang_names' || gt_widget_look == 'lang_codes' || gt_widget_look == 'globe') {
+    jQuery('#flag_size_option,#flag_style_option').hide();
+} else {
+    jQuery('#flag_style_option').show();
+
+    if(gt_widget_look == 'float')
+        jQuery('#flag_size_option').hide();
+    else
+        jQuery('#flag_size_option').show();
+}
+
+if(gt_widget_look == 'dropdown') {
+    jQuery('#select_language_label_option').show();
+} else {
+    jQuery('#select_language_label_option').hide();
+}
+
+jQuery(function(){
+    jQuery(".connectedSortable1").sortable({connectWith: ".connectedSortable1"}).disableSelection();
+    jQuery(".connectedSortable2").sortable({connectWith: ".connectedSortable2"}).disableSelection();
+    jQuery(".connectedSortable1").on("sortstop", function(event, ui) {
+        language_codes = jQuery(".connectedSortable1 li input").map(function() {return jQuery(this).val();}).toArray();
+
+        jQuery('#language_codes_order').val(language_codes.join(','));
+        RefreshDoWidgetCode();
+    });
+
+    jQuery(".connectedSortable2").on("sortstop", function(event, ui) {
+        language_codes2 = jQuery(".connectedSortable2 li input").map(function() {return jQuery(this).val();}).toArray();
+
+        jQuery('#language_codes_order2').val(language_codes2.join(','));
+        RefreshDoWidgetCode();
+    });
+});
+
+function light_color_scheme() {
+    jQuery('#switcher_text_color').iris('color', '#666');
+    jQuery('#switcher_arrow_color').iris('color', '#666');
+    jQuery('#switcher_border_color').iris('color', '#ccc');
+    jQuery('#switcher_background_color').iris('color', '#fff');
+    jQuery('#switcher_background_shadow_color').iris('color', '#efefef');
+    jQuery('#switcher_background_hover_color').iris('color', '#f0f0f0');
+    jQuery('#dropdown_text_color').iris('color', '#000');
+    jQuery('#dropdown_hover_color').iris('color', '#fff');
+    jQuery('#dropdown_background_color').iris('color', '#eee');
+
+    return false;
+}
+
+function dark_color_scheme() {
+    jQuery('#switcher_text_color').iris('color', '#f7f7f7');
+    jQuery('#switcher_arrow_color').iris('color', '#f2f2f2');
+    jQuery('#switcher_border_color').iris('color', '#161616');
+    jQuery('#switcher_background_color').iris('color', '#303030');
+    jQuery('#switcher_background_shadow_color').iris('color', '#474747');
+    jQuery('#switcher_background_hover_color').iris('color', '#3a3a3a');
+    jQuery('#dropdown_text_color').iris('color', '#eaeaea');
+    jQuery('#dropdown_hover_color').iris('color', '#748393');
+    jQuery('#dropdown_background_color').iris('color', '#474747');
+
+    return false;
+}
+
+// selected languages
+@@selected@@
+// alt flags
+@@alts@@
+RefreshDoWidgetCode();
+        </script>
+        <style>
+        #widget_preview a:focus {box-shadow:none;outline:none;}
+        #custom_domains_list_tbl th {text-align:left;}
+        #custom_domains_list_tbl td {padding:5px 0;}
+        .switcher_color_options button {box-shadow:none !important;border:1px solid #b4b9be !important;border-radius:0 !important;}
+        .switcher_color_options h3 a {text-decoration:none;font-weight:400;}
+        .switcher_color_options h3 a:hover {text-decoration:underline;}
+        .postbox #settings {padding-left:12px;}
+        .og_left_col {      width: 59%;     }
+        .og_right_col {     width: 39%;     float: right;       }
+        .og_left_col #poststuff,        .og_right_col #poststuff {      min-width: 0;       }
+        table.form-table tr th,     table.form-table tr td {        line-height: 1.5;       }
+        table.form-table tr th {        font-weight: bold;      }
+        table.form-table tr th[scope=row] { min-width: 300px;       }
+        table.form-table tr td hr {     height: 1px;        margin: 0px;        background-color: #DFDFDF;      border: none;       }
+        table.form-table .dashicons-before {        margin-right: 10px;     font-size: 12px;        opacity: 0.5;       }
+        table.form-table .dashicons-facebook-alt {      color: #3B5998;     }
+        table.form-table .dashicons-googleplus {        color: #D34836;     }
+        table.form-table .dashicons-twitter {       color: #55ACEE;     }
+        table.form-table .dashicons-rss {       color: #FF6600;     }
+        table.form-table .dashicons-admin-site,     table.form-table .dashicons-admin-generic {     color: #666;        }
+
+        .connectedSortable1, .connectedSortable1 li, .connectedSortable2, .connectedSortable2 li {margin:0;padding:0;}
+        .connectedSortable1 li label, .connectedSortable2 li label {cursor:move;}
+
+        @keyframes gt-icon-spin-animation {
+            0% {transform:rotate(0deg);}
+            100% {transform:rotate(359deg);}
+        }
+        .gt-icon-spin {animation:gt-icon-spin-animation 2s infinite linear;}
+        </style>
+
+        <script>window.intercomSettings = {app_id: "r70azrgx", 'platform': 'wordpress', 'translate_from': '@@intercom@@};(function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',intercomSettings);}else{var d=document;var i=function(){i.c(arguments)};i.q=[];i.c=function(args){i.q.push(args)};w.Intercom=i;function l(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/r70azrgx';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);}if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})()</script>
+
+        

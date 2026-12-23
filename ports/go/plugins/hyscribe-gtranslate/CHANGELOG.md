@@ -1,0 +1,10 @@
+# Changelog
+
+Every release note of this port carries the credit line below.
+
+## 5.0.2 (Unreleased)
+
+Drop-in port for GTranslate 5.0.2 by Translate AI Multilingual Solutions (GTranslate Inc.), GPLv2 or later.
+
+- Ports GTranslate 5.0.2 to HyScribe's extension runtime under the name HyScribe GTranslate (`hyscribe-gtranslate`), written in Go, with HyScaler as author. See the README for what is ported and what is left out.
+- Keeps the original's compatibility identifiers, including the plugin file in `replaces`, the option `GTranslate`, its shortcodes and its block name.

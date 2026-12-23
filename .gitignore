@@ -4,3 +4,5 @@
 /ports/*/*/*/fuzz/artifacts/
 /.claude/
 /ports/rust/plugins/hyscribe-wxr-importer/tests/ttd/
+/ports/go/*/*/internal/
+/ports/go/*/*/wit/
