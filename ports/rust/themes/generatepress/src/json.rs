@@ -85,11 +85,10 @@ impl Reader<'_> {
     }
 
     fn digits(&mut self) -> usize {
-        let from = self.at;
-        while self.peek().is_some_and(|b| b.is_ascii_digit()) {
-            self.at += 1;
-        }
-        self.at - from
+        let rest = self.bytes.get(self.at..).unwrap_or_default();
+        let count = rest.iter().take_while(|b| b.is_ascii_digit()).count();
+        self.at += count;
+        count
     }
 
     fn number(&mut self) -> Option<Json> {
@@ -131,17 +130,17 @@ impl Reader<'_> {
     }
 
     fn string(&mut self) -> Option<String> {
-        self.at += 1;
+        // Read from a slice, so no step of the reader can go back.
+        let mut rest = self.bytes.get(self.at + 1..).unwrap_or_default().iter();
         let mut out = Vec::new();
-        loop {
-            let byte = self.peek()?;
-            self.at += 1;
+        while let Some(&byte) = rest.next() {
             match byte {
-                b'"' => return String::from_utf8(out).ok(),
+                b'"' => {
+                    self.at = self.bytes.len() - rest.len();
+                    return String::from_utf8(out).ok();
+                }
                 b'\\' => {
-                    let escape = self.peek()?;
-                    self.at += 1;
-                    let unescaped = match escape {
+                    let unescaped = match rest.next()? {
                         b'"' => '"',
                         b'\\' => '\\',
                         b'/' => '/',
@@ -150,7 +149,12 @@ impl Reader<'_> {
                         b'n' => '\n',
                         b'r' => '\r',
                         b't' => '\t',
-                        b'u' => self.unicode()?,
+                        b'u' => {
+                            self.at = self.bytes.len() - rest.len();
+                            let code = self.unicode()?;
+                            rest = self.bytes.get(self.at..).unwrap_or_default().iter();
+                            code
+                        }
                         _ => return None,
                     };
                     out.extend(unescaped.encode_utf8(&mut [0; 4]).as_bytes());
@@ -159,6 +163,7 @@ impl Reader<'_> {
                 other => out.push(other),
             }
         }
+        None
     }
 
     fn unicode(&mut self) -> Option<char> {
@@ -190,18 +195,26 @@ impl Reader<'_> {
             self.at += 1;
             return Some(items);
         }
-        loop {
-            items.push(item(self)?);
+        // Each turn reads a byte at least, so the text's length bounds it.
+        let closed = (self.at..self.bytes.len()).find_map(|_| {
+            let Some(member) = item(self) else {
+                return Some(false);
+            };
+            items.push(member);
             self.space();
-            match self.peek()? {
-                b',' => self.at += 1,
-                byte if byte == close => {
+            match self.peek() {
+                Some(b',') => {
                     self.at += 1;
-                    return Some(items);
+                    None
                 }
-                _ => return None,
+                Some(byte) if byte == close => {
+                    self.at += 1;
+                    Some(true)
+                }
+                _ => Some(false),
             }
-        }
+        });
+        closed.filter(|closed| *closed).map(|_| items)
     }
 
     fn array(&mut self, depth: usize) -> Option<Json> {
