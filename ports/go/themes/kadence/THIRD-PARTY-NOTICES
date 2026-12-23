@@ -1,0 +1,15 @@
+Third party notices for the files of Kadence 1.6.0.2 this package ships unchanged in public/, and for the icons its code prints.
+
+public/style.css, public/theme.json, public/readme.txt and the files of public/assets/css/ and public/assets/js/ but those named below are Kadence's own files, by Kadence WP. Its style.css header and readme.txt state "License: GNU General Public License v3.0 (or later)" (https://www.gnu.org/licenses/gpl-3.0.html), and its readme.txt credits the Rig starter theme (https://wprig.io/). They keep those terms here, unchanged.
+
+public/assets/css/global.min.css begins with normalize.css v8.0.1 by Nicolas Gallagher and Jonathan Neal, MIT License (https://github.com/necolas/normalize.css).
+
+public/assets/js/splide.min.js is Splide 4.1.2 by Naotoshi Fujita, MIT License (https://splidejs.com/); public/assets/css/kadence-splide.min.css holds Splide's styles.
+
+public/assets/js/css-vars-ponyfill.min.js is css-vars-ponyfill 2.3.2, (c) 2018-2020 John Hildenbiddle, MIT License (https://github.com/jhildenbiddle/css-vars-ponyfill).
+
+The SVG icons the theme prints, in extension.wasm, are the 24 by 24 icons of Feather (https://feathericons.com), MIT License, and the 16 by 16 and 32 by 32 icons of IcoMoon Free (https://icomoon.io/#icons-icomoon), GPL or CC BY 4.0, as Kadence ships them. Kadence's readme.txt lists Font Awesome icons under the SIL Open Font License 1.1; they are not in this package, and nor are the brand and payment marks of no stated source.
+
+Left out of this package: the screenshot (photos under CC0) and the admin images, the font files of assets/fonts, the editor, admin and plugin integration styles and scripts, Simple Lightbox (assets/js/simplelightbox.min.js and assets/css/simplelightbox.min.css, whose licence the original does not state) and the vendor folder.
+
+The port's own code, in extension.wasm, is AGPL-3.0-or-later (LICENSE).

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The header and footer over both fixtures: every variant of
+# variants/header.php on the front page, the main ones on the other pages.
+default	default,hdr-rows,hdr-menus,hdr-primary,hdr-logo,hdr-logo-tag,hdr-title,hdr-mobile,hdr-drawer-left,hdr-sticky,hdr-sticky-top,hdr-sticky-main,hdr-items,hdr-members,ftr-rows,ftr-html,ftr-plain	/
+default	default,hdr-rows,hdr-menus,hdr-logo,hdr-mobile,hdr-sticky,ftr-rows	/?p=1
+default	default,hdr-rows,hdr-menus,hdr-logo,hdr-mobile,hdr-sticky,ftr-rows	/?page_id=2
+default	default,hdr-rows,hdr-menus,hdr-logo,hdr-mobile,hdr-sticky,ftr-rows	/?cat=1
+default	default,hdr-rows,hdr-menus,hdr-logo,hdr-mobile,hdr-sticky,ftr-rows	/?s=hello
+default	default,hdr-rows,hdr-menus,hdr-logo,hdr-mobile,hdr-sticky,ftr-rows	/?p=999
+ttd	default,hdr-rows,hdr-menus,hdr-primary,hdr-logo,hdr-logo-tag,hdr-title,hdr-mobile,hdr-drawer-left,hdr-sticky,hdr-sticky-top,hdr-sticky-main,hdr-items,hdr-members,ftr-rows,ftr-html,ftr-plain	/
+ttd	default,hdr-rows,hdr-menus,hdr-logo,hdr-mobile,hdr-sticky,ftr-rows	/?p=1
+ttd	default,hdr-rows,hdr-menus,hdr-logo,hdr-mobile,hdr-sticky,ftr-rows	/?page_id=703
+ttd	default,hdr-rows,hdr-menus,hdr-logo,hdr-mobile,hdr-sticky,ftr-rows	/?cat=2
+ttd	default,hdr-rows,hdr-menus,hdr-logo,hdr-mobile,hdr-sticky,ftr-rows	/?s=hello
+ttd	default,hdr-rows,hdr-menus,hdr-logo,hdr-mobile,hdr-sticky,ftr-rows	/?p=99999

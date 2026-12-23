@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The calls of the content templates (see base.list). "%id%" is the post's
+# ID, or the queried object's on the page; a line with "%cat%" is recorded
+# for each of that post's categories.
+page	is	is_singular	[""]
+page	is	is_singular	["post"]
+page	is	is_singular	["page"]
+page	is	is_singular	["attachment"]
+page	is	is_singular	["product"]
+page	is	is_post_type_archive	["product"]
+page	is	is_post_type_archive	
+page	is	is_tax	
+page	is	is_author	
+page	is	is_date	
+page	is	is_day	
+page	is	is_month	
+page	is	is_year	
+page	is	is_admin	
+page	is	pings_open	
+page	is	current_user_can	["publish_posts"]
+page	is	post_password_required	
+page	is	have_comments	
+page	is	wp_attachment_is	["audio"]
+page	is	wp_attachment_is	["video"]
+page	is	post_type_supports	["post","thumbnail"]
+page	is	post_type_supports	["page","thumbnail"]
+page	is	post_type_supports	["attachment","thumbnail"]
+page	is	post_type_supports	["attachment:audio","thumbnail"]
+page	is	post_type_supports	["attachment:video","thumbnail"]
+page	is	post_type_supports	["attachment","comments"]
+page	is	post_type_supports	["post","author"]
+page	is	post_type_supports	["page","author"]
+page	is	post_type_supports	["attachment","author"]
+page	is	has_post_thumbnail	
+page	is	has_term	["","category"]
+page	get	get_queried_object	
+page	get	get_taxonomy	["category"]
+page	get	get_taxonomy	["post_tag"]
+page	get	get_taxonomy	["post_format"]
+page	get	get_post_type_object	["page"]
+page	get	get_post_type_object	["attachment"]
+page	get	get_post_types	[{"has_archive":true,"_builtin":false},"names"]
+page	get	get_query_var	["paged"]
+page	get	get_the_time	["Y"]
+page	get	get_the_time	["m"]
+page	get	home_url	["/"]
+page	get	get_post_ancestors	["%id%"]
+page	get	wp_get_post_terms	["%id%","category",{"orderby":"parent","order":"DESC"}]
+page	get	get_ancestors	["%id%","category"]
+page	get	get_ancestors	["%cat%","category"]
+page	get	get_post_field	["post_parent"]
+page	get	get_post_field	["post_author"]
+page	get	get_post_thumbnail_id	
+page	get	get_the_post_thumbnail_caption	
+page	get	get_the_title	
+page	get	get_the_tags	
+page	get	get_the_author_meta	["url"]
+page	get	get_the_author_meta	["ID"]
+page	get	get_the_author_meta	["occupation"]
+page	get	get_the_author_meta	["display_name"]
+page	get	get_the_author_meta	["facebook"]
+page	get	get_the_author_meta	["twitter"]
+page	get	get_the_author_meta	["instagram"]
+page	get	get_the_author_meta	["threads"]
+page	get	get_the_author_meta	["youtube"]
+page	get	get_the_author_meta	["flickr"]
+page	get	get_the_author_meta	["vimeo"]
+page	get	get_the_author_meta	["linkedin"]
+page	get	get_the_author_meta	["pinterest"]
+page	get	get_the_author_meta	["dribbble"]
+page	get	get_the_author_meta	["amazon"]
+page	get	get_the_author_meta	["medium"]
+page	get	get_the_author_meta	["goodreads"]
+page	get	get_the_author_meta	["bookbub"]
+page	get	get_the_time	["U"]
+page	get	get_the_modified_time	["U"]
+page	get	get_the_date	
+page	get	get_the_modified_date	
+page	get	get_permalink	
+page	get	the_title_attribute	[{"echo":false}]
+page	get	wp_get_current_commenter	
+page	option	thread_comments	
+page	option	require_name_email	
+post	is	post_password_required	
+post	is	has_post_thumbnail	
+post	is	has_term	["","category"]
+post	is	has_term	["","post_tag"]
+post	is	comments_open	
+post	get	get_permalink	
+post	get	get_the_title	
+post	get	get_the_terms	["%id%","category"]
+post	get	get_term_meta	["%cat%","archive_category_color",true]
+post	get	get_term_meta	["%cat%","archive_category_hover_color",true]
+post	get	get_post_thumbnail_id	
+post	get	the_title_attribute	[{"echo":false}]
+post	get	get_post_field	["post_author"]
+post	get	get_post_field	["post_parent"]
+post	get	get_the_author_meta	["url"]
+post	get	get_the_time	["U"]
+post	get	get_the_modified_time	["U"]
+post	get	get_the_date	
+post	get	get_the_modified_date	
+post	get	get_comments_number	
+post	get	get_the_tags	
+post	get	get_the_post_thumbnail_caption	
+post	get	wp_get_post_terms	["%id%","category",{"orderby":"parent","order":"DESC"}]
+post	get	get_ancestors	["%cat%","category"]

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The calls of the styles and scripts components, as calls/base.list.
+page	option	kadence_global_palette	
+page	option	show_avatars	
+page	is	is_singular	["post"]
+page	is	is_singular	["page"]
+page	is	is_singular	["product"]
+page	get	get_post_types	[{"public":true,"_builtin":false}]
+page	is	has_post_thumbnail	
+page	get	get_the_post_thumbnail_url	[null,"full"]
+page	get	get_template_directory_uri	
+page	is	is_singular	["book"]

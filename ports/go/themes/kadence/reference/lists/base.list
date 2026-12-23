@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Pages over the default install: fixture, variants of variants.php (by
+# commas) and the URL, by tabs.
+default	default	/
+default	default	/?p=1
+default	default	/?page_id=2
+default	default	/?cat=1
+default	default	/?s=hello
+default	default	/?s=nothing-here
+default	default	/?p=999
+default	default	/?author=1
+default	default	/?m=2026

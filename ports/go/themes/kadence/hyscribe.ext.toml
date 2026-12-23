@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Kadence's manifest (HyScribe's ADR 0023): the options and hooks its port
+# uses. Its name and headers are its public/style.css's. The kadence_* hooks
+# are the theme's own, fired by its templates.
+
+[extension]
+kind = "theme"
+id = "kadence"
+version = "1.6.0.2"
+sdk = "0.8"
+compatibility = "partial"
+license = "AGPL-3.0-or-later"
+
+[capabilities]
+options = [
+  "theme_mods_kadence", "kadence_global_palette", "page_on_front", "page_for_posts", "thread_comments",
+  "require_name_email", "show_avatars", "date_format", "time_format",
+]
+
+[meta]
+read = [
+  "_kad_post_layout", "_kad_post_sidebar_id", "_kad_post_content_style", "_kad_post_feature",
+  "_kad_post_feature_position", "_kad_post_title", "_kad_post_transparent", "_kad_post_vertical_padding",
+  "_kad_post_header", "_kad_post_footer", "_kad_post_classname", "_wp_attachment_image_alt",
+  "archive_category_color", "archive_category_hover_color",
+]
+
+[hooks]
+actions = [
+  "after_setup_theme", "widgets_init", "admin_init", "wp_enqueue_scripts", "wp_head", "wp_footer",
+  "kadence_before_header", "kadence_header", "kadence_top_header", "kadence_main_header", "kadence_bottom_header",
+  "kadence_render_header_column", "kadence_site_branding", "kadence_primary_navigation", "kadence_secondary_navigation",
+  "kadence_header_html", "kadence_header_button", "kadence_header_social", "kadence_header_search",
+  "kadence_mobile_header", "kadence_mobile_top_header", "kadence_mobile_main_header", "kadence_mobile_bottom_header",
+  "kadence_render_mobile_header_column", "kadence_mobile_site_branding", "kadence_navigation_popup_toggle",
+  "kadence_mobile_navigation", "kadence_mobile_html", "kadence_mobile_button", "kadence_mobile_social",
+  "kadence_hero_header", "kadence_entry_hero", "kadence_entry_header", "kadence_entry_archive_hero",
+  "kadence_entry_archive_header", "kadence_single", "kadence_single_content", "kadence_404_content", "kadence_comments",
+  "kadence_archive", "kadence_loop_entry", "kadence_loop_entry_thumbnail", "kadence_loop_entry_header",
+  "kadence_loop_entry_content", "kadence_footer", "kadence_top_footer", "kadence_middle_footer", "kadence_bottom_footer",
+  "kadence_render_footer_column", "kadence_footer_html", "kadence_footer_navigation", "kadence_footer_social",
+]
+filters = [
+  "body_class", "comment_form_default_fields", "comment_form_defaults", "embed_defaults", "embed_oembed_html",
+  "excerpt_length", "excerpt_more", "get_comment_date", "get_comment_time", "get_search_form", "get_the_archive_title",
+  "nav_menu_item_title", "nav_menu_link_attributes", "page_menu_link_attributes", "script_loader_tag",
+  "the_author_description", "walker_nav_menu_start_el", "widget_nav_menu_args", "wp_resource_hints",
+  "wp_sitemaps_enabled", "kadence_dynamic_css",
+]

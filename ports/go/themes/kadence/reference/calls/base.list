@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The calls the port makes whose answers facts.php records: scope (page,
+# or post for each post of the main query), kind (is, get, print or
+# option), the function and its arguments as a JSON list, by tabs.
+page	is	is_singular	
+page	is	is_archive	
+page	is	is_home	
+page	is	is_front_page	
+page	is	is_search	
+page	is	is_404	
+page	is	is_page	
+page	is	is_single	
+page	is	is_attachment	
+page	is	is_rtl	
+page	is	has_custom_logo	
+page	get	get_post_type	
+page	get	get_queried_object_id	
+post	get	get_post_type	
+post	get	get_the_ID	
+post	is	has_post_thumbnail	
+post	get	get_post_format	
+page	get	get_the_ID	
+page	is	is_category	
+page	is	is_tag	
+page	option	page_on_front	
+page	option	page_for_posts	
+page	is	post_type_supports	["post","comments"]
+page	is	post_type_supports	["page","comments"]
+page	is	comments_open	
+page	get	get_comments_number	

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The styles and scripts over both fixtures: fixture, variants of
+# variants/css.php (by commas) and the URL, by tabs.
+default	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/
+default	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/?p=1
+default	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/?page_id=2
+default	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/?cat=1
+default	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/?s=hello
+default	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/?p=999
+default	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/?m=2026
+ttd	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/?p=1011
+ttd	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/?p=1016
+ttd	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/?page_id=2
+ttd	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/?tag=featured-image
+ttd	default,css-palette,css-complement,css-backgrounds,css-google,css-google-inherit,css-layout,css-buttons,css-header,css-logo-icon,css-sticky,css-transparent,css-footer,css-scroll,css-titles,css-featured,css-ie11,css-post-types	/?s=image

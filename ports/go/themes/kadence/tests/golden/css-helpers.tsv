@@ -1,0 +1,92 @@
+add_property	["color","red"]	"a{color:red;}"
+add_property	["color",""]	""
+add_property	["color",false]	""
+add_property	["color","0"]	""
+add_property	["border-top-left-radius","3px"]	"a{border-top-left-radius:3px;-webkit-border-top-left-radius:3px;-moz-border-radius-topleft:3px;}"
+add_property	["border-top-right-radius","4px"]	"a{border-top-right-radius:4px;-webkit-border-top-right-radius:4px;-moz-border-radius-topright:4px;}"
+add_property	["border-bottom-left-radius","5px"]	"a{border-bottom-left-radius:5px;-webkit-border-bottom-left-radius:5px;-moz-border-radius-bottomleft:5px;}"
+add_property	["border-bottom-right-radius","6px"]	"a{border-bottom-right-radius:6px;-webkit-border-bottom-right-radius:6px;-moz-border-radius-bottomright:6px;}"
+add_property	["border-bottom-right-radius",""]	""
+add_property	["transition","all 0.3s"]	"a{transition:all 0.3s;-webkit-transition:all 0.3s;-moz-transition:all 0.3s;}"
+add_property	["transition-delay","1s"]	"a{transition-delay:1s;-webkit-transition-delay:1s;-moz-transition-delay:1s;}"
+add_property	["transition-duration","2s"]	"a{transition-duration:2s;-webkit-transition-duration:2s;-moz-transition-duration:2s;}"
+add_property	["transition-property","opacity"]	"a{transition-property:opacity;-webkit-transition-property:opacity;-moz-transition-property:opacity;}"
+add_property	["transition-timing-function","ease"]	"a{transition-timing-function:ease;-webkit-transition-timing-function:ease;-moz-transition-timing-function:ease;}"
+add_property	["background-image","http://example.test/a.jpg"]	"a{background-image:url('http://example.test/a.jpg');}"
+add_property	["background-image","var(--bg)"]	"a{background-image:var(--bg);}"
+add_property	["background-image","linear-gradient(#000,#fff)"]	"a{background-image:url('linear-gradient(#000,#fff)');}"
+add_property	["content","x"]	"a{content:\"x\";}"
+add_property	["content",""]	"a{content:\"\";}"
+add_property	["line-height",0]	"a{line-height:0px;}"
+add_property	["line-height","0"]	"a{line-height:0px;}"
+add_property	["line-height","0.0"]	"a{line-height:0px;}"
+add_property	["line-height",1.5]	"a{line-height:1.5;}"
+add_property	["line-height","normal"]	"a{line-height:normal;}"
+hex2rgb	[""]	""
+hex2rgb	[null]	""
+hex2rgb	["transparent"]	"255, 255, 255"
+hex2rgb	["#fff"]	"255, 255, 255"
+hex2rgb	["#ABC"]	"170, 187, 204"
+hex2rgb	["#2B6CB0"]	"43, 108, 176"
+hex2rgb	["2b6cb0"]	"43, 108, 176"
+hex2rgb	["#12345"]	"255, 255, 255"
+hex2rgb	["#1234567"]	"255, 255, 255"
+hex2rgb	["#zz0011"]	"0, 0, 17"
+hex2rgb	["#g0g"]	"0, 0, 0"
+hex2rgb	["palette1"]	"255, 255, 255"
+render_shadow	[[]]	false
+render_shadow	[""]	false
+render_shadow	[{"color":"#000","hOffset":0,"vOffset":15,"blur":15,"spread":-10,"inset":false}]	"0px 15px 15px -10px #000"
+render_shadow	[{"color":"#000","hOffset":0,"vOffset":15,"blur":15,"spread":-10,"inset":true}]	"inset 0px 15px 15px -10px #000"
+render_shadow	[{"color":"palette3","hOffset":"1","vOffset":"2","blur":"","spread":"","inset":false}]	"1px 2px 0px 0px var(--global-palette3)"
+render_shadow	[{"color":"#000","hOffset":0,"vOffset":15,"blur":15,"spread":-10}]	false
+render_shadow	[{"hOffset":0,"vOffset":15,"blur":15,"spread":-10,"inset":false}]	false
+render_shadow	[{"color":"#000","hOffset":0,"vOffset":15,"blur":15,"spread":-10,"inset":false,"disabled":true}]	false
+render_shadow	[{"color":"","hOffset":0,"vOffset":0,"blur":0,"spread":0,"inset":false}]	"0px 0px 0px 0px rgba(0,0,0,0.0)"
+render_measure	[[]]	false
+render_measure	[""]	false
+render_measure	[{"size":["","","",""],"unit":"px"}]	false
+render_measure	[{"size":[1,2,3,4],"unit":"px"}]	"1px 2px 3px 4px"
+render_measure	[{"size":[1,"",3,""],"unit":"em"}]	"1em 0em 3em 0em"
+render_measure	[{"size":["","","",4]}]	"0px 0px 0px 4px"
+render_measure	[{"size":[0,0,0,0],"unit":"%"}]	"0% 0% 0% 0%"
+render_measure	[{"size":{"desktop":1},"unit":"px"}]	false
+render_measure	[{"size":"5","unit":"px"}]	false
+render_measure	[{"unit":"px"}]	false
+render_size	[[]]	false
+render_size	[""]	false
+render_size	[{"size":2,"unit":"rem"}]	"2rem"
+render_size	[{"size":"","unit":""}]	"0em"
+render_size	[{"size":0}]	"0em"
+render_size	[{"unit":"px"}]	"0px"
+render_half_size	[[]]	false
+render_half_size	[{"size":3,"unit":"px"}]	"calc(3px / 2)"
+render_half_size	[{"size":"","unit":"%"}]	"calc(0% / 2)"
+render_range	[[],"desktop"]	false
+render_range	[{"size":{"desktop":10},"unit":{"desktop":"em"}},"desktop"]	"10em"
+render_range	[{"size":{"desktop":10},"unit":{"desktop":""}},"desktop"]	"10px"
+render_range	[{"size":{"desktop":10}},"desktop"]	"10px"
+render_range	[{"size":{"desktop":"","tablet":5},"unit":{"tablet":"vw"}},"tablet"]	"5vw"
+render_range	[{"size":{"desktop":"abc"}},"desktop"]	false
+render_range	[{"size":{"desktop":0},"unit":{"desktop":"px"}},"desktop"]	"0px"
+render_range	[{"size":{"desktop":10},"unit":"px"},"desktop"]	"10px"
+render_range	[{"size":10,"unit":"px"},"desktop"]	false
+calculate_preferred_value_with_viewports	[{"minFontSize":14,"maxFontSize":20,"minScreenSize":320,"maxScreenSize":1280}]	"0.75rem + 0.625vw"
+calculate_preferred_value_with_viewports	[{"minFontSize":14,"maxFontSize":20,"minScreenSize":320,"maxScreenSize":1280,"fontSizeUnit":"px"}]	"0.75rem + 0.625vw"
+calculate_preferred_value_with_viewports	[{"minFontSize":1,"maxFontSize":3,"minScreenSize":320,"maxScreenSize":1024,"fontSizeUnit":"rem"}]	"0.0909rem + 4.5455vw"
+calculate_preferred_value_with_viewports	[{"minFontSize":1,"maxFontSize":3,"minScreenSize":320,"maxScreenSize":1024,"fontSizeUnit":"em"}]	"0.0909em + 4.5455vw"
+calculate_preferred_value_with_viewports	[{"minFontSize":2,"maxFontSize":5,"minScreenSize":320,"maxScreenSize":1024,"fontSizeUnit":"vw"}]	"0.6364vw + 0.4261vw"
+calculate_preferred_value_with_viewports	[{"minFontSize":"","maxFontSize":20,"minScreenSize":320,"maxScreenSize":1280}]	""
+calculate_preferred_value_with_viewports	[{"minFontSize":14,"maxFontSize":"","minScreenSize":320,"maxScreenSize":1280}]	""
+calculate_preferred_value_with_viewports	[{"minFontSize":14,"maxFontSize":20,"minScreenSize":"","maxScreenSize":1280}]	""
+calculate_preferred_value_with_viewports	[{"minFontSize":14,"maxFontSize":20,"minScreenSize":320}]	""
+calculate_preferred_value_with_viewports	[{"minFontSize":"12.5","maxFontSize":"22.25","minScreenSize":"375","maxScreenSize":"1440"}]	"0.5667rem + 0.9155vw"
+calculate_preferred_value_with_viewports	[{"minFontSize":12,"maxFontSize":20,"minScreenSize":300,"maxScreenSize":1100,"fontSizeUnit":"%"}]	"9% + 1vw"
+generate_clamp_value	[{"clamped":true,"minFontSize":14,"maxFontSize":20,"minScreenSize":320,"maxScreenSize":1280}]	"clamp(14px, 0.75rem + 0.625vw, 20px)"
+generate_clamp_value	[{"clamped":true,"minFontSize":1,"maxFontSize":3,"minScreenSize":320,"maxScreenSize":1024,"fontSizeUnit":"rem"}]	"clamp(1rem, 0.0909rem + 4.5455vw, 3rem)"
+generate_clamp_value	[{"clamped":false,"minFontSize":14,"maxFontSize":20,"minScreenSize":320,"maxScreenSize":1280}]	""
+generate_clamp_value	[{"clamped":"1","minFontSize":14,"maxFontSize":20,"minScreenSize":320,"maxScreenSize":1280}]	""
+generate_clamp_value	[{"minFontSize":14,"maxFontSize":20,"minScreenSize":320,"maxScreenSize":1280}]	""
+generate_clamp_value	[{"clamped":true,"minFontSize":"","maxFontSize":20,"minScreenSize":320,"maxScreenSize":1280}]	""
+generate_clamp_value	[{"clamped":true,"minFontSize":14,"maxFontSize":20,"minScreenSize":320}]	""
+generate_clamp_value	[{"clamped":true,"minFontSize":14,"maxFontSize":20,"minScreenSize":320,"maxScreenSize":1280,"fontSizeUnit":"vw"}]	"clamp(14vw, 12vw + 0.625vw, 20vw)"
