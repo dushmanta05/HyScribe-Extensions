@@ -6,8 +6,9 @@ Step-by-step guide: [writing a plugin in Go](https://github.com/hyscaler/HyScrib
 
 ## Layout
 
-- One Go module per extension: `ports/go/plugins/<id>`, module path `<id>`.
+- One Go module per extension: `ports/go/plugins/<id>` or `ports/go/themes/<slug>`, module path `<id>`.
 - Plugin id and folder: `hyscribe-<function>`.
+- Theme id and folder: the WordPress theme's slug. A theme's bindings and component use the theme world, `--world hyscribe:sdk/theme`.
 - Inside a module: `go.mod` with the `tool go.bytecodealliance.org/cmd/wit-bindgen-go` line, `hyscribe.ext.toml` (manifest), `build.sh`, `main.go` (callbacks and registration), `hs/` (the helper layer over the bindings, with `cabi_realloc`), the plugin's logic in a package of its own that imports nothing generated so that native `go test` runs it, `tests/golden/`, `reference/` (scripts that record the PHP oracle's goldens), `public.sha256` (the original's files the package ships), `THIRD-PARTY-NOTICES`, `README.md`, `CHANGELOG.md`.
 - `build.sh` writes `wit/` (the SDK's WIT from the pinned tag, with `set-404` renamed to `set-not-found`, which wasm-tools refuses) and `internal/` (the bindings); both are ignored by git.
 
