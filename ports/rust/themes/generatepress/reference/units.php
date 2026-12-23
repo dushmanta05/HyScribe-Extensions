@@ -55,6 +55,7 @@ foreach ( $gp_numbers as $number ) {
 	try {
 		gp_unit( 'plus', $number, (string) @( $number + 20 ) );
 		gp_unit( 'minus', $number, (string) @( 100 - $number ) );
+		gp_unit( 'double', $number, (string) @( $number + $number ) );
 	} catch ( TypeError $error ) {
 		gp_unit( 'refused', $number, get_class( $error ) );
 	}

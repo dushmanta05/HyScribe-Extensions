@@ -138,46 +138,57 @@ unit	intval	0	0
 unit	floatval	0	0
 unit	plus	0	20
 unit	minus	0	100
+unit	double	0	0
 unit	intval	12	12
 unit	floatval	12	12
 unit	plus	12	32
 unit	minus	12	88
+unit	double	12	24
 unit	intval	-12	-12
 unit	floatval	-12	-12
 unit	plus	-12	8
 unit	minus	-12	112
+unit	double	-12	-24
 unit	intval	+12	12
 unit	floatval	+12	12
 unit	plus	+12	32
 unit	minus	+12	88
+unit	double	+12	24
 unit	intval	 12	12
 unit	floatval	 12	12
 unit	plus	 12	32
 unit	minus	 12	88
+unit	double	 12	24
 unit	intval	\n12	12
 unit	floatval	\n12	12
 unit	plus	\n12	32
 unit	minus	\n12	88
+unit	double	\n12	24
 unit	intval	12	12
 unit	floatval	12	12
 unit	plus	12	32
 unit	minus	12	88
+unit	double	12	24
 unit	intval	12abc	12
 unit	floatval	12abc	12
 unit	plus	12abc	32
 unit	minus	12abc	88
+unit	double	12abc	24
 unit	intval	12.5	12
 unit	floatval	12.5	12.5
 unit	plus	12.5	32.5
 unit	minus	12.5	87.5
+unit	double	12.5	25
 unit	intval	12.	12
 unit	floatval	12.	12
 unit	plus	12.	32
 unit	minus	12.	88
+unit	double	12.	24
 unit	intval	.5	0
 unit	floatval	.5	0.5
 unit	plus	.5	20.5
 unit	minus	.5	99.5
+unit	double	.5	1
 unit	intval	.	0
 unit	floatval	.	0
 unit	refused	.	TypeError
@@ -185,26 +196,32 @@ unit	intval	-.5	0
 unit	floatval	-.5	-0.5
 unit	plus	-.5	19.5
 unit	minus	-.5	100.5
+unit	double	-.5	-1
 unit	intval	1e3	1000
 unit	floatval	1e3	1000
 unit	plus	1e3	1020
 unit	minus	1e3	-900
+unit	double	1e3	2000
 unit	intval	1E-2	0
 unit	floatval	1E-2	0.01
 unit	plus	1E-2	20.01
 unit	minus	1E-2	99.99
+unit	double	1E-2	0.02
 unit	intval	1e	1
 unit	floatval	1e	1
 unit	plus	1e	21
 unit	minus	1e	99
+unit	double	1e	2
 unit	intval	1e+	1
 unit	floatval	1e+	1
 unit	plus	1e+	21
 unit	minus	1e+	99
+unit	double	1e+	2
 unit	intval	1.5e3abc	1500
 unit	floatval	1.5e3abc	1500
 unit	plus	1.5e3abc	1520
 unit	minus	1.5e3abc	-1400
+unit	double	1.5e3abc	3000
 unit	intval	-	0
 unit	floatval	-	0
 unit	refused	-	TypeError
@@ -218,10 +235,12 @@ unit	intval	0x1A	0
 unit	floatval	0x1A	0
 unit	plus	0x1A	20
 unit	minus	0x1A	100
+unit	double	0x1A	0
 unit	intval	012	12
 unit	floatval	012	12
 unit	plus	012	32
 unit	minus	012	88
+unit	double	012	24
 unit	intval	 	0
 unit	floatval	 	0
 unit	refused	 	TypeError
@@ -229,51 +248,64 @@ unit	intval	12 	12
 unit	floatval	12 	12
 unit	plus	12 	32
 unit	minus	12 	88
+unit	double	12 	24
 unit	intval	9007199254740993	9007199254740993
 unit	floatval	9007199254740993	9.007199254741E+15
 unit	plus	9007199254740993	9007199254741013
 unit	minus	9007199254740993	-9007199254740893
+unit	double	9007199254740993	18014398509481986
 unit	intval	9223372036854775807	9223372036854775807
 unit	floatval	9223372036854775807	9.2233720368548E+18
 unit	plus	9223372036854775807	9.2233720368548E+18
 unit	minus	9223372036854775807	-9223372036854775707
+unit	double	9223372036854775807	1.844674407371E+19
 unit	intval	9223372036854775808	9223372036854775807
 unit	floatval	9223372036854775808	9.2233720368548E+18
 unit	plus	9223372036854775808	9.2233720368548E+18
 unit	minus	9223372036854775808	-9.2233720368548E+18
+unit	double	9223372036854775808	1.844674407371E+19
 unit	intval	-9223372036854775808	-9223372036854775808
 unit	floatval	-9223372036854775808	-9.2233720368548E+18
 unit	plus	-9223372036854775808	-9223372036854775788
 unit	minus	-9223372036854775808	9.2233720368548E+18
+unit	double	-9223372036854775808	-1.844674407371E+19
 unit	intval	-9223372036854775809	-9223372036854775808
 unit	floatval	-9223372036854775809	-9.2233720368548E+18
 unit	plus	-9223372036854775809	-9.2233720368548E+18
 unit	minus	-9223372036854775809	9.2233720368548E+18
+unit	double	-9223372036854775809	-1.844674407371E+19
 unit	intval	99999999999999999999	9223372036854775807
 unit	floatval	99999999999999999999	1.0E+20
 unit	plus	99999999999999999999	1.0E+20
 unit	minus	99999999999999999999	-1.0E+20
+unit	double	99999999999999999999	2.0E+20
 unit	intval	1e30	9223372036854775807
 unit	floatval	1e30	1.0E+30
 unit	plus	1e30	1.0E+30
 unit	minus	1e30	-1.0E+30
+unit	double	1e30	2.0E+30
 unit	intval	-1e30	-9223372036854775808
 unit	floatval	-1e30	-1.0E+30
 unit	plus	-1e30	-1.0E+30
 unit	minus	-1e30	1.0E+30
+unit	double	-1e30	-2.0E+30
 unit	intval	1e999	0
 unit	floatval	1e999	INF
 unit	plus	1e999	INF
 unit	minus	1e999	-INF
+unit	double	1e999	INF
 unit	intval	-0	0
 unit	floatval	-0	-0
 unit	plus	-0	20
 unit	minus	-0	100
+unit	double	-0	0
 unit	intval	0.1	0
 unit	floatval	0.1	0.1
 unit	plus	0.1	20.1
 unit	minus	0.1	99.9
+unit	double	0.1	0.2
 unit	intval	1.23456789012345678	1
 unit	floatval	1.23456789012345678	1.2345678901235
 unit	plus	1.23456789012345678	21.234567890123
 unit	minus	1.23456789012345678	98.765432109877
+unit	double	1.23456789012345678	2.4691357802469
