@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Royal Elementor Kit's manifest (HyScribe's ADR 0023): the options and hooks
+# its port uses. Its name and headers are its public/style.css's.
+
+[extension]
+kind = "theme"
+id = "royal-elementor-kit"
+version = "1.0.152"
+sdk = "0.8"
+compatibility = "partial"
+license = "AGPL-3.0-or-later"
+
+[capabilities]
+options = ["rek_activation_time", "thread_comments", "page_comments", "date_format", "stylesheet"]
+
+[hooks]
+actions = ["after_setup_theme", "wp_enqueue_scripts", "after_switch_theme"]
