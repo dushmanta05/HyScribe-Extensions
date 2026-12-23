@@ -1,0 +1,16 @@
+Third party notices for the files of Cookie Notice & Compliance 3.1.22 this package ships unchanged in public/.
+
+Cookie Notice & Compliance ("Cookie Compliance for WordPress") is Copyright (C) 2026 Hu-manity.co, under the MIT License. Its readme.txt and its plugin header state "License: MIT License" and the header holds the notice below.
+
+public/js/front.min.js is the banner's front end script and public/css/front.min.css its stylesheet.
+
+The port's own code, in extension.wasm, is AGPL-3.0-or-later (LICENSE); it is a translation of the plugin's PHP and keeps the notice below.
+
+Cookie Compliance for WordPress
+Copyright (C) 2026, Hu-manity.co - info@hu-manity.co
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Cookie Notice's manifest (HyScribe's ADR 0022): its options, the consent
+# cookies it reads, the hooks it adds to and its shortcodes.
+
+[extension]
+kind = "plugin"
+id = "hyscribe-cookie-notice"
+version = "3.1.22"
+sdk = "0.8"
+replaces = "cookie-notice/cookie-notice.php"
+replaces_versions = "=3.1.22"
+compatibility = "partial"
+license = "AGPL-3.0-or-later"
+name = "HyScribe Cookie Notice"
+description = "Drop-in port for Cookie Notice & Compliance. The local cookie consent banner: its position, colours and buttons, the consent cookie, scripts held until consent, its shortcodes and its settings page."
+author = "HyScaler"
+author_uri = "https://hyscaler.com/"
+plugin_uri = "https://hyscribe.com/"
+
+[capabilities]
+options = ["cookie_notice_options", "cookie_notice_privacy_consent", "cookie_notice_status", "cookie_notice_version", "cookie_notice_engine_seen", "cookie_notice_engine_changed", "wp_page_for_privacy_policy"]
+
+[request]
+client = true
+cookies = ["cookie_notice_accepted", "hu-consent"]
+
+[options]
+read = ["cookie_notice_app_design"]
+
+[hooks]
+actions = ["wp_head", "wp_print_footer_scripts", "wp_footer", "login_footer", "wp_enqueue_scripts", "login_enqueue_scripts"]
+filters = ["body_class"]
+shortcodes = ["cookies_accepted", "cookies_revoke", "cookies_policy_link"]

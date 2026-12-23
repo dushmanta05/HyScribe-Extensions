@@ -1,0 +1,2 @@
+go test fuzz v1
+string("{\"see_more_opt\":{\"link\":\"jAvAsCript:\"}}")
