@@ -466,11 +466,10 @@ pub(crate) fn post_classes(args: Vec<Value>) -> Answer {
     if !page && hatom {
         return Ok(classes);
     }
-    let kept: Vec<String> = strings(&classes)
-        .into_iter()
-        .filter(|class| class != "hentry")
-        .collect();
-    Ok(json_list(&kept))
+    // array_diff() keeps each class's key.
+    let mut kept = Php::from_value(&classes).members();
+    kept.retain(|(_, class)| class.to_php_string() != "hentry");
+    Ok(Value::Json(crate::site::to_json(&Php::Arr(kept))))
 }
 
 /// `generate_add_viewport()`, on `wp_head` at 1.

@@ -497,13 +497,13 @@ fn facts(page: &Page, kind: &str, name: &str) -> Vec<u8> {
 
 #[test]
 fn the_goldens_hold_every_variant() {
-    assert_eq!(pages().len(), 208);
+    assert_eq!(pages().len(), 209);
 }
 
 #[test]
 fn the_pages_print_as_php_prints_them() {
     let pages = one_post_pages();
-    assert_eq!(pages.len(), 206);
+    assert_eq!(pages.len(), 207);
     let differ: Vec<String> = pages
         .iter()
         .filter_map(|page| {
@@ -589,8 +589,9 @@ fn the_body_classes_are_php_s() {
             other => panic!("{other:?}"),
         };
         let php = String::from_utf8(facts(&page, "print", "body_class")).unwrap();
+        // The theme's classes come last, after core's.
         assert!(
-            php.contains(&format!(" {classes}")),
+            php.trim_end_matches('"').ends_with(&format!(" {classes}")),
             "{} {} {php} {classes}",
             page.options,
             page.path
@@ -795,6 +796,7 @@ fn token(text: &str) -> String {
 
 #[test]
 fn the_theme_s_filters_answer_as_php_s() {
+    let mut checked_classes = 0;
     for page in pages()
         .iter()
         .filter(|page| page.facts.iter().any(|f| f[0] == "filter"))
@@ -896,5 +898,18 @@ fn the_theme_s_filters_answer_as_php_s() {
             Php::from_value(&ours).intval(),
             Php::from_value(&php).intval()
         );
+        // Recorded on single posts and pages, whose type the host answers.
+        let classes = page.facts.iter().find(|f| f[0] == "filter" && f[1] == "post_class");
+        if let Some(fact) = classes {
+            let ours = host.filter(
+                "post_class",
+                json(r#"["post","hentry","x"]"#),
+                &[json("[]"), Value::Int(0)],
+            );
+            let php = Php::from_value(&json(&php_text(value(&fact[3]))));
+            assert_eq!(Php::from_value(&ours), php, "{}", page.path);
+            checked_classes += 1;
+        }
     }
+    assert!(checked_classes > 0);
 }

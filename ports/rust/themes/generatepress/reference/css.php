@@ -132,6 +132,8 @@ $gp_cases   = array(
 	array( 'rtl' => true ),
 	array( 'settings' => array( 'use_dynamic_typography' => false, 'font_body' => 'Roboto:400,700', 'font_site_title' => 'Open Sans:300', 'font_navigation' => 'System Stack', 'font_buttons' => 'Courier New', 'font_heading_1' => 'Comic Sans MS' ), 'mods' => array( 'font_body_category' => 'serif', 'font_buttons_category' => 'serif', 'font_site_title_category' => '' ) ),
 	array( 'settings' => array( 'structure' => 'flexbox', 'nav_position_setting' => 'nav-float-left', 'header_alignment_setting' => 'center', 'nav_drop_point' => '900' ) ),
+	array( 'settings' => array( 'container_width' => '9007199254740993' ) ),
+	array( 'settings' => array( 'container_width' => '9223372036854775807' ) ),
 	array( 'settings' => array( 'structure' => 'floats' ), 'spacing' => array( 'widget_top' => array(), 'widget_right' => '40', 'widget_bottom' => '40', 'widget_left' => '40' ) ),
 	array(
 		'settings' => array(

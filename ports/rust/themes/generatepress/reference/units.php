@@ -6,7 +6,8 @@
 //   unit<TAB>function<TAB>input<TAB>output
 // escaped as reference/cut.py escapes: html_entity_decode() of the site's
 // tagline, the Unix time of a post's GMT date, date( 'Y' ) in UTC of a
-// time, and the bare number test of GeneratePress_Typography's font names.
+// time, the bare number test of GeneratePress_Typography's font names, and
+// PHP's casts and arithmetic of strings as the settings hold numbers.
 function gp_escape( $text ) {
 	return strtr( (string) $text, array( '\\' => '\\\\', "\t" => '\\t', "\n" => '\\n', "\r" => '\\r' ) );
 }
@@ -40,4 +41,20 @@ foreach ( $gp_times as $time ) {
 $gp_names = array( '', 'Slabo 27px', 'My 2 Font', '2', '27', 'A2 B', 'x 12', '12 x', '1.5 Font', 'Font 3a', "Tab\t5", "Line\n7", 'Open Sans', '  ', ' 9 ', '-3', "a\x0B9", "\x0C8", 'Ab 1 2' );
 foreach ( $gp_names as $name ) {
 	gp_unit( 'bare_number', $name, preg_match( '/(?<!\S)\d+(?!\S)/', $name ) );
+}
+$gp_numbers = array(
+	'', '0', '12', '-12', '+12', ' 12', "\n12", "\x0B12", '12abc', '12.5', '12.', '.5', '.', '-.5', '1e3', '1E-2', '1e', '1e+', '1.5e3abc',
+	'-', '+', 'abc', '0x1A', '012', ' ', '12 ', '9007199254740993', '9223372036854775807', '9223372036854775808', '-9223372036854775808',
+	'-9223372036854775809', '99999999999999999999', '1e30', '-1e30', '1e999', '-0', '0.1', '1.23456789012345678',
+);
+foreach ( $gp_numbers as $number ) {
+	gp_unit( 'intval', $number, intval( $number ) );
+	gp_unit( 'floatval', $number, (string) floatval( $number ) );
+	// Arithmetic over a string that is not a number warns and reads it as 0.
+	try {
+		gp_unit( 'plus', $number, (string) @( $number + 20 ) );
+		gp_unit( 'minus', $number, (string) @( 100 - $number ) );
+	} catch ( TypeError $error ) {
+		gp_unit( 'refused', $number, get_class( $error ) );
+	}
 }

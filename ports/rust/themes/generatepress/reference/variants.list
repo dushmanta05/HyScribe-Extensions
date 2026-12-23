@@ -164,3 +164,4 @@ _v=content&posts_per_page=1&_gp=%7B%22structure%22%3A%22floats%22%7D	/?s=nothing
 _v=content&posts_per_page=1&_f=%7B%22post_class%22%3A%5B%22a%22%2C%22a%22%2C%22b%22%5D%7D	/?p=1
 _v=content&posts_per_page=1&_gp=%7B%22nav_position_setting%22%3A%22nav-below-header%22%7D&_f=%7B%22generate_has_inline_mobile_toggle%22%3Atrue%7D	/
 _v=content&posts_per_page=1&_gp=%7B%22structure%22%3A%22floats%22%7D&_f=%7B%22generate_sidebar_layout%22%3A%22custom%22%7D	/
+_v=content&posts_per_page=1&_gp=%7B%22structure%22%3A%22floats%22%2C%22retina_logo%22%3A%22http%3A%2F%2F127.0.0.1%3A8081%2Fretina.png%22%2C%22logo_width%22%3A%22120%22%7D	/

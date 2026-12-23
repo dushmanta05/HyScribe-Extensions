@@ -147,7 +147,7 @@ impl Php {
             Php::Int(n) => *n as f64,
             Php::Float(f) => *f,
             Php::Bool(b) => f64::from(u8::from(*b)),
-            Php::Str(text) => leading_number(text).0,
+            Php::Str(text) => leading_number(text).0.parse().unwrap_or(0.0),
             Php::Arr(members) => f64::from(u8::from(!members.is_empty())),
             Php::Null => 0.0,
         }
@@ -160,9 +160,16 @@ impl Php {
             Php::Float(f) => float_to_int(*f),
             Php::Bool(b) => i64::from(*b),
             Php::Str(text) => match leading_number(text) {
-                (number, true) if !number.is_finite() => 0,
-                (number, true) => clamp(number),
-                (number, false) => clamp(number),
+                (number, true) => match number.parse::<f64>().unwrap_or(0.0) {
+                    number if !number.is_finite() => 0,
+                    number => clamp(number),
+                },
+                // Whole digits read exactly, saturating past the integers.
+                (number, false) => number.parse().unwrap_or(match number.as_bytes().first() {
+                    None => 0,
+                    Some(b'-') => i64::MIN,
+                    Some(_) => i64::MAX,
+                }),
             },
             Php::Arr(members) => i64::from(!members.is_empty()),
             Php::Null => 0,
@@ -178,7 +185,17 @@ impl Php {
     fn number(&self) -> Php {
         match self {
             Php::Float(_) => self.clone(),
-            Php::Str(text) if text.contains(['.', 'e', 'E']) => Php::Float(self.floatval()),
+            // A string of whole digits past the integers is a float.
+            Php::Str(text) => match leading_number(text) {
+                (number, false) => number.parse().map_or_else(
+                    |_| match number.is_empty() {
+                        true => Php::Int(0),
+                        false => Php::Float(self.floatval()),
+                    },
+                    Php::Int,
+                ),
+                (_, true) => Php::Float(self.floatval()),
+            },
             _ => Php::Int(self.intval()),
         }
     }
@@ -236,53 +253,41 @@ fn float_to_int(f: f64) -> i64 {
 }
 
 /// The number a string starts with, as PHP reads one, and whether it has
-/// a fraction or an exponent.
-fn leading_number(text: &str) -> (f64, bool) {
+/// a fraction or an exponent; empty where it starts with none.
+fn leading_number(text: &str) -> (&str, bool) {
     let bytes = text.as_bytes();
-    let mut at = 0;
-    while bytes
-        .get(at)
-        .is_some_and(|b| matches!(b, b' ' | b'\t' | b'\n' | b'\r' | 0x0b | 0x0c))
-    {
-        at += 1;
-    }
-    let start = at;
-    if matches!(bytes.get(at), Some(b'+' | b'-')) {
-        at += 1;
-    }
-    let digits = |at: &mut usize| {
-        let from = *at;
-        while bytes.get(*at).is_some_and(u8::is_ascii_digit) {
-            *at += 1;
-        }
-        *at - from
+    let digits = |from: usize| {
+        bytes
+            .iter()
+            .skip(from)
+            .take_while(|b| b.is_ascii_digit())
+            .count()
     };
-    let whole = digits(&mut at);
+    let space = |b: &&u8| matches!(b, b' ' | b'\t' | b'\n' | b'\r' | 0x0b | 0x0c);
+    let start = bytes.iter().take_while(space).count();
+    let mut at = start + usize::from(matches!(bytes.get(start), Some(b'+' | b'-')));
+    let whole = digits(at);
+    at += whole;
     let mut fraction = 0;
     let mut float = false;
+    // A lone point is no number, which the check below answers.
     if bytes.get(at) == Some(&b'.') {
-        let mut after = at + 1;
-        fraction = digits(&mut after);
-        if whole + fraction > 0 {
-            at = after;
-            float = true;
-        }
+        fraction = digits(at + 1);
+        at += 1 + fraction;
+        float = true;
     }
     if whole + fraction == 0 {
-        return (0.0, false);
+        return ("", false);
     }
     if matches!(bytes.get(at), Some(b'e' | b'E')) {
-        let mut after = at + 1;
-        if matches!(bytes.get(after), Some(b'+' | b'-')) {
-            after += 1;
-        }
-        if digits(&mut after) > 0 {
-            at = after;
+        let sign = usize::from(matches!(bytes.get(at + 1), Some(b'+' | b'-')));
+        let exponent = digits(at + 1 + sign);
+        if exponent > 0 {
+            at += 1 + sign + exponent;
             float = true;
         }
     }
-    let number = text.get(start..at).and_then(|n| n.parse().ok());
-    (number.unwrap_or(0.0), float)
+    (text.get(start..at).unwrap_or_default(), float)
 }
 
 /// `is_numeric()` of a string: optional leading and trailing whitespace

@@ -181,6 +181,9 @@ add_action(
 		gp_fact( 'filter', 'nav_menu_link_attributes', array( 'other-container' ), apply_filters( 'nav_menu_link_attributes', array( 'href' => '#' ), $parent, $other, 0 ) );
 		gp_fact( 'filter', 'navigation_markup_template', array(), apply_filters( 'navigation_markup_template', '<nav class="navigation %1$s">%3$s</nav>', 'pagination' ) );
 		gp_fact( 'filter', 'img_caption_shortcode_width', array(), apply_filters( 'img_caption_shortcode_width', 310, array(), '' ) );
+		if ( is_singular() ) {
+			gp_fact( 'filter', 'post_class', array(), apply_filters( 'post_class', array( 'post', 'hentry', 'x' ), array(), get_the_ID() ) );
+		}
 	},
 	10,
 	2
