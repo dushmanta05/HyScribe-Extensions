@@ -317,7 +317,7 @@ pub fn float_string(f: f64) -> String {
         return "NAN".into();
     }
     if f.is_infinite() {
-        return if f > 0.0 { "INF" } else { "-INF" }.into();
+        return if f.is_sign_negative() { "-INF" } else { "INF" }.into();
     }
     if f == 0.0 {
         return if f.is_sign_negative() { "-0" } else { "0" }.into();
@@ -350,7 +350,7 @@ pub fn float_string(f: f64) -> String {
         true => ".0".into(),
         false => format!(".{rest}"),
     };
-    let exponent_sign = if exponent < 0 { "-" } else { "+" };
+    let exponent_sign = if exponent.is_negative() { "-" } else { "+" };
     format!("{sign}{first}{rest}E{exponent_sign}{}", exponent.abs())
 }
 

@@ -630,7 +630,7 @@ pub(crate) fn year(time: i64) -> String {
     let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
     let mp = (5 * doy + 2) / 153;
     let year = yoe + era * 400 + i64::from(mp >= 10);
-    match year < 0 {
+    match year.is_negative() {
         true => format!("-{:04}", -year),
         false => format!("{year:04}"),
     }

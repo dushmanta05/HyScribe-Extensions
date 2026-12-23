@@ -51,13 +51,8 @@ fn media_query(f: &dyn Filters, name: &str) -> String {
 
 /// `generate_padding_css( $top, $right, $bottom, $left )`.
 pub fn padding(sides: [Php; 4]) -> Php {
-    let [top, right, bottom, left] = sides.map(|side| match side {
-        Php::Null => None,
-        side if side == t("") => None,
-        side => Some(side.intval().saturating_abs()),
-    });
-    let px = |side: Option<i64>| side.unwrap_or(0);
-    let (top, right, bottom, left) = (px(top), px(right), px(bottom), px(left));
+    // An unset or empty side is 0, as absint() reads it.
+    let [top, right, bottom, left] = sides.map(|side| side.intval().saturating_abs());
     if top == right && right == bottom && bottom == left {
         return Php::Str(format!("{left}px"));
     }
