@@ -497,13 +497,13 @@ fn facts(page: &Page, kind: &str, name: &str) -> Vec<u8> {
 
 #[test]
 fn the_goldens_hold_every_variant() {
-    assert_eq!(pages().len(), 209);
+    assert_eq!(pages().len(), 210);
 }
 
 #[test]
 fn the_pages_print_as_php_prints_them() {
     let pages = one_post_pages();
-    assert_eq!(pages.len(), 207);
+    assert_eq!(pages.len(), 208);
     let differ: Vec<String> = pages
         .iter()
         .filter_map(|page| {
@@ -574,6 +574,10 @@ fn the_head_and_footer_callbacks_print_as_php_prints_them() {
             page.options,
             page.path
         );
+        // A mark of another callback's tag matches anything, so the clone
+        // is checked on its own.
+        let clone = !facts(&page, "printed", "generate_clone_sidebar_navigation").is_empty();
+        assert_eq!(footer.contains("sidebar-nav-mobile"), clone, "{}", page.options);
     }
 }
 

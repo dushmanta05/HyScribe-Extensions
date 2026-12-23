@@ -292,7 +292,8 @@ fn entity(rest: &str) -> Option<(char, usize)> {
                 Some(hex) => (hex, 16),
                 None => (numeric, 10),
             };
-            if digits.is_empty() || !digits.chars().all(|c| c.is_digit(radix)) {
+            // No digits read as 0, which is not allowed.
+            if !digits.chars().all(|c| c.is_digit(radix)) {
                 return None;
             }
             number(digits, radix).filter(|code| allowed(*code))
