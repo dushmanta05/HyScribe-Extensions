@@ -311,9 +311,8 @@ fn entity(rest: &str) -> Option<(char, usize)> {
 pub(crate) fn decode(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
-    while let Some(at) = rest.find('&') {
-        out.push_str(rest.get(..at).unwrap_or_default());
-        let after = rest.get(at + 1..).unwrap_or_default();
+    while let Some((before, after)) = rest.split_once('&') {
+        out.push_str(before);
         match entity(after) {
             Some((c, length)) => {
                 out.push(c);
