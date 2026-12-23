@@ -120,8 +120,30 @@ func encoded(v Value) string {
 	return s
 }
 
+var settingsScript = regexp.MustCompile(`(window\.gtranslateSettings\['\d+'\] = )(\{.*?\});\n//# sourceURL=[^\n]*\n</script><script src="[^"]*/js/(\w+)\.js`)
+
+// cdnFlags is PHP's output with the SVG flags read from the CDN, the port's
+// one intended difference: the flags' images point at the CDN's flags/svg/,
+// and a widget that shows SVG flags has no flags_location, so its script
+// reads them from its default, the CDN.
+func cdnFlags(want string) string {
+	want = strings.ReplaceAll(want, oraclePlugins+"/flags/svg/", cdn+"flags/svg/")
+	return settingsScript.ReplaceAllStringFunc(want, func(m string) string {
+		parts := settingsScript.FindStringSubmatch(m)
+		settings, _ := DecodeJSON(parts[2], true)
+		if !svgFlags(parts[3], settings.A) {
+			return m
+		}
+		object := regexp.MustCompile(`,"flags_location":"(?:[^"\\]|\\.)*"`).ReplaceAllString(parts[2], "")
+		return strings.Replace(m, parts[2], object, 1)
+	})
+}
+
 func same(t *testing.T, row []string, what, got, want string) {
 	t.Helper()
+	if row[0] != "page" {
+		want = cdnFlags(want)
+	}
 	if got == want {
 		return
 	}

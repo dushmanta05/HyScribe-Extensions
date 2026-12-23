@@ -96,18 +96,32 @@ func (s *Site) WidgetCode(atts *Array) Output {
 	if get(data, "enable_cdn").Truthy() {
 		src = cdn + "widgets/latest/" + short + ".js"
 	} else {
-		flags := "/flags/"
-		if EqS(look, "globe") {
-			flags = "/flags/svg/"
-		}
-		if get(data, "enterprise_version").Truthy() {
-			kept.Set("flags_location", Str(s.PluginURL+flags))
-		} else {
-			kept.Set("flags_location", Str(makeLinkRelative(s.PluginURL)+flags))
+		if !svgFlags(short, kept) {
+			if get(data, "enterprise_version").Truthy() {
+				kept.Set("flags_location", Str(s.PluginURL+"/flags/"))
+			} else {
+				kept.Set("flags_location", Str(makeLinkRelative(s.PluginURL)+"/flags/"))
+			}
 		}
 		src = s.PluginURL + "/js/" + short + ".js"
 	}
 	return Output{html, s.scriptPair(id, src, kept)}
+}
+
+// svgFlags says whether a widget's script shows the SVG flags: the globe's
+// always, the other flag looks' unless the style is 3d, as each script tests
+// flag_style == '3d'. The SVG flags are not packaged (their notice forbids
+// copying them), so for these the port leaves flags_location unset, as PHP
+// does with "Enable CDN", and the script reads them from its default, the CDN.
+func svgFlags(short string, kept *Array) bool {
+	switch short {
+	case "globe":
+		return true
+	case "dwf", "fc", "fd", "flags", "float", "fn", "popup", "ps":
+		style, _ := kept.Get("flag_style")
+		return style.K != String || style.S != "3d"
+	}
+	return false
 }
 
 // Shortcode is GTranslate::render_shortcode( $atts ): [gtranslate] and
@@ -205,11 +219,13 @@ var altFlagFiles = [][3]string{{"us", "en", "en-us"}, {"ca", "en", "en-ca"}, {"b
 // FlagSrc is GTranslate::get_flag_src( $lang ).
 func (s *Site) FlagSrc(lang string) string {
 	data := s.Data()
+	style := get(data, "flag_style")
 	base := s.PluginURL + "/flags/"
-	if get(data, "enable_cdn").Truthy() {
+	// The 2d style's SVG flags are not packaged: they come from the CDN, as
+	// with "Enable CDN".
+	if get(data, "enable_cdn").Truthy() || EqS(style, "2d") {
 		base = cdn + "flags/"
 	}
-	style := get(data, "flag_style")
 	if EqS(style, "2d") {
 		base += "svg/"
 	} else {

@@ -11,7 +11,7 @@ HyScribe GTranslate is a HyScribe plugin, written in Go and built with TinyGo, t
 - Original author: Translate AI Multilingual Solutions (plugin header and readme), copyright GTranslate Inc.
 - Original licence: GPL-2.0-or-later. The plugin header and readme.txt say "License: GPLv2 or later", and gtranslate.php's notice grants version 2 or any later version.
 - This port is AGPL-3.0-or-later. A package carries the original's scripts and PNG flags unchanged, with [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).
-- Left out of the package: the SVG flags (`flags/svg`, whose own `license.txt` says they are not under the GPL and may not be copied) and the logo `gt_logo.svg`.
+- Left out of the package: the SVG flags (`flags/svg`, whose own `license.txt` says they are not under the GPL and may not be copied) and the logo `gt_logo.svg`. Where GTranslate would show its SVG flags (the 2d flag style, which is its default, and the globe), the port reads them from GTranslate's CDN at `https://cdn.gtranslate.net/flags/`, the path its own "Enable CDN" option uses, and adds no other outbound host. The stored options are the same as PHP's.
 
 ## Independence
 
@@ -19,11 +19,11 @@ HyScribe GTranslate is an independent port. It is not made, endorsed, sponsored 
 
 ## What is ported
 
-GTranslate 5.0.2 as a plugin component (SDK 0.8, `hyscribe:sdk@0.8.0`), its logic in the package `gt` and checked against PHP GTranslate 5.0.2 on WordPress 7.2 over 37 option states (none stored, the defaults, every widget look, the CDN, native names, custom CSS, wrapper selectors, the enterprise and pro versions with custom domains, menus, legacy and partial options, a scalar, wrong types): 1,015 recorded rows, and 1,251 rows of the PHP and WordPress helpers it reimplements.
+GTranslate 5.0.2 as a plugin component (SDK 0.8, `hyscribe:sdk@0.8.0`), its logic in the package `gt` and checked against PHP GTranslate 5.0.2 on WordPress 7.2, with its SVG flag URLs read from the CDN as the one intended difference (`cdnFlags` in `gt/golden_test.go`), over 37 option states (none stored, the defaults, every widget look, the CDN, native names, custom CSS, wrapper selectors, the enterprise and pro versions with custom domains, menus, legacy and partial options, a scalar, wrong types): 1,015 recorded rows, and 1,251 rows of the PHP and WordPress helpers it reimplements.
 
 - `[gtranslate]` and `[GTranslate]` with their attributes, and `[gt-link]` (one language's link), as `shortcode_parse_atts()` parses them.
 - The block `gtranslate/language-switcher` with its `widget_look` attribute (`blocks/language-switcher/block.json`).
-- Each widget's markup, its inline `gtranslateSettings` and its script tag (`js/<look>.js`, or the CDN's with "Enable CDN"), with `data-gt-orig-url`, `data-gt-orig-domain` and `data-gt-widget-id` as PHP prints them, and WordPress 7's escaping of `<script` inside an inline script.
+- Each widget's markup, its inline `gtranslateSettings` (with no `flags_location` where the flags are SVG, so the script reads them from the CDN) and its script tag (`js/<look>.js`, or the CDN's with "Enable CDN"), with `data-gt-orig-url`, `data-gt-orig-domain` and `data-gt-widget-id` as PHP prints them, and WordPress 7's escaping of `<script` inside an inline script.
 - The floating selector on `wp_footer` (through `wp_kses_post()`) and the language switcher in a menu location on `wp_nav_menu_items`.
 - Shortcodes in a menu item's title or description on `walker_nav_menu_start_el`.
 - The `uri-translation` meta and the hreflang links on `wp_head` for the paid versions, with custom domains.
@@ -36,10 +36,10 @@ GTranslate 5.0.2 as a plugin component (SDK 0.8, `hyscribe:sdk@0.8.0`), its logi
 
 - The legacy widget `GTranslateWidget` and the `Link: dns-prefetch` header on `send_headers`: HyScribe 0.2.8 (SDK 0.8) serves neither to extensions; its development branch adds both with SDK 0.9.
 - The block editor script for the block's settings, `enqueue_block_editor_assets` (hyscaler/HyScribe#71).
-- `script_loader_tag` is not applied to extensions and their scripts may come only from the package, so each widget's script tag (the CDN's with "Enable CDN") is printed where the widget is, not queued in the footer. The REST `rest_prepare_*` filters of the URL translation add-on are not ported.
+- `script_loader_tag` is not applied to extensions and their scripts may come only from the package, so each widget's script tag (the CDN's with "Enable CDN") is printed where the widget is, not queued in the footer. This is the intended behaviour until HyScribe decides whether extensions may queue scripts from other sites. The REST `rest_prepare_*` filters of the URL translation add-on are not ported.
 - The menu location list on the settings page is empty: `get_registered_nav_menus()` is not served to extensions.
 - The paid versions' proxy add-on (`url_addon`), its `.htaccess` and `config.php` writes, its redirects and the browser language redirect; email, PDF and WooCommerce translation; the admin notices.
-- The settings page's logo is not packaged, so the page shows its alt text. Its language list is sorted in English for every locale, where PHP sorts by the site's locale.
+- The settings page's logo is not packaged and GTranslate's CDN has no copy of it, so the page shows its alt text. Its language list is sorted in English for every locale, where PHP sorts by the site's locale.
 - Shortcodes in a menu item run through the port's own `do_shortcode()` over GTranslate's three tags only; core's and other plugins' shortcodes are left as written, and shortcodes inside HTML attributes are not run.
 - The hreflang links read the home URL's host where PHP reads `HTTP_HOST`; they differ only behind a proxy that rewrites the host.
 - Texts are English only.

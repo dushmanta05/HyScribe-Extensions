@@ -8,3 +8,4 @@ Drop-in port for GTranslate 5.0.2 by Translate AI Multilingual Solutions (GTrans
 
 - Ports GTranslate 5.0.2 to HyScribe's extension runtime under the name HyScribe GTranslate (`hyscribe-gtranslate`), written in Go, with HyScaler as author. See the README for what is ported and what is left out.
 - Keeps the original's compatibility identifiers, including the plugin file in `replaces`, the option `GTranslate`, its shortcodes and its block name.
+- The SVG flags, which the package may not carry, are read from GTranslate's CDN (`https://cdn.gtranslate.net/flags/`), as its own "Enable CDN" option reads them; the PNG flags of the 3d style stay in the package.

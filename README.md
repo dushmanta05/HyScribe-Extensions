@@ -96,7 +96,7 @@ WooCommerce 11.3.2: GPL-3.0-or-later (its `readme.txt` says "License: GPLv3" and
 
 Hello Elementor 3.5.2: its own PHP, CSS, `theme.json` and front end scripts are GPL-3.0-or-later; its `screenshot.png` is a CC0 photograph with Font Awesome icons (SIL OFL 1.1), as its `readme.txt` lists. Its Composer autoloader (MIT), its notifications package and its admin app bundles (MIT parts with their notices stripped) are not ported and not packaged.
 
-GTranslate 5.0.2: GPL-2.0-or-later (its plugin header and `readme.txt` say "GPLv2 or later" and `gtranslate.php`'s notice grants version 2 or any later version); the archive's SHA-256 is in the port's `build.sh`. Packaged: its scripts (`js/`) and PNG flags (`flags/16` to `flags/48`) with `THIRD-PARTY-NOTICES`. Not packaged: the SVG flags, whose `license.txt` says they are not under the GPL and may not be copied, and the logo `gt_logo.svg`.
+GTranslate 5.0.2: GPL-2.0-or-later (its plugin header and `readme.txt` say "GPLv2 or later" and `gtranslate.php`'s notice grants version 2 or any later version); the archive's SHA-256 is in the port's `build.sh`. Packaged: its scripts (`js/`) and PNG flags (`flags/16` to `flags/48`) with `THIRD-PARTY-NOTICES`. Not packaged: the SVG flags, whose `license.txt` says they are not under the GPL and may not be copied (the port reads them from GTranslate's CDN, as its "Enable CDN" option does), and the logo `gt_logo.svg`.
 
 ## Building
 
