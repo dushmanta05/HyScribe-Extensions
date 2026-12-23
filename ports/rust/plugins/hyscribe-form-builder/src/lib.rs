@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-//! WPForms Lite 2.0.5.3 ported to HyScribe (ADR 0022): the `[wpforms]`
+//! WPForms Lite 2.0.6 ported to HyScribe (ADR 0022): the `[wpforms]`
 //! shortcode's forms, from the `wpforms` post type, with the markup of
 //! WPForms's classic and modern render engines for the text, textarea,
 //! email, name, number, number slider, select, radio and checkbox fields,
@@ -36,7 +36,7 @@ use form::{Env, Form, Options, Page, Tokens};
 use json::Json;
 
 /// `WPFORMS_VERSION`.
-pub const VERSION: &str = "2.0.5.3";
+pub const VERSION: &str = "2.0.6";
 
 /// The post type of a saved form.
 const POST_TYPE: &str = "wpforms";

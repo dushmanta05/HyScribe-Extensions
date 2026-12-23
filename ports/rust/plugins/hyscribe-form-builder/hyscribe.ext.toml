@@ -5,7 +5,7 @@
 [extension]
 kind = "plugin"
 id = "hyscribe-form-builder"
-version = "2.0.5"
+version = "2.0.6"
 sdk = "0.8"
 replaces = "wpforms-lite/wpforms.php"
 replaces_versions = ">=2.0"
