@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// HyScribe Website Redirect: drop-in port of Simple Website Redirect
-// 1.3.2, written in Go.
+// HyScribe Website Redirect: drop-in port of Simple Website Redirect 1.3.2
+// (https://wordpress.org/plugins/simple-website-redirect/) by Micah Wood (https://wpscholar.com).
 //
-// Ported by Dushmanta (https://dush.in, https://github.com/dushmanta05).
+// Ported by Dushmanta (https://dush.in/).
 //
 // Every front end request is sent to the configured destination, keeping
 // its path and query unless "redirect to root" is set, except the admin,

@@ -1,8 +1,8 @@
 # HyScribe Website Redirect
 
-Drop-in port for [Simple Website Redirect](https://wordpress.org/plugins/simple-website-redirect/) 1.3.2, written in Go.
+Drop-in port of [Simple Website Redirect](https://wordpress.org/plugins/simple-website-redirect/) 1.3.2 by [Micah Wood](https://wpscholar.com), written in Go.
 
-Ported by [Dushmanta](https://dush.in/). Licence: AGPL-3.0-or-later.
+Ported by [Dushmanta](https://dush.in/).
 
 ## What it does
 
