@@ -17,8 +17,7 @@ import (
 	"hyscribe-taxonomy-switcher/internal/hyscribe/sdk/guest"
 	"hyscribe-taxonomy-switcher/internal/hyscribe/sdk/hooks"
 	"hyscribe-taxonomy-switcher/internal/hyscribe/sdk/meta"
-	"hyscribe-taxonomy-switcher/internal/hyscribe/sdk/rewrite"
-	"hyscribe-taxonomy-switcher/internal/hyscribe/sdk/superglobals"
+	"hyscribe-taxonomy-switcher/internal/hyscribe/sdk/rest"
 	"hyscribe-taxonomy-switcher/internal/hyscribe/sdk/types"
 
 	"go.bytecodealliance.org/cm"
@@ -30,6 +29,15 @@ type Value = types.Value
 func Null() Value         { return Value{F0: types.ValueKindNull} }
 func Int(n int64) Value   { return Value{F0: types.ValueKindInt, F1: n} }
 func Text(s string) Value { return Value{F0: types.ValueKindText, F3: s} }
+func JSON(s string) Value { return Value{F0: types.ValueKindJSON, F3: s} }
+
+func Bool(b bool) Value {
+	v := Value{F0: types.ValueKindBoolean}
+	if b {
+		v.F1 = 1
+	}
+	return v
+}
 
 // Callback is a function the host may call back, by its number.
 type Callback func(args []Value) (Value, error)
@@ -110,32 +118,27 @@ func AddManagementPage(pageTitle, menuTitle, capability, slug string, cb uint32)
 	}))
 }
 
-// WpDie is `wp_die()` in a `load-{$page_hook}` action of one of its pages.
-func WpDie(message string, status int) error {
-	return check(admin.WpDie(message, "", uint16(status)))
+// RegisterRoute is `register_rest_route()`: the permission callback runs
+// first, args is each argument's schema as JSON.
+func RegisterRoute(ns, path string, methods []string, cb, permission uint32, args string) error {
+	return check(rest.Register(rest.Route{
+		Namespace: ns, Path: path, Methods: cm.ToList(methods),
+		Callback: cb, Permission: permission, Args: args,
+	}))
 }
 
-// WpSafeRedirect is `wp_safe_redirect()` and `exit`.
-func WpSafeRedirect(location string, status int) error {
-	return check(rewrite.Redirect(location, uint16(status), "WordPress"))
+// Response is `new WP_REST_Response( $data, $status )`; data is JSON.
+func Response(status int, data string) Value {
+	return JSON(`{"status":` + strconv.Itoa(status) + `,"headers":{},"data":` + data + `}`)
 }
 
-// AdminURL is `admin_url( $path )`.
-func AdminURL(path string) (string, error) {
-	r := context.Get("admin_url", cm.ToList([]Value{Text(path), Null()}))
+// RestURL is `get_rest_url( null, $path )`.
+func RestURL(path string) (string, error) {
+	r := context.Get("get_rest_url", cm.ToList([]Value{Null(), Text(path)}))
 	if e := r.Err(); e != nil {
 		return "", Why(*e)
 	}
 	return r.OK().F3, nil
-}
-
-// QueryJSON is `$_GET` as JSON.
-func QueryJSON() (string, error) {
-	r := superglobals.Get()
-	if e := r.Err(); e != nil {
-		return "", Why(*e)
-	}
-	return *r.OK(), nil
 }
 
 // Can is `current_user_can()`.
@@ -145,9 +148,6 @@ func Can(capability string) bool {
 
 // CreateNonce is `wp_create_nonce()`.
 func CreateNonce(action string) string { return auth.CreateNonce(action) }
-
-// VerifyNonce is `wp_verify_nonce()`: false for a bad nonce.
-func VerifyNonce(nonce, action string) bool { return auth.VerifyNonce(nonce, action) != 0 }
 
 // Site answers the switcher's reads and writes from the host.
 type Site struct{}

@@ -279,3 +279,49 @@ func (p *parser) skip(depth int) bool {
 	}
 	return false
 }
+
+// Params is the `params` of a REST request as the host gives it to a route's
+// callback, a JSON object (`method`, `route`, `params` and the rest), read as
+// ParseQuery reads an object. Anything else is an empty query.
+func Params(requestJSON string) Query {
+	p := parser{s: requestJSON}
+	p.space()
+	if !p.eat('{') {
+		return Query{}
+	}
+	p.space()
+	if p.eat('}') {
+		return Query{}
+	}
+	found := ""
+	for {
+		p.space()
+		key, ok := p.str()
+		if !ok {
+			return Query{}
+		}
+		p.space()
+		if !p.eat(':') {
+			return Query{}
+		}
+		p.space()
+		start := p.i
+		if !p.skip(0) {
+			return Query{}
+		}
+		if key == "params" {
+			found = p.s[start:p.i]
+		}
+		p.space()
+		if p.eat('}') {
+			break
+		}
+		if !p.eat(',') {
+			return Query{}
+		}
+	}
+	if p.space(); p.i != len(p.s) || found == "" {
+		return Query{}
+	}
+	return ParseQuery(found)
+}

@@ -15,14 +15,12 @@ import (
 // PageSlug is the page's slug, as in PHP.
 const PageSlug = "taxonomy-switcher"
 
-// LoadHook is `load-{$page_hook}` of the page under Tools.
-const LoadHook = "load-tools_page_taxonomy-switcher"
-
-// NonceAction is the action the form's nonce is made for, and nonceName
-// the field that carries it.
+// Namespace and Route are the REST route the page's form is sent to: the
+// host serves an extension's admin page only when asked with `page` alone,
+// so the form cannot come back to the page with its fields as PHP's does.
 const (
-	NonceAction = "taxonomy-switcher"
-	nonceName   = "taxonomy_switcher_nonce"
+	Namespace = "taxonomy-switcher/v1"
+	Route     = "/switch"
 )
 
 // corePublic are the taxonomies WordPress registers as public, offered even
@@ -41,20 +39,16 @@ var internal = []string{
 
 // Request is what the form asks for.
 type Request struct {
-	Run   bool
-	Nonce string
-	From  string
-	To    string
+	From string
+	To   string
 	// Parent is a term ID or a slug in the "from" taxonomy; empty for none.
 	Parent string
 	Terms  []uint64
 }
 
-// ReadRequest reads the form from `$_GET`.
+// ReadRequest reads the form's fields, as the REST request's params.
 func ReadRequest(q Query) Request {
 	return Request{
-		Run:    q["taxonomy_switcher"] == "1",
-		Nonce:  q[nonceName],
 		From:   SanitizeTaxonomy(q["from_tax"]),
 		To:     SanitizeTaxonomy(q["to_tax"]),
 		Parent: strings.TrimSpace(q["parent"]),
@@ -319,43 +313,4 @@ func moveMenuItems(site Site, ids []uint64, from, to string) error {
 		}
 	}
 	return nil
-}
-
-// Encode is `rawurlencode()`.
-func Encode(text string) string {
-	var b strings.Builder
-	for i := 0; i < len(text); i++ {
-		c := text[i]
-		if c >= '0' && c <= '9' || c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || strings.IndexByte("-_.~", c) >= 0 {
-			b.WriteByte(c)
-		} else {
-			b.WriteString("%" + strings.ToUpper(strconv.FormatUint(uint64(c)>>4, 16)) +
-				strings.ToUpper(strconv.FormatUint(uint64(c)&15, 16)))
-		}
-	}
-	return b.String()
-}
-
-// ResultPath is the page's address, relative to the admin, with the result
-// to show.
-func ResultPath(r Request, o Outcome) string {
-	path := "tools.php?page=" + PageSlug + "&ts_result=" + o.Result
-	switch o.Result {
-	case "switched":
-		path += "&count=" + strconv.Itoa(o.Count)
-	case "invalid":
-		path += "&message=" + Encode(o.Message)
-	}
-	path += "&from_tax=" + Encode(r.From) + "&to_tax=" + Encode(r.To)
-	if r.Parent != "" {
-		path += "&parent=" + Encode(r.Parent)
-	}
-	if len(r.Terms) > 0 {
-		list := make([]string, len(r.Terms))
-		for i, id := range r.Terms {
-			list[i] = strconv.FormatUint(id, 10)
-		}
-		path += "&terms=" + Encode(strings.Join(list, ","))
-	}
-	return path
 }

@@ -9,10 +9,13 @@
 // term of the "from" taxonomy, or only the term IDs given, or only the
 // descendants of a parent term (whose direct children then become top
 // level, since the parent stays behind). Menu items that link to a moved
-// term follow it. The form is sent with GET as in PHP, handled on the
-// page's `load-tools_page_taxonomy-switcher` action, which checks the
-// user's `manage_options` and a nonce, then redirects back to the page
-// with the result.
+// term follow it.
+//
+// PHP sends the form back to the page with GET. HyScribe serves an
+// extension's admin page only when asked with `page` alone, so here the
+// page's script sends the form to the plugin's REST route, with the user's
+// REST nonce, and shows the notice the route answers. The route checks
+// `manage_options` before it runs.
 package main
 
 import (
@@ -23,15 +26,17 @@ import (
 // The callbacks' numbers, the same in every instance.
 const (
 	cbPage uint32 = iota
-	cbLoad
+	cbSwitch
+	cbCanManage
 )
 
 func init() {
 	hs.Export(hs.Plugin{
 		Init: register,
 		Callbacks: []hs.Callback{
-			cbPage: page,
-			cbLoad: load,
+			cbPage:      page,
+			cbSwitch:    switchTerms,
+			cbCanManage: func([]hs.Value) (hs.Value, error) { return hs.Bool(hs.Can("manage_options")), nil },
 		},
 	})
 }
@@ -43,47 +48,36 @@ func register() error {
 		switcher.PageSlug, cbPage); err != nil {
 		return err
 	}
-	return hs.AddAction(switcher.LoadHook, cbLoad, 10, 0)
-}
-
-// load is `load-tools_page_taxonomy-switcher`: runs a switch the form asked
-// for.
-func load([]hs.Value) (hs.Value, error) {
-	get, err := hs.QueryJSON()
-	if err != nil {
-		return hs.Null(), err
-	}
-	r := switcher.ReadRequest(switcher.ParseQuery(get))
-	if !r.Run || r.From == "" || r.To == "" {
-		return hs.Null(), nil
-	}
-	if !hs.Can("manage_options") {
-		return hs.Null(), hs.WpDie("Sorry, you are not allowed to switch taxonomies.", 403)
-	}
-	if !hs.VerifyNonce(r.Nonce, switcher.NonceAction) {
-		return hs.Null(), hs.WpDie("The link you followed has expired.", 403)
-	}
-	outcome, err := switcher.Switch(hs.Site{}, r)
-	if err != nil {
-		return hs.Null(), err
-	}
-	to, err := hs.AdminURL(switcher.ResultPath(r, outcome))
-	if err != nil {
-		return hs.Null(), err
-	}
-	return hs.Null(), hs.WpSafeRedirect(to, 302)
+	return hs.RegisterRoute(switcher.Namespace, switcher.Route, []string{"POST"}, cbSwitch, cbCanManage,
+		`{"from_tax":{"type":"string","required":true},"to_tax":{"type":"string","required":true},`+
+			`"terms":{"type":"string"},"parent":{"type":"string"}}`)
 }
 
 // page is Tools > Taxonomy Switcher.
 func page([]hs.Value) (hs.Value, error) {
-	get, err := hs.QueryJSON()
-	if err != nil {
-		return hs.Null(), err
-	}
 	list, err := switcher.Taxonomies(hs.Site{})
 	if err != nil {
 		return hs.Null(), err
 	}
-	nonce := hs.CreateNonce(switcher.NonceAction)
-	return hs.Text(switcher.Page(list, switcher.ParseQuery(get), nonce)), nil
+	url, err := hs.RestURL(switcher.Namespace + switcher.Route)
+	if err != nil {
+		return hs.Null(), err
+	}
+	return hs.Text(switcher.Page(list, url, hs.CreateNonce("wp_rest"))), nil
+}
+
+// switchTerms is the REST route the page's form is sent to: it runs the
+// switch and answers the notice to show.
+func switchTerms(args []hs.Value) (hs.Value, error) {
+	request := ""
+	if len(args) > 0 {
+		request = args[0].F3
+	}
+	r := switcher.ReadRequest(switcher.Params(request))
+	outcome, err := switcher.Switch(hs.Site{}, r)
+	if err != nil {
+		return hs.Null(), err
+	}
+	return hs.Response(200, `{"result":`+switcher.JSONString(outcome.Result)+
+		`,"notice":`+switcher.JSONString(switcher.NoticeFor(r, outcome))+`}`), nil
 }

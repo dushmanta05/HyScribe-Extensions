@@ -50,15 +50,17 @@ func rows(values ...string) [][]string {
 }
 
 func TestReadsTheForm(t *testing.T) {
-	q := ParseQuery(`{"taxonomy_switcher":"1","taxonomy_switcher_nonce":"n","from_tax":" Category ",
-		"to_tax":"khel<tags>","parent":" news ","terms":"3, 4 4,0,x,5"}`)
+	q := Params(`{"method":"POST","route":"/taxonomy-switcher/v1/switch","params":{"from_tax":" Category ",
+		"to_tax":"khel<tags>","parent":" news ","terms":"3, 4 4,0,x,5","submit":["x"]},"body":"{}"}`)
 	got := ReadRequest(q)
-	want := Request{Run: true, Nonce: "n", From: "category", To: "kheltags", Parent: "news", Terms: []uint64{3, 4, 5}}
+	want := Request{From: "category", To: "kheltags", Parent: "news", Terms: []uint64{3, 4, 5}}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %+v", got)
 	}
-	if ReadRequest(ParseQuery("not json")).Run {
-		t.Error("not JSON runs a switch")
+	for _, bad := range []string{"not json", `{"params":"x"}`, `{"method":"GET"}`, `{"params":{"a":"b"}} x`} {
+		if r := ReadRequest(Params(bad)); r.From != "" || len(Params(bad)) != 0 {
+			t.Errorf("%s read as %+v", bad, r)
+		}
 	}
 	if ParseQuery(`{"count":2}`)["count"] != "2" {
 		t.Error("a number is not read as text")
@@ -94,7 +96,7 @@ func TestSwitchMovesTermsAndClearsTheChildrensParent(t *testing.T) {
 		nil,
 		rows("40"),
 	}, meta: map[uint64]map[string]string{40: {"_menu_item_type": "taxonomy", "_menu_item_object": "category"}}}
-	r := Request{Run: true, From: "category", To: "kheltags", Parent: "1"}
+	r := Request{From: "category", To: "kheltags", Parent: "1"}
 	got, err := Switch(site, r)
 	if err != nil || got != (Outcome{Result: "switched", Count: 2}) {
 		t.Fatalf("got %+v %v", got, err)
@@ -119,7 +121,7 @@ func TestSwitchReportsAFailedMove(t *testing.T) {
 		answers: [][][]string{rows("category"), rows("7|0")},
 		failed:  map[int]bool{2: true},
 	}
-	got, _ := Switch(site, Request{Run: true, From: "category", To: "post_tag"})
+	got, _ := Switch(site, Request{From: "category", To: "post_tag"})
 	if got.Result != "failed" {
 		t.Fatalf("got %+v", got)
 	}
@@ -127,7 +129,7 @@ func TestSwitchReportsAFailedMove(t *testing.T) {
 
 func TestSwitchFindsNoTerms(t *testing.T) {
 	site := &fakeSite{answers: [][][]string{rows("category"), rows("7|0")}}
-	got, _ := Switch(site, Request{Run: true, From: "category", To: "post_tag", Terms: []uint64{9}})
+	got, _ := Switch(site, Request{From: "category", To: "post_tag", Terms: []uint64{9}})
 	if got.Result != "none" || len(site.statements) != 2 {
 		t.Fatalf("got %+v after %v", got, site.statements)
 	}
@@ -156,8 +158,8 @@ func TestOffersPublicAndUsedTaxonomiesButNotInternalOnes(t *testing.T) {
 }
 
 func TestNoticesAreEscaped(t *testing.T) {
-	html := Notices(ParseQuery(`{"ts_result":"switched","count":"1","from_tax":"<b>","to_tax":"x","terms":"3,4"}`))
-	for _, want := range []string{"Switching 1 term with the taxonomy &#039;&lt;b&gt;&#039;", "these terms: 3, 4"} {
+	html := NoticeFor(Request{From: "<b>", To: "x", Terms: []uint64{3, 4}}, Outcome{Result: "switched", Count: 1})
+	for _, want := range []string{"Switching 1 term with the taxonomy &#039;&lt;b&gt;&#039;", "these terms: 3, 4", "Taxonomies switched for 1 term!"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("notice lacks %q: %s", want, html)
 		}
@@ -165,37 +167,27 @@ func TestNoticesAreEscaped(t *testing.T) {
 	if strings.Contains(html, "<b>") {
 		t.Error("markup is not escaped")
 	}
+	if got := NoticeFor(Request{}, invalid(`a "b"`)); !strings.Contains(got, "<p>a &quot;b&quot;</p>") || !strings.Contains(got, `class="error`) {
+		t.Errorf("invalid notice: %s", got)
+	}
 	if Notices(Query{}) != "" {
 		t.Error("a notice without a result")
 	}
 }
 
-func TestPageKeepsTheFormsValues(t *testing.T) {
-	html := Page([]string{"category", "kheltags"}, Query{"to_tax": "kheltags", "terms": `1,"2`}, "abc")
+func TestPageSendsTheFormToTheRoute(t *testing.T) {
+	html := Page([]string{"category", "kheltags"}, "http://x.test/wp-json/taxonomy-switcher/v1/switch", `n"<`)
 	for _, want := range []string{
-		`name="taxonomy_switcher_nonce" value="abc"`,
-		`<option value="kheltags" selected='selected'>kheltags</option>`,
-		`name="terms" value="1,&quot;2"`,
+		`<option value="kheltags">kheltags</option>`,
+		`fetch("http://x.test/wp-json/taxonomy-switcher/v1/switch",`,
+		`'X-WP-Nonce': "n\u0022\u003c"`,
+		`id="taxonomy-switcher-notices"`,
 	} {
 		if !strings.Contains(html, want) {
 			t.Errorf("page lacks %q", want)
 		}
 	}
-}
-
-func TestResultPathCarriesTheResult(t *testing.T) {
-	r := Request{From: "category", To: "kheltags", Terms: []uint64{3, 4}}
-	if got := ResultPath(r, Outcome{Result: "switched", Count: 2}); got !=
-		"tools.php?page=taxonomy-switcher&ts_result=switched&count=2&from_tax=category&to_tax=kheltags&terms=3%2C4" {
-		t.Errorf("got %s", got)
-	}
-	if got := ResultPath(r, invalid("a b")); !strings.Contains(got, "&message=a%20b&") {
-		t.Errorf("got %s", got)
-	}
-}
-
-func TestEncodesQueryValues(t *testing.T) {
-	if got := Encode("a b&c/é"); got != "a%20b%26c%2F%C3%A9" {
-		t.Fatalf("got %s", got)
+	if strings.Contains(html, "TS_URL") || strings.Contains(html, "TS_NONCE") {
+		t.Error("placeholders left in the script")
 	}
 }

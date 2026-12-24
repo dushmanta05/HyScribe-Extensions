@@ -45,6 +45,9 @@ func FuzzParseQuery(f *testing.F) {
 		if strings.Count(in, "[")+strings.Count(in, "{") < maxDepth && !reflect.DeepEqual(got, want) {
 			t.Fatalf("%q: got %q, want %q", in, got, want)
 		}
+		if p := Params(`{"method":"POST","params":` + in + `}`); strings.Count(in, "[")+strings.Count(in, "{") < maxDepth-1 && json.Valid([]byte(in)) && !reflect.DeepEqual(p, want) {
+			t.Fatalf("params %q: got %q, want %q", in, p, want)
+		}
 		r := ReadRequest(got)
 		if len(r.From) > 32 || strings.Trim(r.From, "abcdefghijklmnopqrstuvwxyz0123456789_-") != "" {
 			t.Fatalf("taxonomy %q", r.From)

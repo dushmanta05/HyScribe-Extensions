@@ -11,19 +11,20 @@ Ported by [Dushmanta](https://dush.in/). Licence: AGPL-3.0-or-later.
 - Every term of the "from" taxonomy, or only the term IDs listed, or only the descendants of a parent term (by ID or slug). With a parent, its direct children become top level terms, since the parent stays behind
 - Menu items that link to a moved term are updated to its new taxonomy
 - The lists offer WordPress's public taxonomies and every other taxonomy that has terms, but not WordPress's internal ones (`nav_menu`, `link_category`, `wp_theme` and the like). The SDK cannot list registered taxonomies, so a custom taxonomy with no terms yet is not offered
-- The form is checked for `manage_options` and a nonce, then the page shows what was switched
+- The page sends the form to the plugin's REST route (`POST /wp-json/taxonomy-switcher/v1/switch`) with the user's REST nonce; the route checks `manage_options`, runs the switch and answers the notice the page shows
 
 ## Differences from the PHP plugin
 
 - The parent is a text field, without the original's search as you type
-- A form with a bad or expired nonce is refused (the original prints a nonce but never checks it)
+- The form is sent by a script to the REST route instead of back to the page with GET: HyScribe serves an extension's admin page only when asked with `page` alone, so the page cannot read its fields from the address. The page needs JavaScript
+- A request without the user's REST nonce is refused (the original prints a nonce but never checks it)
 - Switching a taxonomy to itself, or naming a parent that is not in the "from" taxonomy, is refused with a notice
 - The WP-CLI command is not ported
 
 ## Layout
 
 - `main.go`: the page, its load action and the callbacks
-- `switcher/`: reading the form (a small reader of `$_GET`'s JSON, checked against `encoding/json` by its fuzz target), choosing the terms, the statements and the page's markup. What it reads and writes goes through a `Site` interface, which `hs.Site` answers from the host and the tests from a fake, so `go test` covers the switch itself
+- `switcher/`: reading the REST request's params (a small JSON reader, checked against `encoding/json` by its fuzz target), choosing the terms, the statements and the page's markup. What it reads and writes goes through a `Site` interface, which `hs.Site` answers from the host and the tests from a fake, so `go test` covers the switch itself
 - `hs/`: a thin layer over the SDK's generated bindings and the `cabi_realloc` export
 - `wit/` and `internal/`: made by `build.sh` from HyScribe's `sdk.wit` at the pinned tag, ignored by git
 

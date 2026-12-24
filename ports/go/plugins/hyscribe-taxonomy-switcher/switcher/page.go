@@ -56,24 +56,92 @@ func options(list []string, current string) string {
 	return b.String()
 }
 
-// Page is Tools > Taxonomy Switcher: the notices, then the form, sent with
-// GET as in PHP, with the nonce and the taxonomies offered.
-func Page(list []string, q Query, nonce string) string {
-	return `<div id="wds-taxonomy-switcher" class="wrap ` + PageSlug + `"><h2>Taxonomy Switcher</h2>` + Notices(q) +
-		`<form method="get">` +
-		`<input type="hidden" name="` + nonceName + `" value="` + EscAttr(nonce) + `" />` +
-		`<input type="hidden" name="taxonomy_switcher" value="1" />` +
-		`<input type="hidden" name="page" value="` + PageSlug + `" />` +
+// NoticeFor is the notice for what a switch asked by r did.
+func NoticeFor(r Request, o Outcome) string {
+	q := Query{"ts_result": o.Result, "from_tax": r.From, "to_tax": r.To, "parent": r.Parent}
+	switch o.Result {
+	case "switched":
+		q["count"] = strconv.Itoa(o.Count)
+	case "invalid":
+		q["message"] = o.Message
+	}
+	if len(r.Terms) > 0 {
+		list := make([]string, len(r.Terms))
+		for i, id := range r.Terms {
+			list[i] = strconv.FormatUint(id, 10)
+		}
+		q["terms"] = strings.Join(list, ",")
+	}
+	return Notices(q)
+}
+
+// script sends the form to the REST route with the user's REST nonce, as
+// the block editor sends its requests, and shows the notice it answers.
+const script = `<script>
+(function () {
+	var form = document.getElementById('taxonomy-switcher-form');
+	var notices = document.getElementById('taxonomy-switcher-notices');
+	var button = document.getElementById('submit');
+	form.addEventListener('submit', function (event) {
+		event.preventDefault();
+		var body = {};
+		new FormData(form).forEach(function (value, key) { body[key] = value; });
+		button.disabled = true;
+		fetch(TS_URL, {
+			method: 'POST',
+			credentials: 'same-origin',
+			headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': TS_NONCE },
+			body: JSON.stringify(body)
+		}).then(function (response) {
+			return response.json().then(function (data) {
+				notices.innerHTML = data && data.notice ? data.notice :
+					'<div class="error notice"><p>' + String(response.status) + ' ' +
+					String((data && data.message) || response.statusText).replace(/[&<>"']/g, '') + '</p></div>';
+			});
+		}).catch(function () {
+			notices.innerHTML = '<div class="error notice"><p>The switch could not be sent.</p></div>';
+		}).then(function () { button.disabled = false; });
+	});
+})();
+</script>`
+
+// Page is Tools > Taxonomy Switcher: the form with the taxonomies offered,
+// sent by its script to restURL with nonce, the user's REST nonce.
+func Page(list []string, restURL, nonce string) string {
+	js := strings.NewReplacer("TS_URL", JSString(restURL), "TS_NONCE", JSString(nonce)).Replace(script)
+	return `<div id="wds-taxonomy-switcher" class="wrap ` + PageSlug + `"><h2>Taxonomy Switcher</h2>` +
+		`<div id="taxonomy-switcher-notices"></div>` +
+		`<noscript><div class="error notice"><p>Taxonomy Switcher needs JavaScript.</p></div></noscript>` +
+		`<form method="post" id="taxonomy-switcher-form">` +
 		`<table class="form-table"><tbody>` +
 		`<tr><th scope="row"><label for="from_tax">Taxonomy to switch from:</label></th>` +
-		`<td><select name="from_tax" id="from_tax">` + options(list, q["from_tax"]) + `</select></td></tr>` +
+		`<td><select name="from_tax" id="from_tax">` + options(list, "") + `</select></td></tr>` +
 		`<tr><th scope="row"><label for="to_tax">Taxonomy to switch to:</label></th>` +
-		`<td><select name="to_tax" id="to_tax">` + options(list, q["to_tax"]) + `</select></td></tr>` +
+		`<td><select name="to_tax" id="to_tax">` + options(list, "") + `</select></td></tr>` +
 		`<tr><th scope="row"><label for="taxonomy-switcher-terms">Comma separated list of term ids to switch</label></th>` +
-		`<td><input placeholder="1,2,13" class="regular-text" type="text" id="taxonomy-switcher-terms" name="terms" value="` + EscAttr(q["terms"]) + `" /></td></tr>` +
+		`<td><input placeholder="1,2,13" class="regular-text" type="text" id="taxonomy-switcher-terms" name="terms" value="" /></td></tr>` +
 		`<tr><th scope="row"><label for="taxonomy-switcher-parent">Limit taxonomy switch for child terms of a specific parent. Use term ID or slug.</label></th>` +
-		`<td><input class="regular-text" type="text" id="taxonomy-switcher-parent" name="parent" value="` + EscAttr(q["parent"]) + `" placeholder="Parent term ID or slug" /></td></tr>` +
+		`<td><input class="regular-text" type="text" id="taxonomy-switcher-parent" name="parent" value="" placeholder="Parent term ID or slug" /></td></tr>` +
 		`</tbody></table>` +
 		`<p class="submit"><input type="submit" name="submit" id="submit" class="button button-primary" value="Switch Taxonomies" /></p>` +
-		`</form></div>`
+		`</form></div>` + js
 }
+
+// JSString is a JavaScript string literal safe inside a `<script>` element.
+func JSString(text string) string {
+	var b strings.Builder
+	b.WriteByte('"')
+	for _, c := range text {
+		if c < 0x20 || strings.ContainsRune("\"\\<>&'\u2028\u2029", c) {
+			h := strconv.FormatInt(int64(c), 16)
+			b.WriteString(`\u` + strings.Repeat("0", max(0, 4-len(h))) + h)
+		} else {
+			b.WriteRune(c)
+		}
+	}
+	b.WriteByte('"')
+	return b.String()
+}
+
+// JSONString is text as a JSON string: JSString's escaping, which JSON reads.
+func JSONString(text string) string { return JSString(text) }
