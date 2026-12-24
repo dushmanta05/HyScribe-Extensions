@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// HyScribe Taxonomy Switcher: drop-in port of Taxonomy Switcher 1.1.1,
-// written in Go from its observed behavior.
+// HyScribe Taxonomy Switcher: drop-in port of Taxonomy Switcher 1.1.1
+// (https://wordpress.org/plugins/taxonomy-switcher/) by WebDevStudios (https://webdevstudios.com).
 //
-// Ported by Dushmanta (https://dush.in, https://github.com/dushmanta05).
+// Ported by Dushmanta (https://dush.in/).
 //
 // Tools > Taxonomy Switcher moves terms from one taxonomy to another: every
 // term of the "from" taxonomy, or only the term IDs given, or only the

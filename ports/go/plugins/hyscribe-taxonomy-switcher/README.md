@@ -1,8 +1,8 @@
 # HyScribe Taxonomy Switcher
 
-Drop-in port for [Taxonomy Switcher](https://wordpress.org/plugins/taxonomy-switcher/) 1.1.1 by WebDevStudios, written in Go from its observed behavior; no PHP of the original is copied or packaged.
+Drop-in port of [Taxonomy Switcher](https://wordpress.org/plugins/taxonomy-switcher/) 1.1.1 by [WebDevStudios](https://webdevstudios.com), written in Go.
 
-Ported by [Dushmanta](https://dush.in/). Licence: AGPL-3.0-or-later.
+Ported by [Dushmanta](https://dush.in/).
 
 ## What it does
 
