@@ -28,6 +28,13 @@ Every case in `tests/golden/oracle.jsonl`, recorded from the PHP plugin, leaves 
 
 As in PHP, a term ID list read as 0 (`abc`) matches no term. A parent of `0` means no parent. A parent that is not in the "from" taxonomy, or has no children, switches nothing. With both a parent and term IDs, a listed term counts only when every term between it and the parent is listed too.
 
+## Switching from WordPress
+
+The port keeps the original's Tools page and form fields, and stores nothing of its own. Two differences are worth knowing:
+
+- The WP-CLI command `wp taxonomy-switcher` is not ported. Scripts that call it need the Tools page instead.
+- A parent given as a slug limits the switch to that term's descendants. In WordPress the same input switched every term of the taxonomy.
+
 ## Goldens
 
 `reference/golden.sh` records `tests/golden/oracle.jsonl` from Taxonomy Switcher 1.1.1 (the wordpress.org archive, pinned by SHA-256) with `reference/golden.php`. It runs in HyScribe's PHP oracle by default (`reference/default-install/php.sh up` over a fresh `db.sh up` in HyScribe). `HYSCRIBE_PHP_CONTAINER` and `WP_ROOT` point it at another WordPress container. WordPress loads with no plugin and no theme active for that run. Each of the 26 cases runs in one database transaction that is rolled back:
