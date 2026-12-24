@@ -7,9 +7,10 @@
 package redirect
 
 import (
+	"math"
 	"strconv"
 	"strings"
-	"unicode"
+	"unicode/utf8"
 )
 
 // RedirectBy is what `X-Redirect-By` names, as the PHP plugin sends it.
@@ -95,12 +96,73 @@ func FilterBoolean(raw string) bool {
 }
 
 // RedirectStatus is 302 when the option says so, 301 otherwise, as the PHP
-// plugin does.
+// plugin reads it: `302 === absint( $type )`.
 func RedirectStatus(raw string) int {
-	if strings.TrimSpace(raw) == "302" {
+	n := phpInt(raw)
+	if n == 302 || n == -302 {
 		return 302
 	}
 	return 301
+}
+
+// phpInt is PHP 8's `(int)` of a string: leading white space, then the
+// longest number at the start (a sign, digits, a fraction and an exponent),
+// truncated toward zero; 0 when there is none.
+func phpInt(s string) int64 {
+	i := 0
+	for i < len(s) && strings.IndexByte(" \t\n\r\v\f", s[i]) >= 0 {
+		i++
+	}
+	start := i
+	if i < len(s) && (s[i] == '+' || s[i] == '-') {
+		i++
+	}
+	digits := i
+	for i < len(s) && s[i] >= '0' && s[i] <= '9' {
+		i++
+	}
+	whole := i > digits
+	float := false
+	if i < len(s) && s[i] == '.' {
+		j := i + 1
+		for j < len(s) && s[j] >= '0' && s[j] <= '9' {
+			j++
+		}
+		if j > i+1 || whole {
+			i, float = j, true
+		}
+	}
+	if i == digits || (!whole && !float) {
+		return 0
+	}
+	if i < len(s) && (s[i] == 'e' || s[i] == 'E') {
+		j := i + 1
+		if j < len(s) && (s[j] == '+' || s[j] == '-') {
+			j++
+		}
+		k := j
+		for k < len(s) && s[k] >= '0' && s[k] <= '9' {
+			k++
+		}
+		if k > j {
+			i, float = k, true
+		}
+	}
+	if !float {
+		n, err := strconv.ParseInt(s[start:i], 10, 64)
+		if err != nil {
+			if s[start] == '-' {
+				return math.MinInt64
+			}
+			return math.MaxInt64
+		}
+		return n
+	}
+	f, _ := strconv.ParseFloat(s[start:i], 64)
+	if math.IsNaN(f) || math.IsInf(f, 0) || f >= 9.2e18 || f <= -9.2e18 {
+		return 0
+	}
+	return int64(f)
 }
 
 // URL is the parts of an absolute URL this plugin reads.
@@ -289,26 +351,49 @@ func IsExcludedQuery(query, excludedCSV string) bool {
 			return true
 		}
 	}
-	rules := append(strings.Split(excludedCSV, ","), "page=simple-website-redirect")
-	for _, rule := range rules {
-		rule = strings.TrimSpace(rule)
-		if rule == "" {
-			continue
-		}
-		name, value, found := strings.Cut(rule, "=")
-		switch {
-		case found && value != "":
+	for _, rule := range parseQueryParams(excludedCSV+",page=simple-website-redirect", strings.TrimSpace) {
+		if !phpEmpty(rule.value) {
 			for _, p := range pairs {
-				if p.key == name && p.value == value {
+				if p.key == rule.key && p.value == rule.value {
 					return true
 				}
 			}
-		case has(name):
+		} else if has(rule.key) {
 			return true
 		}
 	}
 	return false
 }
+
+// parseQueryParams is the PHP plugin's `parse_query_params()` over a comma
+// separated list, each part through clean first: parts PHP counts as empty
+// ("" and "0") are skipped, a name given again takes the later value in the
+// earlier place.
+func parseQueryParams(csv string, clean func(string) string) []pair {
+	var out []pair
+	for _, part := range strings.Split(csv, ",") {
+		if phpEmpty(part) {
+			continue
+		}
+		name, value, _ := strings.Cut(part, "=")
+		out = setPair(out, clean(name), clean(value))
+	}
+	return out
+}
+
+// setPair is `$params[ $key ] = $value` on an ordered PHP array.
+func setPair(list []pair, key, value string) []pair {
+	for i := range list {
+		if list[i].key == key {
+			list[i].value = value
+			return list
+		}
+	}
+	return append(list, pair{key, value})
+}
+
+// phpEmpty is PHP's `empty()` of a string.
+func phpEmpty(s string) bool { return s == "" || s == "0" }
 
 // escapeHTML is `esc_attr()` for a URL placed in markup.
 func escapeHTML(text string) string {
@@ -361,50 +446,200 @@ func PageHeaders(destination string, status int) []Header {
 	}
 }
 
-// SanitizeTextField is `sanitize_text_field()` for a one line list: tags
-// and line breaks removed, runs of white space made one, trimmed.
+// SanitizeTextField is WordPress's `sanitize_text_field()`: invalid UTF-8
+// is emptied; a `<` that starts no tag is escaped, script and style elements
+// are removed with their content and the other tags stripped, as
+// `wp_strip_all_tags()` does; runs of spaces, tabs and line breaks become
+// one space, and percent-encoded octets are removed.
 func SanitizeTextField(raw string) string {
-	var plain strings.Builder
-	inTag := false
-	for _, c := range raw {
-		switch {
-		case c == '<':
-			inTag = true
-		case c == '>' && inTag:
-			inTag = false
-		case inTag:
-		case unicode.IsSpace(c):
-			plain.WriteByte(' ')
-		default:
-			plain.WriteRune(c)
+	if !utf8.ValidString(raw) {
+		return ""
+	}
+	s := raw
+	if strings.Contains(s, "<") {
+		s = phpTrim(stripTags(stripScripts(preKsesLessThan(s))))
+		s = strings.ReplaceAll(s, "<\n", "&lt;\n")
+	}
+	s = phpTrim(collapse(s, "\r\n\t "))
+	found := false
+	for {
+		at := percentOctet(s)
+		if at < 0 {
+			break
+		}
+		s = strings.ReplaceAll(s, s[at:at+3], "")
+		found = true
+	}
+	if found {
+		s = phpTrim(collapse(s, " "))
+	}
+	return s
+}
+
+// preKsesLessThan is `wp_pre_kses_less_than()`: each `<` and what follows
+// it up to the next `<` or the end, when no `>` comes first, escaped.
+func preKsesLessThan(s string) string {
+	var b strings.Builder
+	for i := 0; i < len(s); {
+		if s[i] != '<' {
+			b.WriteByte(s[i])
+			i++
+			continue
+		}
+		j := i + 1
+		for j < len(s) && s[j] != '<' && s[j] != '>' {
+			j++
+		}
+		if j < len(s) && s[j] == '>' {
+			b.WriteString(s[i : j+1])
+			i = j + 1
+			continue
+		}
+		b.WriteString(EscHTML(s[i:j]))
+		i = j
+	}
+	return b.String()
+}
+
+// stripScripts removes `<script ...>...</script>` and `<style ...>...</style>`,
+// case aside, as `wp_strip_all_tags()`'s first step does.
+func stripScripts(s string) string {
+	var b strings.Builder
+	lower := strings.ToLower(s)
+	i := 0
+	for i < len(s) {
+		if s[i] == '<' {
+			for _, name := range []string{"script", "style"} {
+				if !strings.HasPrefix(lower[i+1:], name) {
+					continue
+				}
+				open := strings.IndexByte(s[i+1+len(name):], '>')
+				if open < 0 {
+					continue
+				}
+				from := i + 1 + len(name) + open + 1
+				end := strings.Index(lower[from:], "</"+name+">")
+				if end < 0 {
+					continue
+				}
+				i = from + end + len(name) + 3
+				goto next
+			}
+		}
+		b.WriteByte(s[i])
+		i++
+	next:
+	}
+	return b.String()
+}
+
+// stripTags is PHP's `strip_tags()` without allowed tags: a tag, quoted
+// attribute values in it and nested `<` included, and a comment, removed;
+// a `<` before white space kept.
+func stripTags(s string) string {
+	var b strings.Builder
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if c != '<' {
+			b.WriteByte(c)
+			continue
+		}
+		if i+1 < len(s) && strings.IndexByte(" \t\n\r\v\f", s[i+1]) >= 0 {
+			b.WriteByte(c)
+			continue
+		}
+		if strings.HasPrefix(s[i:], "<!--") {
+			end := strings.Index(s[i+4:], "-->")
+			if end < 0 {
+				return b.String()
+			}
+			i += 4 + end + 2
+			continue
+		}
+		depth, quote := 1, byte(0)
+		for i++; i < len(s); i++ {
+			switch c := s[i]; {
+			case quote != 0:
+				if c == quote {
+					quote = 0
+				}
+			case c == '"' || c == '\'':
+				quote = c
+			case c == '<':
+				depth++
+			case c == '>':
+				depth--
+			}
+			if depth == 0 {
+				break
+			}
 		}
 	}
-	return strings.Join(strings.Fields(plain.String()), " ")
+	return b.String()
+}
+
+// collapse makes each run of the bytes in set one space.
+func collapse(s, set string) string {
+	var b strings.Builder
+	run := false
+	for i := 0; i < len(s); i++ {
+		if strings.IndexByte(set, s[i]) >= 0 {
+			if !run {
+				b.WriteByte(' ')
+			}
+			run = true
+			continue
+		}
+		run = false
+		b.WriteByte(s[i])
+	}
+	return b.String()
+}
+
+// phpTrim is PHP's `trim()`: spaces, tabs, line breaks, NUL and vertical tabs.
+func phpTrim(s string) string { return strings.Trim(s, " \t\n\r\x00\x0b") }
+
+// percentOctet is where the first `%` and two hex digits are, or -1.
+func percentOctet(s string) int {
+	for i := 0; i+2 < len(s); i++ {
+		if s[i] == '%' {
+			if _, ok := unhex(s[i+1]); ok {
+				if _, ok := unhex(s[i+2]); ok {
+					return i
+				}
+			}
+		}
+	}
+	return -1
 }
 
 // SanitizeQueryParams is the PHP plugin's query parameter list: each `name`
 // or `name=value`, both kept to `[0-9a-zA-Z_+=%\[\]-]`, joined with commas.
 func SanitizeQueryParams(raw string) string {
+	if phpEmpty(raw) {
+		return ""
+	}
 	clean := func(part string) string {
 		var b strings.Builder
-		for _, c := range strings.TrimSpace(part) {
+		for _, c := range phpTrim(part) {
 			if c < 0x80 && (isASCIIAlnum(byte(c)) || strings.ContainsRune("_-+[]=%", c)) {
 				b.WriteRune(c)
 			}
 		}
 		return b.String()
 	}
-	var out []string
-	for _, p := range strings.Split(raw, ",") {
-		if p == "" {
-			continue
-		}
-		name, value, _ := strings.Cut(p, "=")
-		name, value = clean(name), clean(value)
-		if value == "" {
-			out = append(out, name)
+	// PHP cleans the names and values after parsing, then pairs them up
+	// again with array_combine(), so names that clean alike collapse.
+	var cleaned []pair
+	for _, p := range parseQueryParams(raw, func(s string) string { return s }) {
+		cleaned = setPair(cleaned, clean(p.key), clean(p.value))
+	}
+	out := make([]string, 0, len(cleaned))
+	for _, p := range cleaned {
+		if phpEmpty(p.value) {
+			out = append(out, p.key)
 		} else {
-			out = append(out, name+"="+value)
+			out = append(out, p.key+"="+p.value)
 		}
 	}
 	return strings.Join(out, ",")

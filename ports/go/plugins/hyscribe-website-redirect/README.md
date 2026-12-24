@@ -13,14 +13,27 @@ Ported by [Dushmanta](https://dush.in/). Licence: AGPL-3.0-or-later.
 
 ## Differences from the PHP plugin
 
-- A port in the destination URL is kept (PHP drops it)
-- Excluded paths match whole segments: `/news` excludes `/news/x`, not `/newsletter`
-- An off-site redirect is the instant redirect page described above, not a `Location` header
+Every row of `tests/golden/oracle.jsonl`, recorded from the PHP plugin, is answered as PHP answers it, except for these deliberate differences, which `redirect/golden_test.go` names and checks:
+
+- An off-site redirect is the instant redirect page described above, not a `Location` header.
+- A destination port is kept. PHP drops it, so `http://host:8090/new` would send visitors to port 80.
+- Only `http` and `https` destinations are stored and followed. PHP stores any scheme, or none, and then sends visitors to a broken `/://host/...` address or, through `wp_safe_redirect()`, to the admin.
+- Excluded paths and query parameters are trimmed. PHP splits them on commas without trimming, so `/a, /b` never excludes `/b`. Saving through the settings screen removes those spaces anyway.
+- An excluded parameter written with brackets, such as `mode[]`, matches the name as written. PHP's `parse_str()` reads `mode[]=app` as an array, so that rule never matches there.
+
+## Goldens
+
+`reference/golden.sh` records `tests/golden/oracle.jsonl` from Simple Website Redirect 1.3.2 (the wordpress.org archive, pinned by SHA-256) with `reference/golden.php`. It runs in HyScribe's PHP oracle by default (`reference/default-install/php.sh up` over a fresh `db.sh up` in HyScribe). `HYSCRIBE_PHP_CONTAINER` and `WP_ROOT` point it at another WordPress container. The site address is pinned to `http://example.test:8090`, so any WordPress records the same file. It writes nothing there: each case's options come from `pre_option_*` filters, and the redirect is caught after `wp_safe_redirect()` has checked and sanitized it, before any header. The file holds:
+
+- **Redirects.** 722 requests across 19 option states, covering the status and type options, keeping the path, excluded paths and parameters, and the built-in exclusions.
+- **Saving.** 486 outputs of the settings sanitizers: listed inputs, plus 450 generated with a fixed seed.
 
 ## Layout
 
 - `main.go`: the plugin's hooks, settings screen and callbacks
-- `redirect/`: everything that does not call the host (decisions, URL handling, markup, sanitizing), with its tests and fuzz targets
+- `redirect/`: everything that does not call the host (decisions, URL handling, markup, sanitizing), with its tests, golden tests and fuzz targets
+- `reference/`: the scripts that record the PHP plugin's goldens
+- `tests/golden/`: those goldens
 - `hs/`: a thin layer over the SDK's generated bindings and the `cabi_realloc` export
 - `wit/` and `internal/`: made by `build.sh` from HyScribe's `sdk.wit` at the pinned tag, ignored by git
 

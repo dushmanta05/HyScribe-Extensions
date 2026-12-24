@@ -17,8 +17,8 @@ func on(s Settings) Settings {
 }
 
 func TestOffSiteDestinationGetsTheRedirectPage(t *testing.T) {
-	plan, ok := Decide(on(Settings{URL: "https://khelnow.com"}), "/news/india?page=2", home)
-	target := "https://khelnow.com/news/india?page=2"
+	plan, ok := Decide(on(Settings{URL: "https://example.com"}), "/news/india?page=2", home)
+	target := "https://example.com/news/india?page=2"
 	if !ok || plan.OnSite || plan.Destination != target || plan.Status != 301 {
 		t.Fatalf("got %+v %v", plan, ok)
 	}
@@ -62,26 +62,26 @@ func TestDefaultsTo301AsThePHPPluginDoes(t *testing.T) {
 }
 
 func TestToRootDropsPathAndQuery(t *testing.T) {
-	plan, _ := Decide(on(Settings{URL: "https://khelnow.com/", ToRoot: "1"}), "/some/page?a=1", home)
-	if plan.Destination != "https://khelnow.com/" {
+	plan, _ := Decide(on(Settings{URL: "https://example.com/", ToRoot: "1"}), "/some/page?a=1", home)
+	if plan.Destination != "https://example.com/" {
 		t.Fatalf("got %q", plan.Destination)
 	}
 }
 
 func TestRequestQueryReplacesTheDestinationsOwn(t *testing.T) {
-	plan, _ := Decide(on(Settings{URL: "https://khelnow.com/base?ignored=1#f"}), "/a?x=1", home)
-	if plan.Destination != "https://khelnow.com/base/a?x=1" {
+	plan, _ := Decide(on(Settings{URL: "https://example.com/base?ignored=1#f"}), "/a?x=1", home)
+	if plan.Destination != "https://example.com/base/a?x=1" {
 		t.Fatalf("got %q", plan.Destination)
 	}
 }
 
 func TestDisabledOrInvalidSettingsDoNothing(t *testing.T) {
 	for _, s := range []Settings{
-		{Status: "0", URL: "https://khelnow.com"},
-		{Status: "false", URL: "https://khelnow.com"},
-		{URL: "https://khelnow.com"},
+		{Status: "0", URL: "https://example.com"},
+		{Status: "false", URL: "https://example.com"},
+		{URL: "https://example.com"},
 		on(Settings{URL: ""}),
-		on(Settings{URL: "khelnow.com"}),
+		on(Settings{URL: "example.com"}),
 		on(Settings{URL: "javascript://alert(1)"}),
 	} {
 		if _, ok := Decide(s, "/x", home); ok {
@@ -91,7 +91,7 @@ func TestDisabledOrInvalidSettingsDoNothing(t *testing.T) {
 }
 
 func TestSkipsBuiltInAndConfiguredPaths(t *testing.T) {
-	s := on(Settings{URL: "https://khelnow.com", ExcludePaths: "/contact-us, /about"})
+	s := on(Settings{URL: "https://example.com", ExcludePaths: "/contact-us, /about"})
 	for _, uri := range []string{
 		"/wp-admin/edit.php",
 		"/wp-login.php?action=lostpassword",
@@ -109,13 +109,13 @@ func TestSkipsBuiltInAndConfiguredPaths(t *testing.T) {
 }
 
 func TestExcludedPathMatchesWholeSegments(t *testing.T) {
-	if _, ok := Decide(on(Settings{URL: "https://khelnow.com", ExcludePaths: "/news"}), "/newsletter", home); !ok {
+	if _, ok := Decide(on(Settings{URL: "https://example.com", ExcludePaths: "/news"}), "/newsletter", home); !ok {
 		t.Fatal("/newsletter was excluded by /news")
 	}
 }
 
 func TestSkipsBuiltInAndConfiguredQueryParams(t *testing.T) {
-	s := on(Settings{URL: "https://khelnow.com", ExcludeQuery: "utm_source,mode=app,mode[]"})
+	s := on(Settings{URL: "https://example.com", ExcludeQuery: "utm_source,mode=app,mode[]"})
 	for _, uri := range []string{
 		"/?rest_route=/wp/v2/posts",
 		"/x?preview_id=4",
@@ -129,7 +129,7 @@ func TestSkipsBuiltInAndConfiguredQueryParams(t *testing.T) {
 			t.Errorf("%s redirected", uri)
 		}
 	}
-	if _, ok := Decide(on(Settings{URL: "https://khelnow.com", ExcludeQuery: "mode=app"}), "/?mode=web", home); !ok {
+	if _, ok := Decide(on(Settings{URL: "https://example.com", ExcludeQuery: "mode=app"}), "/?mode=web", home); !ok {
 		t.Error("mode=web was excluded by mode=app")
 	}
 }
@@ -162,7 +162,7 @@ func TestParsesURLsLikePHP(t *testing.T) {
 			t.Errorf("%s parsed", bad)
 		}
 	}
-	if got := SanitizeDestination("https://u@dush.in:444/a?b=1"); got != "https://dush.in:444/a" {
+	if got := SanitizeDestination("https://u@example.org:444/a?b=1"); got != "https://example.org:444/a" {
 		t.Errorf("got %q", got)
 	}
 }

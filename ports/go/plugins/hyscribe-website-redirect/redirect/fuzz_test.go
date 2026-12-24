@@ -5,6 +5,7 @@ package redirect
 import (
 	"strings"
 	"testing"
+	"unicode/utf8"
 )
 
 // FuzzDecide checks that any request and settings are decided without a
@@ -12,7 +13,7 @@ import (
 // markup never carries the destination unescaped.
 func FuzzDecide(f *testing.F) {
 	for _, seed := range [][3]string{
-		{"https://khelnow.com", "/news/india?page=2", ""},
+		{"https://example.com", "/news/india?page=2", ""},
 		{"http://127.0.0.1:8090/new", "/old?a=%zz&b=+", "mode=app,x[]"},
 		{"https://u@[::1]:80/p?q#f", "/wp-admin#x", ",,="},
 		{"javascript://alert(1)", "/?rest_route=/", "%"},
@@ -37,7 +38,7 @@ func FuzzDecide(f *testing.F) {
 
 // FuzzSanitize checks that the settings' sanitizers keep to what they allow.
 func FuzzSanitize(f *testing.F) {
-	for _, seed := range []string{"utm source, mode=app!,,x[]", " /a,\n<b>/c</b> ", "&amp;<'\"&#xD800;", "https://dush.in:444/a?b"} {
+	for _, seed := range []string{"utm source, mode=app!,,x[]", " /a,\n<b>/c</b> ", "&amp;<'\"&#xD800;", "https://example.org:444/a?b"} {
 		f.Add(seed)
 	}
 	f.Fuzz(func(t *testing.T, raw string) {
@@ -46,7 +47,7 @@ func FuzzSanitize(f *testing.F) {
 				t.Fatalf("query list keeps %q", c)
 			}
 		}
-		if s := SanitizeTextField(raw); strings.ContainsAny(s, "<\n\t") || s != strings.TrimSpace(s) {
+		if s := SanitizeTextField(raw); strings.ContainsAny(s, "\r\n\t") || s != phpTrim(s) || percentOctet(s) >= 0 || !utf8.ValidString(s) {
 			t.Fatalf("text field keeps %q", s)
 		}
 		if s := EscHTML(raw); strings.ContainsAny(s, "<>\"'") {
