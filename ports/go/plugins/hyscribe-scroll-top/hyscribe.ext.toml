@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# WPFront Scroll Top manifest (ADR 0022).
+
+[extension]
+kind = "plugin"
+id = "hyscribe-scroll-top"
+version = "3.1.0"
+sdk = "0.8"
+replaces = "wpfront-scroll-top/wpfront-scroll-top.php"
+replaces_versions = ">=3.0"
+compatibility = "partial"
+license = "AGPL-3.0-or-later"
+name = "HyScribe Scroll Top"
+description = "Drop-in port of WPFront Scroll Top by WPFront Team. A button that scrolls back to the top, to an element or to a URL: an SVG icon, an image, text or a Font Awesome icon, set up under Settings > Scroll Top."
+author = "Dushmanta"
+author_uri = "https://dush.in/"
+plugin_uri = "https://github.com/dushmanta05/HyScribe-Extensions"
+
+[capabilities]
+options = ["wpfront-scroll-top-options"]
+
+[hooks]
+actions = ["wp_enqueue_scripts", "wp_head", "wp_footer"]
+
+[rest]
+namespaces = ["wpfront-scroll-top/v1"]

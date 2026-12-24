@@ -1,0 +1,10 @@
+Third party notices for HyScribe Scroll Top, the port of WPFront Scroll Top 3.1.0.
+
+WPFront Scroll Top is by WPFront Team (https://wpfront.com/). Its plugin header and license.txt license it under the GNU General Public License, version 3 (GPL-3.0-only). This package ships these of its files unchanged, under that licence; their text is in public/license.txt:
+- public/new/assets/bundle/scroll-top.min.js and scroll-top.min.css, the button's script and stylesheet
+- public/includes/assets/icons/*.png, the button's images
+The port's SVG icons (in extension.wasm) are the plugin's own, from new/src/Frontend/Svg_Icons.php, copied unchanged and also GPL-3.0-only.
+
+Font Awesome 4.7.0 is by Dave Gandy (https://fontawesome.io). The plugin ships it and so does this package, unchanged: public/new/assets/vendor/font-awesome/css/font-awesome.min.css is under the MIT License and public/new/assets/vendor/font-awesome/fonts/fontawesome-webfont.woff2 under the SIL Open Font License 1.1 (https://fontawesome.io/license).
+
+The port's own code, in extension.wasm, is AGPL-3.0-or-later (LICENSE). Section 13 of the GNU GPL version 3 and of the GNU AGPL version 3 allows the two to be combined in one work.
