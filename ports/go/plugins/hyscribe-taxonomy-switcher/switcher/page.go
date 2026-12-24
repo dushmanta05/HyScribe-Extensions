@@ -9,31 +9,8 @@ import (
 
 // Notices are the notices for a result the page was sent back with.
 func Notices(q Query) string {
-	from, to := q["from_tax"], q["to_tax"]
-	class := "error"
-	var lines []string
-	switch q["ts_result"] {
-	case "switched":
-		count, _ := strconv.ParseUint(q["count"], 10, 64)
-		terms := strconv.FormatUint(count, 10) + " terms"
-		if count == 1 {
-			terms = "1 term"
-		}
-		lines = append(lines, "Switching "+terms+" with the taxonomy '"+from+"' to the taxonomy '"+to+"'")
-		if parent, only := q["parent"], q["terms"]; parent != "" {
-			lines = append(lines, "Limiting the switch by the parent term "+parent)
-		} else if only != "" {
-			lines = append(lines, "Limiting the switch to these terms: "+strings.ReplaceAll(only, ",", ", "))
-		}
-		lines = append(lines, "Taxonomies switched for "+terms+"!")
-		class = "updated"
-	case "none":
-		lines = []string{`No terms to be switched. Check if the term exists in your "from" taxonomy.`}
-	case "invalid":
-		lines = []string{q["message"]}
-	case "failed":
-		lines = []string{"The database refused the switch."}
-	default:
+	lines, class := noticeLines(q)
+	if lines == nil {
 		return ""
 	}
 	var body strings.Builder
@@ -56,9 +33,50 @@ func options(list []string, current string) string {
 	return b.String()
 }
 
+// noticeLines are the notices' lines, as PHP's Taxonomy_Switcher words
+// them, and the notice's class; nil for no notice.
+func noticeLines(q Query) ([]string, string) {
+	from, to := q["from_tax"], q["to_tax"]
+	class := "error"
+	var lines []string
+	switch q["ts_result"] {
+	case "switched":
+		count, _ := strconv.ParseUint(q["count"], 10, 64)
+		terms := strconv.FormatUint(count, 10) + " terms"
+		if count == 1 {
+			terms = "1 term"
+		}
+		lines = append(lines, "Switching "+terms+" with the taxonomy '"+from+"' to the taxonomy '"+to+"'")
+		if parent, only := q["parent_id"], q["terms"]; parent != "" && parent != "0" {
+			lines = append(lines, "Limiting the switch by the parent term_id of "+parent)
+		} else if only != "" {
+			lines = append(lines, "Limiting the switch to these terms: "+strings.ReplaceAll(only, ",", ", "))
+		}
+		lines = append(lines, "Taxonomies switched for "+terms+"!")
+		class = "updated"
+	case "none":
+		lines = []string{`No terms to be switched. Check if the term exists in your "from" taxonomy.`}
+	case "invalid":
+		lines = []string{q["message"]}
+	case "failed":
+		lines = []string{"The database refused the switch."}
+	default:
+		return nil, ""
+	}
+	return lines, class
+}
+
 // NoticeFor is the notice for what a switch asked by r did.
-func NoticeFor(r Request, o Outcome) string {
-	q := Query{"ts_result": o.Result, "from_tax": r.From, "to_tax": r.To, "parent": r.Parent}
+func NoticeFor(r Request, o Outcome) string { return Notices(noticeQuery(r, o)) }
+
+// NoticeLines are the lines of NoticeFor.
+func NoticeLines(r Request, o Outcome) []string {
+	lines, _ := noticeLines(noticeQuery(r, o))
+	return lines
+}
+
+func noticeQuery(r Request, o Outcome) Query {
+	q := Query{"ts_result": o.Result, "from_tax": r.From, "to_tax": r.To, "parent_id": strconv.FormatUint(o.Parent, 10)}
 	switch o.Result {
 	case "switched":
 		q["count"] = strconv.Itoa(o.Count)
@@ -72,7 +90,7 @@ func NoticeFor(r Request, o Outcome) string {
 		}
 		q["terms"] = strings.Join(list, ",")
 	}
-	return Notices(q)
+	return q
 }
 
 // script sends the form to the REST route with the user's REST nonce, as

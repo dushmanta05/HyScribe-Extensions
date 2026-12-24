@@ -51,9 +51,9 @@ func rows(values ...string) [][]string {
 
 func TestReadsTheForm(t *testing.T) {
 	q := Params(`{"method":"POST","route":"/taxonomy-switcher/v1/switch","params":{"from_tax":" Category ",
-		"to_tax":"khel<tags>","parent":" news ","terms":"3, 4 4,0,x,5","submit":["x"]},"body":"{}"}`)
+		"to_tax":"gen<re>","parent":" news ","terms":"3, 4 4,0,x,5","submit":["x"]},"body":"{}"}`)
 	got := ReadRequest(q)
-	want := Request{From: "category", To: "kheltags", Parent: "news", Terms: []uint64{3, 4, 5}}
+	want := Request{From: "Category", To: "genre", Parent: "news", Terms: []uint64{3, 4, 0, 5}}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %+v", got)
 	}
@@ -78,7 +78,8 @@ func TestSelectsAllListedOrDescendantTerms(t *testing.T) {
 		{nil, 0, []uint64{1, 2, 3, 4, 5}},
 		{[]uint64{5, 3, 9}, 0, []uint64{3, 5}},
 		{nil, 1, []uint64{2, 3, 4}},
-		{[]uint64{3, 5}, 1, []uint64{3}},
+		{[]uint64{3, 5}, 1, nil},
+		{[]uint64{2, 3, 5}, 1, []uint64{2, 3}},
 		{nil, 5, nil},
 	} {
 		if got := SelectTerms(all, c.only, c.parent); !reflect.DeepEqual(got, c.want) {
@@ -89,16 +90,16 @@ func TestSelectsAllListedOrDescendantTerms(t *testing.T) {
 
 func TestSwitchMovesTermsAndClearsTheChildrensParent(t *testing.T) {
 	site := &fakeSite{answers: [][][]string{
-		rows("category", "kheltags", "wp_theme"),
+		rows("category", "genre", "wp_theme"),
 		rows("1"),
 		rows("1|0", "2|1", "3|2", "5|0"),
 		nil,
 		nil,
 		rows("40"),
 	}, meta: map[uint64]map[string]string{40: {"_menu_item_type": "taxonomy", "_menu_item_object": "category"}}}
-	r := Request{From: "category", To: "kheltags", Parent: "1"}
+	r := Request{From: "category", To: "genre", Parent: "1"}
 	got, err := Switch(site, r)
-	if err != nil || got != (Outcome{Result: "switched", Count: 2}) {
+	if err != nil || got != (Outcome{Result: "switched", Count: 2, Parent: 1}) {
 		t.Fatalf("got %+v %v", got, err)
 	}
 	ran := site.statements
@@ -111,7 +112,7 @@ func TestSwitchMovesTermsAndClearsTheChildrensParent(t *testing.T) {
 	if !strings.Contains(ran[5], "meta_value IN ( %s, %s )") {
 		t.Errorf("menu items: %s", ran[5])
 	}
-	if !reflect.DeepEqual(site.updates, []string{"_menu_item_object=kheltags (was category)"}) {
+	if !reflect.DeepEqual(site.updates, []string{"_menu_item_object=genre (was category)"}) {
 		t.Errorf("menu updates: %v", site.updates)
 	}
 }
@@ -135,12 +136,11 @@ func TestSwitchFindsNoTerms(t *testing.T) {
 	}
 }
 
-func TestSwitchRefusesUnknownOrEqualTaxonomiesAndMissingParents(t *testing.T) {
+func TestSwitchRefusesUnknownOrEqualTaxonomies(t *testing.T) {
 	for _, r := range []Request{
 		{From: "category", To: "nav_menu"},
 		{From: "category", To: "category"},
 		{From: "nope", To: "post_tag"},
-		{From: "category", To: "post_tag", Parent: "missing-slug"},
 	} {
 		site := &fakeSite{answers: [][][]string{rows("category", "nav_menu")}}
 		if got, _ := Switch(site, r); got.Result != "invalid" {
@@ -149,10 +149,19 @@ func TestSwitchRefusesUnknownOrEqualTaxonomiesAndMissingParents(t *testing.T) {
 	}
 }
 
+func TestSwitchFindsNoChildOfAMissingParent(t *testing.T) {
+	for _, parent := range []string{"missing-slug", "999"} {
+		site := &fakeSite{answers: [][][]string{rows("category")}}
+		if got, _ := Switch(site, Request{From: "category", To: "post_tag", Parent: parent}); got.Result != "none" {
+			t.Errorf("%q: got %+v", parent, got)
+		}
+	}
+}
+
 func TestOffersPublicAndUsedTaxonomiesButNotInternalOnes(t *testing.T) {
-	site := &fakeSite{answers: [][][]string{rows("category", "kheltags", "nav_menu", "wp_theme")}}
+	site := &fakeSite{answers: [][][]string{rows("category", "genre", "nav_menu", "wp_theme")}}
 	got, _ := Taxonomies(site)
-	if want := []string{"category", "post_tag", "post_format", "kheltags"}; !reflect.DeepEqual(got, want) {
+	if want := []string{"category", "post_tag", "post_format", "genre"}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v", got)
 	}
 }
@@ -176,9 +185,9 @@ func TestNoticesAreEscaped(t *testing.T) {
 }
 
 func TestPageSendsTheFormToTheRoute(t *testing.T) {
-	html := Page([]string{"category", "kheltags"}, "http://x.test/wp-json/taxonomy-switcher/v1/switch", `n"<`)
+	html := Page([]string{"category", "genre"}, "http://x.test/wp-json/taxonomy-switcher/v1/switch", `n"<`)
 	for _, want := range []string{
-		`<option value="kheltags">kheltags</option>`,
+		`<option value="genre">genre</option>`,
 		`fetch("http://x.test/wp-json/taxonomy-switcher/v1/switch",`,
 		`'X-WP-Nonce': "n\u0022\u003c"`,
 		`id="taxonomy-switcher-notices"`,

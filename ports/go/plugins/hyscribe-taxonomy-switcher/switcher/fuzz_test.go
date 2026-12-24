@@ -49,12 +49,12 @@ func FuzzParseQuery(f *testing.F) {
 			t.Fatalf("params %q: got %q, want %q", in, p, want)
 		}
 		r := ReadRequest(got)
-		if len(r.From) > 32 || strings.Trim(r.From, "abcdefghijklmnopqrstuvwxyz0123456789_-") != "" {
+		if len(r.From) > 32 || strings.Trim(r.From, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != "" {
 			t.Fatalf("taxonomy %q", r.From)
 		}
 		seen := map[uint64]bool{}
 		for _, id := range r.Terms {
-			if id == 0 || seen[id] {
+			if seen[id] {
 				t.Fatalf("terms %v", r.Terms)
 			}
 			seen[id] = true

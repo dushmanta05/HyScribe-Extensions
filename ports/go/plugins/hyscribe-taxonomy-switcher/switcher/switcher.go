@@ -7,9 +7,9 @@
 package switcher
 
 import (
+	"math"
 	"strconv"
 	"strings"
-	"unicode"
 )
 
 // PageSlug is the page's slug, as in PHP.
@@ -56,16 +56,14 @@ func ReadRequest(q Query) Request {
 	}
 }
 
-// SanitizeTaxonomy is a taxonomy name as WordPress allows one: lowercase
-// letters, digits, `_` and `-`, at most 32 characters.
+// SanitizeTaxonomy keeps the characters a taxonomy name can have: letters,
+// digits, `_` and `-`, at most 32. Case is kept, as PHP keeps it, so
+// "Category" names no taxonomy.
 func SanitizeTaxonomy(raw string) string {
 	var b strings.Builder
 	n := 0
 	for _, c := range strings.TrimSpace(raw) {
-		if c >= 'A' && c <= 'Z' {
-			c += 'a' - 'A'
-		}
-		if c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '_' || c == '-' {
+		if c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_' || c == '-' {
 			if n == 32 {
 				break
 			}
@@ -82,27 +80,119 @@ func parseID(s string) (uint64, bool) {
 	return n, err == nil
 }
 
-// ParseIDList is `wp_parse_id_list()`: numbers split on commas and white
-// space, each once, zero dropped.
+// ParseIDList is `wp_parse_id_list()`: the parts between runs of commas and
+// ASCII white space, each through `absint()`, each once. A part that is no
+// number is 0, which matches no term, so "abc" switches nothing.
 func ParseIDList(raw string) []uint64 {
 	seen := map[uint64]bool{}
-	var ids []uint64
-	parts := strings.FieldsFunc(raw, func(c rune) bool { return c == ',' || unicode.IsSpace(c) })
+	ids := []uint64{}
+	parts := strings.FieldsFunc(raw, func(c rune) bool { return strings.ContainsRune(", \t\n\r\v\f", c) })
 	for _, part := range parts {
-		if id, ok := parseID(strings.TrimSpace(part)); ok && id > 0 && !seen[id] {
+		if id := absint(part); !seen[id] {
 			seen[id] = true
 			ids = append(ids, id)
 		}
 	}
+	if len(ids) == 0 {
+		return nil
+	}
 	return ids
+}
+
+// absint is WordPress's `absint()`: PHP's `(int)` of s, made positive.
+func absint(s string) uint64 {
+	n := phpInt(s)
+	if n < 0 {
+		return uint64(-(n + 1)) + 1
+	}
+	return uint64(n)
+}
+
+// phpInt is PHP 8's `(int)` of a string: leading white space, then the
+// longest number at the start (a sign, digits, a fraction and an exponent),
+// truncated toward zero; 0 when there is none.
+func phpInt(s string) int64 {
+	i := 0
+	for i < len(s) && strings.IndexByte(" \t\n\r\v\f", s[i]) >= 0 {
+		i++
+	}
+	start := i
+	if i < len(s) && (s[i] == '+' || s[i] == '-') {
+		i++
+	}
+	digits := i
+	for i < len(s) && s[i] >= '0' && s[i] <= '9' {
+		i++
+	}
+	whole := i > digits
+	float := false
+	if i < len(s) && s[i] == '.' {
+		j := i + 1
+		for j < len(s) && s[j] >= '0' && s[j] <= '9' {
+			j++
+		}
+		if j > i+1 || whole {
+			i, float = j, true
+		}
+	}
+	if i == digits || (!whole && !float) {
+		return 0
+	}
+	if i < len(s) && (s[i] == 'e' || s[i] == 'E') {
+		j := i + 1
+		if j < len(s) && (s[j] == '+' || s[j] == '-') {
+			j++
+		}
+		k := j
+		for k < len(s) && s[k] >= '0' && s[k] <= '9' {
+			k++
+		}
+		if k > j {
+			i, float = k, true
+		}
+	}
+	if !float {
+		n, err := strconv.ParseInt(s[start:i], 10, 64)
+		if err != nil {
+			if s[start] == '-' {
+				return math.MinInt64
+			}
+			return math.MaxInt64
+		}
+		return n
+	}
+	f, _ := strconv.ParseFloat(s[start:i], 64)
+	if math.IsNaN(f) || math.IsInf(f, 0) || f >= 9.2e18 || f <= -9.2e18 {
+		return 0
+	}
+	return int64(f)
+}
+
+// numeric is whether s starts as a number does, after white space and a
+// sign: PHP reads such a parent with absint(), anything else is a slug.
+func numeric(s string) bool {
+	s = strings.TrimLeft(s, " \t\n\r\v\f")
+	s = strings.TrimLeft(s, "+-")
+	return s != "" && (s[0] >= '0' && s[0] <= '9' || s[0] == '.' && len(s) > 1 && s[1] >= '0' && s[1] <= '9')
 }
 
 // Term is a term of the "from" taxonomy and its parent.
 type Term struct{ ID, Parent uint64 }
 
-// SelectTerms are the terms to move: every term of the taxonomy, kept to
-// only when given, and to the descendants of parent when it is not zero.
+// SelectTerms are the terms to move, as `get_terms()` chooses them: every
+// term of the taxonomy, kept to only when given, and to the descendants of
+// parent when it is not zero. As in PHP, a listed term counts as a
+// descendant only through terms that are listed too.
 func SelectTerms(all []Term, only []uint64, parent uint64) []uint64 {
+	if len(only) > 0 {
+		var listed []Term
+		for _, t := range all {
+			if contains(only, t.ID) {
+				listed = append(listed, t)
+			}
+		}
+		all = listed
+	}
 	var below map[uint64]bool
 	if parent > 0 {
 		below = map[uint64]bool{}
@@ -179,10 +269,12 @@ func Taxonomies(site Site) ([]string, error) {
 	return list, nil
 }
 
-// resolveParent is the parent term the form names, by ID or by slug, in
-// taxonomy: zero for none, found false when it names a term not there.
+// resolveParent is the parent term the form names, in taxonomy: zero for
+// none, found false when it names a term not there. A number is read with
+// absint(), as in PHP, and 0 is none; anything else is a slug, which PHP
+// would read as 0 and so switch every term.
 func resolveParent(site Site, taxonomy, parent string) (id uint64, found bool, err error) {
-	if parent == "" {
+	if parent == "" || numeric(parent) && absint(parent) == 0 {
 		return 0, true, nil
 	}
 	tt, err := site.Table("term_taxonomy")
@@ -190,9 +282,9 @@ func resolveParent(site Site, taxonomy, parent string) (id uint64, found bool, e
 		return 0, false, err
 	}
 	var rows [][]string
-	if n, ok := parseID(parent); ok {
+	if numeric(parent) {
 		rows, _ = site.Query("SELECT term_id FROM "+tt+" WHERE taxonomy = %s AND term_id = %d",
-			taxonomy, int64(n))
+			taxonomy, int64(absint(parent)))
 	} else {
 		terms, err := site.Table("terms")
 		if err != nil {
@@ -210,8 +302,10 @@ func resolveParent(site Site, taxonomy, parent string) (id uint64, found bool, e
 // Outcome is what a switch did, for the notices.
 type Outcome struct {
 	// Result is switched, none, invalid or failed.
-	Result  string
-	Count   int
+	Result string
+	Count  int
+	// Parent is the parent term the switch was limited to, or zero.
+	Parent  uint64
 	Message string
 }
 
@@ -250,7 +344,8 @@ func Switch(site Site, r Request) (Outcome, error) {
 		return Outcome{}, err
 	}
 	if !found {
-		return invalid(`The parent term is not in the "from" taxonomy.`), nil
+		// PHP's get_terms() finds no child of a term not in the taxonomy.
+		return Outcome{Result: "none"}, nil
 	}
 
 	tt, err := site.Table("term_taxonomy")
@@ -279,7 +374,7 @@ func Switch(site Site, r Request) (Outcome, error) {
 	if err := moveMenuItems(site, ids, r.From, r.To); err != nil {
 		return Outcome{}, err
 	}
-	return Outcome{Result: "switched", Count: len(ids)}, nil
+	return Outcome{Result: "switched", Count: len(ids), Parent: parent}, nil
 }
 
 // moveMenuItems makes menu items of type `taxonomy` that link to a moved

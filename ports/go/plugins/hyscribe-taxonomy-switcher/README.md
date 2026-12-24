@@ -15,16 +15,35 @@ Ported by [Dushmanta](https://dush.in/). Licence: AGPL-3.0-or-later.
 
 ## Differences from the PHP plugin
 
-- The parent is a text field, without the original's search as you type
-- The form is sent by a script to the REST route instead of back to the page with GET: HyScribe serves an extension's admin page only when asked with `page` alone, so the page cannot read its fields from the address. The page needs JavaScript
-- A request without the user's REST nonce is refused (the original prints a nonce but never checks it)
-- Switching a taxonomy to itself, or naming a parent that is not in the "from" taxonomy, is refused with a notice
-- The WP-CLI command is not ported
+Every case in `tests/golden/oracle.jsonl`, recorded from the PHP plugin, leaves the same rows and notices as PHP does, except for these deliberate differences, which `switcher/golden_test.go` names and checks:
+
+- A parent given as a slug is looked up, as the form's help asks. PHP reads it with `absint()` as 0 and switches every term of the taxonomy.
+- A "from" taxonomy that no code registers, but that holds terms in the database, is switched. PHP's `get_terms()` finds no terms in it. The port reads the database, as HyScribe has no registry of such taxonomies.
+- A "to" taxonomy that is neither public nor in the database, or the same taxonomy on both sides, is refused with a notice. PHP moves the terms to any name, and reports a switch onto the same taxonomy without changing anything.
+- A taxonomy the lists do not offer (`Genre` with a capital, a made-up name) gets "Choose taxonomies from the lists." instead of PHP's "No terms to be switched". Neither changes a row.
+- The parent is a text field, without the original's search as you type.
+- The form is sent by a script to the REST route instead of back to the page with GET. HyScribe serves an extension's admin page only when asked with `page` alone, so the page cannot read its fields from the address. The page needs JavaScript.
+- A request without the user's REST nonce is refused. The original prints a nonce but never checks it.
+- The WP-CLI command is not ported.
+
+As in PHP, a term ID list read as 0 (`abc`) matches no term. A parent of `0` means no parent. A parent that is not in the "from" taxonomy, or has no children, switches nothing. With both a parent and term IDs, a listed term counts only when every term between it and the parent is listed too.
+
+## Goldens
+
+`reference/golden.sh` records `tests/golden/oracle.jsonl` from Taxonomy Switcher 1.1.1 (the wordpress.org archive, pinned by SHA-256) with `reference/golden.php`. It runs in HyScribe's PHP oracle by default (`reference/default-install/php.sh up` over a fresh `db.sh up` in HyScribe). `HYSCRIBE_PHP_CONTAINER` and `WP_ROOT` point it at another WordPress container. WordPress loads with no plugin and no theme active for that run. Each of the 26 cases runs in one database transaction that is rolled back:
+
+1. A fixture of terms in two registered taxonomies, one unregistered taxonomy and `category`, plus five menu items, is inserted with plain statements, so no hooks fire.
+2. The plugin's `Taxonomy_Switcher` switches as its screen does.
+3. The fixture's rows and the notices are recorded, with real IDs written as fixed ones so any WordPress records the same file.
+
+The script stops if any fixture row is left. The file also holds `wp_parse_id_list()`'s answers for 15 inputs.
 
 ## Layout
 
-- `main.go`: the page, its load action and the callbacks
-- `switcher/`: reading the REST request's params (a small JSON reader, checked against `encoding/json` by its fuzz target), choosing the terms, the statements and the page's markup. What it reads and writes goes through a `Site` interface, which `hs.Site` answers from the host and the tests from a fake, so `go test` covers the switch itself
+- `main.go`: the page, its REST route and the callbacks
+- `reference/`: the scripts that record the PHP plugin's goldens
+- `tests/golden/`: those goldens
+- `switcher/`: reading the REST request's params (a small JSON reader, checked against `encoding/json` by its fuzz target), choosing the terms, the statements and the page's markup. What it reads and writes goes through a `Site` interface, which `hs.Site` answers from the host and the tests from a fake, so `go test` covers the switch itself, against the goldens too
 - `hs/`: a thin layer over the SDK's generated bindings and the `cabi_realloc` export
 - `wit/` and `internal/`: made by `build.sh` from HyScribe's `sdk.wit` at the pinned tag, ignored by git
 
