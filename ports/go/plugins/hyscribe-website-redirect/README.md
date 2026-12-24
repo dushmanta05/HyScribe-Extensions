@@ -18,8 +18,15 @@ Every row of `tests/golden/oracle.jsonl`, recorded from the PHP plugin, is answe
 - An off-site redirect is the instant redirect page described above, not a `Location` header.
 - A destination port is kept. PHP drops it, so `http://host:8090/new` would send visitors to port 80.
 - Only `http` and `https` destinations are stored and followed. PHP stores any scheme, or none, and then sends visitors to a broken `/://host/...` address or, through `wp_safe_redirect()`, to the admin.
-- Excluded paths and query parameters are trimmed. PHP splits them on commas without trimming, so `/a, /b` never excludes `/b`. Saving through the settings screen removes those spaces anyway.
+- Excluded paths and query parameters are trimmed. PHP splits them on commas without trimming, so `/a, /b` never excludes `/b`, and its settings screen keeps those spaces in paths (it removes them from query parameters).
 - An excluded parameter written with brackets, such as `mode[]`, matches the name as written. PHP's `parse_str()` reads `mode[]=app` as an array, so that rule never matches there.
+
+## Switching from WordPress
+
+The port reads the original's options, so a site keeps its settings. Two differences are worth knowing:
+
+- A redirect to another site is a page that redirects at once, not a 301 or 302. Visitors still arrive, but search engines may pass on less of the old address's ranking than a permanent redirect would. Keep the original on WordPress for a domain move that depends on search ranking, until HyScribe lets plugins redirect to other hosts.
+- Excluded paths written with spaces after the commas (`/contact, /about`) now exclude every path listed. In WordPress only the first one was excluded, so a page that redirected there can stay on the site here.
 
 ## Goldens
 
